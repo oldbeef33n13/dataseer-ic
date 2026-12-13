@@ -24,7 +24,7 @@ if (manifest.contracts.view !== 1 || manifest.entrypoints.view !== 'view.mjs') {
 }
 const result = await build({
   absWorkingDir: fileURLToPath(ui),
-  entryPoints: ['apps/dsh/interaction.mjs'],
+  entryPoints: [fileURLToPath(new URL('./dsh-client-entry.mjs', import.meta.url))],
   bundle: true, write: false, metafile: true, minify: true, format: 'iife',
   globalName: 'lineAdapter', platform: 'browser', target: 'es2022',
   loader: { '.css': 'text' }, define: { 'import.meta.url': 'document.baseURI' },

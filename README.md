@@ -108,7 +108,7 @@ mise exec -- just run 10924
 
 新版交互表默认每页 25 行，可切换为 10、50 或 100 行。列条件与搜索、图表筛选共同生效。可导出当前页、选区或全部匹配行。服务端分页表覆盖完整查询，预览表仅操作收到的行。对多图和多表的要求见 [RFC 0004](rfcs/0004-dari-interaction.md)。
 
-对话图表和表格均隐藏调色板，保留已有主题偏好。后续宿主可通过 `themePreferences(window, theme)` 的 `current()`、`save(patch)` 和 `reset()` 接入对话修改。当前尚未注册对话指令。
+对话图表和表格均隐藏调色板。IC 默认使用 Classic 配色。首次显示交互结果时，客户端按深浅模式从旧版 `dataseer-ic` 偏好复制字体、字号、圆角及线宽到 `dataseer-ic.classic`，保留旧记录，跳过旧主色和色板。已有的 Classic 设置及图表显式声明的颜色继续生效。后续宿主可通过 `themePreferences(window, theme)` 的 `current()`、`save(patch)` 和 `reset()` 接入对话修改。当前尚未注册对话指令。
 
 业务默认值集中在 [runtime/dsh-theme.json](runtime/dsh-theme.json)。在构建或部署前设置环境变量 `DSH_THEME_FILE` 可改用另一份 JSON 文件，路径相对于仓库根目录。配置随交互客户端打包，修改后需重新构建并部署。直接使用 UI 适配器时也可以通过 `mount(..., { theme })` 的第五个参数传入相同结构。配置只控制 DSH 交互卡。
 

@@ -131,6 +131,14 @@ test('DSH delivery → built LineChart → click, compare, filter, restore and f
       return session.send('Fetch.failRequest', { requestId, errorReason: 'Failed' });
     });
     await page.goto('https://dsh.test/');
+    // An older IC client could persist the Coral preset before its palette UI was hidden.
+    const layout = { fontFamily: 'system-ui, sans-serif', fontSize: 15, lineWidth: 3, radius: 8 };
+    const legacy = { primary: '#ff6263', palette: ['#ff6263', '#3886ff', '#00c9ac'], ...layout };
+    if (!process.env.DSH_THEME_FILE) await page.evaluate(value => {
+      for (const scheme of ['light', 'dark']) {
+        localStorage.setItem('dsh.appearance.v1.dataseer-ic.' + scheme, JSON.stringify(value));
+      }
+    }, legacy);
     await page.addScriptTag({ content: bridge.outputFiles[0].text });
     await page.addScriptTag({ content: client });
     const replay = () => page.evaluate(message => window.replay(message), event);
@@ -140,6 +148,26 @@ test('DSH delivery → built LineChart → click, compare, filter, restore and f
     await replay();
     await canvas.waitFor();
     await date.waitFor();
+    if (!process.env.DSH_THEME_FILE) {
+      const config = JSON.parse(readFileSync(join(root, 'runtime/dsh-theme.json')));
+      const line = page.locator('.line-panel');
+      assert.equal(await line.evaluate(el => el.style.getPropertyValue('--focus')), config.light.primary);
+      const expected = config.light.palette[0].slice(1).match(/../g).map(c => parseInt(c, 16));
+      assert.equal(await page.locator('.dari-series-mark').first().evaluate(el => getComputedStyle(el).color),
+        'rgb(' + expected.join(', ') + ')');
+      for (const scheme of ['light', 'dark']) {
+        const stored = await page.evaluate(s => ['dataseer-ic', 'dataseer-ic.classic'].map(key =>
+          JSON.parse(localStorage.getItem('dsh.appearance.v1.' + key + '.' + s))), scheme);
+        assert.deepEqual(stored, [legacy, layout]);
+      }
+      assert.equal(await line.evaluate(el => el.style.getPropertyValue('--font-size')), '15px');
+      assert.equal(await line.evaluate(el => el.style.getPropertyValue('--radius')), '8px');
+      assert.match(await line.evaluate(el => el.style.fontFamily), /system-ui/);
+      await page.emulateMedia({ colorScheme: 'dark' });
+      await page.locator('.line-panel[style*="--focus: ' + config.dark.primary + '"]').waitFor();
+      await page.emulateMedia({ colorScheme: 'light' });
+      await page.locator('.line-panel[style*="--focus: ' + config.light.primary + '"]').waitFor();
+    }
     assert.equal(await date.inputValue(), '2026-12-04');
     assert.match(await page.locator('.compare').innerText(), /84\.18%/);
     await clickMiddlePoint(canvas);
