@@ -8,10 +8,10 @@
   "pointSize": 6,
   "light": {
     "primary": "#1677ff",
-    "palette": ["#1677ff", "#00c6ad", "#ff971a", "#8866ff", "#ff5989", "#38c353", "#00b7f5", "#ffc530", "#eb58da", "#2561ff"]
+    "palette": ["#5B8FF9", "#5AD8A6", "#5D7092", "#F6BD16", "#6F5EF9", "#6DC8EC", "#945FB9", "#FF9845", "#1E9493", "#FF99C3"]
   },
   "dark": {
-    "primary": "#4096ff",
-    "palette": ["#69b1ff", "#36e6c4", "#ffb44a", "#b597ff", "#ff80a3", "#83df7e", "#53d8ff", "#ffdc65", "#ff91ee", "#85a5ff"]
+    "primary": "#69b1ff",
+    "palette": ["#5B8FF9", "#5AD8A6", "#5D7092", "#F6BD16", "#6F5EF9", "#6DC8EC", "#945FB9", "#FF9845", "#1E9493", "#FF99C3"]
   }
 }
