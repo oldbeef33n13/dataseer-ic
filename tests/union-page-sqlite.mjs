@@ -162,6 +162,11 @@ try {
     }
   }
   assert.throws(()=>profileQuery(backend,{...address,id:'missing'},false),/No unique device/);
+  db.exec(`INSERT INTO EntPonElement(id,name,classification,projectId,tenantId)
+    VALUES ('private-key-spl','分光器甲','ne.category.pon.spl','s-1','t-1')`);
+  const splitter=profileQuery(backend,{...address,id:'private-key-spl'},false);
+  assert.equal(splitter.title,'分光器甲');
+  assert.ok(splitter.fields.some(field=>field.value==='PON 分光器'));
   assert.throws(()=>profileQuery(backend,{...address,tenant:'not-allowed'},false),/Invalid device address/);
   const limited = await resolve(split.replaceAll('truncate(110)', 'top(110)'));
   assert.ok(limited.tableBlocks.every(b => !b.plan));

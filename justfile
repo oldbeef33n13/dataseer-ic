@@ -69,6 +69,11 @@ test-device-drill model="":
     node tests/table-filter-sqlite.mjs "$model"
     node tests/table-joined-sqlite.mjs "$model"
     node tests/union-page-sqlite.mjs "$model"
+    node tests/alarm-profile-sqlite.mjs "$model"
+    node tests/table-profiles-sqlite.mjs "$model"
+    node tests/inventory-profiles-sqlite.mjs "$model"
+    node tests/topology-profiles-sqlite.mjs "$model"
+    node tests/entity-navigation-sqlite.mjs "$model"
     node tests/table-localization-sqlite.mjs "$model"
 
 # 用本地 IC 模型校验字段符号，生成展示知识和独立预览。

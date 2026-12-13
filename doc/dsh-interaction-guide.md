@@ -4,7 +4,7 @@
 
 用户问“有哪些重要告警”，可以从分布图直接筛到原始记录。用户问“这个均值怎么来的”，可以从某一天、某一类设备一路查到站点和设备。两种操作都保留原问题的统计范围。只有用户要改变问题时，才需要再发起一轮问数。
 
-## 1. 从两条业务问题开始
+## 1. 从业务问题开始
 
 ### 1.1 重要告警有哪些，原始清单能否留着对照
 
@@ -42,6 +42,12 @@
 <!-- proof:X-3-line -->
 
 <!-- proof:X-3-child -->
+
+### 1.3 这条告警是哪个设备出的，网线另一头接着谁
+
+问“现在有哪些告警？”后，在告警表中点名称，查看发生时间和设备。点网元名称打开设备，选择“网络端口”，点具体端口，再点相连链路，查看状态及两端。点对端设备可以接着查它的告警或采样。返回时仍能看到原来的列表。
+
+12 月 13 日本地快照中，流水号 8611 是“链路质量下降”。从 `Acc-SW-01` 的 `GigabitEthernet0/0/1` 可看到四条关联链路。其中 `EnterprisePhysicalLink-151` 状态为故障，另一端为 `Core-SW-01`。两端端口名称相同，点击后应各自回到对应的所属设备。这条路径用于核对告警与拓扑，不能据此单独断定告警根因。
 
 ## 2. 特性与职责
 
@@ -166,9 +172,28 @@ interaction! {
 }
 ```
 
-实测清单共 1,049 台设备。跳到第 42 页打开“防火墙-98”，所属站点为“园区站点-38”，告警总数为 11。摘要展示最近三条，逐条检索需要另建告警明细表。
+实测清单共 1,049 台设备。跳到第 42 页打开“防火墙-98”，所属站点为“园区站点-38”，告警总数为 11。摘要显示最近三条告警，可点击名称核实单次事件。通过“当前告警列表”分页查看该设备的告警。需要交互筛选时可单独查询告警明细表。
 
 <!-- proof:X-5-profile -->
+
+### 3.4 名称跳转的执行过程
+
+```mermaid
+sequenceDiagram
+    participant T as 结果表
+    participant H as DSH
+    participant M as IC 查询服务
+    H->>M: 检查原始字段、分组粒度与身份投影
+    M-->>H: 可见行和内部身份
+    H-->>T: 可见数据与各列独立的临时动作
+    T->>H: 点击名称，提交当前表的动作凭据
+    H->>M: 复核范围并读取档案与已发布关系
+    M-->>H: 详情和可继续查询的关联对象
+    H-->>T: 展示字段与下一层动作凭据
+    T->>T: 返回原列表或关闭详情，保留表格状态
+```
+
+普通名称列自动推导。需要定制动作时按列和视图声明。详见[支持范围与双端链路样例](dari-interaction.md#从站点对比追到物理链路)。
 
 ## 4. 三条执行时序
 
@@ -251,6 +276,8 @@ interaction! {
 | 按表头搜索只查到预览 | 核对身份、排序、截断步骤、关联基数与回执范围 | `dari-core/src/table-detail.ts`、`dari-model/src/table-page.ts`、`union-page.ts` |
 | 选中类别后表格没变 | 对照两个查询的原始维度、目标作用域、筛选与参数 | `dari-core/src/category-links.ts`、`dari-model/src/table-options.ts` |
 | 下钻数据范围不符 | 对照日桶、有效采样、租户和第二层站点 | `dari-model/src/device-query.ts`、`device-profile.ts`、`view-actions.ts` |
+| 名称没有入口 | 核对原始字段、身份、分组和列级关闭声明 | `dari-model/src/entity-catalog.ts`、`table-profiles.ts`、`interaction-preflight.ts` |
+| 详情无法继续跳转 | 核对设备类型、租户范围、端口归属、关系发布情况和凭据有效期 | `dari-model/src/navigation.ts`、`inventory-profiles.ts`、`topology-profiles.ts` |
 | 图表或表格操作异常 | 区分浏览器本地显示与请求服务端读取的动作 | `vendors/dataseer-ui/apps/dsh/line.mjs`、`figure.mjs`、`table.mjs` |
 
 表中的 DARI 源码路径以 `vendors/dari/packages/` 为根。同名文件省略与前一项相同的目录。编辑器语法位于 `vendors/dari/editors/tree-sitter-dari/`，测评题目及评分工具位于 `exam/`。

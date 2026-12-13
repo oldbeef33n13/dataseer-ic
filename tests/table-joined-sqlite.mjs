@@ -94,7 +94,7 @@ try{
  const preflight=(text,field='severity')=>{
   const {bindings}=check(text,backend.checker,backend.options);
   const binding=bindings.get('details');
-  assert.equal(profileField(binding,['number','alarm','severity','device']),undefined);
+  assert.equal(profileField(binding,['number','alarm','severity','device']),canPage(binding)?'device':undefined);
   return [canPage(binding),canLinkCategory({binding:bindings.get('levels'),column:'severity'},{binding,field},bindings)];
  };
  assert.deepEqual(preflight(source),[true,true]);
@@ -106,6 +106,12 @@ try{
  const blocks=await resolve(source);
  const plan=blocks[1].plan;
  assert.equal(plan.total,553);
+ const linked=tableQuery(backend,source,{...plan,internalDevices:true},0,false);
+ assert.equal(linked.internalAlarmColumn,1);
+ assert.equal(linked.internalProfileColumn,3);
+ const byName=new Map([['主设备甲','N'],['服务器乙','S'],['阵列丙','D'],['交换机丁','F'],['网元戊','P']]);
+ assert.deepEqual(linked.internalDevices,expected.slice(0,25).map(({row})=>row[3]?{id:byName.get(row[3])}:null));
+ assert.deepEqual(linked.internalAlarms,expected.slice(0,25).map(({i})=>({id:String(i)})));
  assert.equal(blocks[0].filters.length,1);
  assert.equal(blocks[1].filters,undefined);
  const switched=source.replace('target:first.severity','target:reference.severity');

@@ -1,0 +1,22 @@
+# 两端同名时仍要区分设备与端口。原始 ID 留在服务端。
+data lines = query_remote! {
+    let l = from(ic::PHYSICAL_LINK);
+    let rows = l |> project({
+        line: l.physical_link_name,
+        a_device: l.physical_link_a_ne_name,
+        a_port: l.a_port_name,
+        z_device: l.physical_link_z_ne_name,
+        z_port: l.physical_link_z_port_name,
+        status: l.physical_link_status
+    });
+    rows |> order_by(asc(rows.line)) |> truncate(110)
+};
+answer tree! {
+    Answer [
+        Table(view="wires", data=lines, spec={
+            columns: [$.a_device, $.a_port, $.line, $.z_device, $.z_port, $.status],
+            labels: {line:"链路名称", a_device:"A 端设备", a_port:"A 端端口",
+                     z_device:"Z 端设备", z_port:"Z 端端口", status:"状态"}
+        })
+    ]
+};
