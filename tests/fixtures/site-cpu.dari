@@ -1,0 +1,28 @@
+data zone = TimeZone("Asia/Shanghai");
+data start = DateTimeUtc("2026-11-29T16:00:00.000Z");
+data end = DateTimeUtc("2026-12-04T16:00:00.000Z");
+
+data daily = query_remote! {
+    let linked = from(ic::NETWORK_DEVICE_KPI).as!(k)
+        |> connect(deny_none(ic::NETWORK_DEVICE_KPI_BELONGS_TO_NETWORK_DEVICE)).as!(d)
+        |> connect(deny_none(ic::NETWORK_DEVICE_LOCATED_AT_SITE)).as!(s);
+    let keyed = linked
+        |> filter(k.device_kpi_ts_raw >= start && k.device_kpi_ts_raw < end)
+        |> group_by({
+            day: calendar_bucket(k.device_kpi_ts_raw, CalendarUnit::Day, zone),
+            id: s.site_id, site: s.site_name
+        });
+    let g = keyed |> project({
+        day: keyed.day, id: keyed.id, site: keyed.site,
+        cpu: avg(k.device_cpu_sample), samples: count(k.device_cpu_sample)
+    });
+    g |> order_by(asc(g.day), asc(g.id)) |> top(100)
+};
+
+answer tree! { Answer [
+    LineChart(data=daily, spec={
+        title: "各站点 CPU 日均使用率",
+        x: $.day, series: $.site, value: $.cpu,
+        formats: {day: {time_zone: zone, date_style: DateStyle::Date}}
+    })
+] };

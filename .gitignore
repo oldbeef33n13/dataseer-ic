@@ -1,5 +1,8 @@
 # 部署产物与运行状态
 /.deploy/
+# 本地展示知识原稿与离线预览包
+/doc/metadata/
+/doc/presentation/
 # 构建产物
 /dist/
 node_modules/

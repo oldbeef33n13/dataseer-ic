@@ -1,0 +1,43 @@
+data zone = TimeZone("Asia/Shanghai");
+data start = DateTimeUtc("2026-12-01T16:00:00.000Z");
+data end = DateTimeUtc("2026-12-04T16:00:00.000Z");
+
+data daily = query_remote! {
+    let linked = from(ic::NETWORK_DEVICE_KPI).as!(k)
+        |> connect(deny_none(ic::NETWORK_DEVICE_KPI_BELONGS_TO_NETWORK_DEVICE)).as!(d);
+    let keyed = linked
+        |> filter(k.device_kpi_ts_raw >= start && k.device_kpi_ts_raw < end)
+        |> filter(k.device_kpi_tenant_id == ic::TenantId("T1"))
+        |> group_by({
+            day: calendar_bucket(k.device_kpi_ts_raw, CalendarUnit::Day, zone),
+            category: deny_none(d.device_class)
+        });
+    let g = keyed |> project({
+        day: keyed.day, category: keyed.category,
+        cpu: avg(k.device_cpu_sample), cpuCount: count(k.device_cpu_sample),
+        memory: avg(k.device_memory_sample), memoryCount: count(k.device_memory_sample)
+    });
+    g |> order_by(asc(g.day)) |> top(100)
+};
+
+data labels = [
+    {value: ic::DeviceClass::Lsw, label: "交换机"},
+    {value: ic::DeviceClass::Router, label: "路由器"},
+    {value: ic::DeviceClass::Firewall, label: "防火墙"},
+    {value: ic::DeviceClass::Ap, label: "无线接入点"},
+    {value: ic::DeviceClass::Wac, label: "无线控制器"},
+    {value: ic::DeviceClass::Tianguan, label: "天关设备"},
+    {value: ic::DeviceClass::Printer, label: "打印机"},
+    {value: ic::DeviceClass::Ups, label: "不间断电源"},
+    {value: ic::DeviceClass::Lb, label: "负载均衡器"},
+    {value: ic::DeviceClass::Others, label: "其他设备"}
+];
+
+answer tree! { Answer [
+    LineChart(data=daily, spec={
+        title: "各设备分类内存日均使用率",
+        x: $.day, series: $.category, value: $.memory,
+        value_labels: {category: $.category.lookup!(labels) |> unwrap_or("其他分类")},
+        formats: {day: {time_zone: zone, date_style: DateStyle::Date}}
+    })
+] };

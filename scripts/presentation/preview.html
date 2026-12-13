@@ -1,0 +1,309 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>DataSeer · IC 展示知识</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#18283f;--muted:#60718a;--edge:#e1e8f2;--bright:#116be6;--wash:#eff6ff}
+body{margin:0;background:#f6f8fc;color:var(--ink);font:14px/1.55 "Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
+header{background:white;border-bottom:1px solid var(--edge)}
+.wrap{width:min(1320px,94%);margin:auto}
+.row,.spread,.line,.tabs,#samples,.locale{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.spread{justify-content:space-between}
+header .wrap{min-height:66px;padding:10px 0}
+strong{font-weight:600}
+.brand{font:700 20px "Segoe UI",sans-serif;letter-spacing:-.6px}
+.brand svg{display:block}
+.path{border-left:1px solid var(--edge);padding-left:16px;margin-left:5px}
+button,input,select{font:inherit;color:inherit;border:1px solid #dae3ef;border-radius:8px;background:white;line-height:1.5;padding:7px 12px;min-width:0}
+button,select{cursor:pointer}
+button:hover,select:hover{border-color:#8abbff;color:var(--bright)}
+:focus-visible{outline:2px solid #4096ff;outline-offset:1px}
+.locale{gap:2px;padding:3px;background:#f1f4fa;border-radius:9px}
+.locale button{background:none;color:var(--muted);border:0;padding:4px 13px}
+.locale button.active{background:#fff;color:var(--bright);box-shadow:0 1px 4px #1039751a}
+h1,h2,h3,p{margin:0}
+h1{font-size:27px;letter-spacing:-.5px;font-weight:650}
+h2{font-size:22px;line-height:1.35;overflow-wrap:anywhere}
+h3{font-size:14px;font-weight:600;margin-bottom:9px}
+.hero{padding:25px 0 18px}
+.sub,small,footer,summary,.meta,.path{color:var(--muted)}
+small{font-size:12px}
+.sub{margin-top:4px}
+.tag{display:inline-block;font-size:12px;color:#1463ca;background:#e9f3ff;padding:3px 9px;border-radius:6px;white-space:nowrap}
+.tag.warn{background:#fff5de;color:#8c5600}
+.tabs{border-bottom:1px solid var(--edge);gap:22px}
+.tabs button{border-radius:0;background:none;border:0;border-bottom:2px solid transparent;padding:10px 1px;color:var(--muted)}
+.tabs button.active{color:var(--bright);font-weight:600;border-color:var(--bright)}
+#samples{margin-bottom:18px;gap:8px}
+#samples button,.chips button{font-size:13px;padding:6px 11px}
+#samples button.active,.chips button.active{border-color:#6ea8ff;background:var(--wash);color:#0a5bc9}
+.grid{display:grid;grid-template-columns:minmax(0,1.06fr) minmax(0,1fr);gap:18px;align-items:start}
+.panel{min-width:0;background:white;border:1px solid var(--edge);border-radius:14px;box-shadow:0 3px 12px #102e5604;overflow:hidden}
+.tools{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:10px;padding:16px}
+.tools select{width:100%}
+#q{width:100%;padding-left:34px}
+.search{position:relative}
+.search svg{position:absolute;left:11px;top:10px;color:var(--muted)}
+.cols,.item{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) 82px;align-items:center;text-align:left;gap:10px;width:100%;padding:11px 18px}
+.cols{font-size:13px;color:#516482;background:#f7f9fc;border-block:1px solid var(--edge)}
+#list{height:clamp(340px,calc(100vh - 368px),660px);overflow:auto;scrollbar-width:thin}
+.item{border:none;border-bottom:1px solid #eef2f7;border-radius:0;font-size:14px}
+.item:hover{background:#f7faff}
+.item:focus-visible{outline-offset:-2px}
+.item.active{background:var(--wash);color:#075bce;box-shadow:inset 3px 0 #1677ff}
+.item span,.item strong,.item code,.item small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.item .tag{justify-self:start;max-width:100%}
+.item small,.item code{margin-top:3px}
+.item .role{color:var(--muted);font-size:13px}
+.meta{padding:10px 18px;border-top:1px solid var(--edge);font-size:13px}
+code{font:12px/1.5 Consolas,"SFMono-Regular",monospace;color:#556985;overflow-wrap:anywhere}
+#detail{padding:22px 24px;overflow-wrap:anywhere}
+#detail section{margin-top:18px;border-top:1px solid var(--edge);padding-top:15px}
+#detail>code{display:block;margin-top:6px}
+.try{display:grid;grid-template-columns:minmax(0,.94fr) 22px minmax(0,1.13fr);align-items:center;gap:12px;padding:16px;margin-top:18px;border-radius:10px;background:linear-gradient(115deg,#f4f9ff,#eaf4ff)}
+.try input{width:100%;margin-top:5px;font:16px/1.55 Consolas,monospace}
+.try output{display:block;font-size:21px;font-weight:600;line-height:1.35;min-height:39px;color:#0961cf;margin-top:5px;align-content:center;white-space:pre-wrap}
+.try svg{margin-top:23px}
+.chips{display:flex;gap:7px;flex-wrap:wrap;max-height:158px;overflow:auto;padding:2px}
+.chips b{margin-right:6px;font-weight:500}
+.line{align-items:baseline;margin-top:5px;gap:6px 12px}
+.line>span:first-child{flex:none;min-width:92px;font-size:13px;color:var(--muted)}
+.line>span:last-child{flex:1;min-width:100px}
+.binding{padding:10px 12px;border-left:2px solid #b8d7ff;background:#f8fbff;margin-top:8px}
+.binding code{display:block;margin-top:4px}
+details{margin-top:10px}
+summary{cursor:pointer;font-size:13px}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:12px;background:#f6f8fc;padding:12px;border-radius:8px}
+.alert{color:#895400;background:#fff9ed;padding:8px 12px;margin-top:12px;font-size:13px;border-radius:7px}
+.empty{text-align:center;padding:40px 12px;color:var(--muted)}
+footer{padding:15px 0 22px;font-size:12px}
+[hidden]{display:none!important}
+@media(max-width:910px){.grid{grid-template-columns:1fr}#list{height:228px}.hero{gap:12px}.path{font-size:13px}.cols,.item{padding:10px 14px}}
+@media(max-width:540px){.wrap{width:94%}.path{display:none}h1{font-size:23px}h2{font-size:19px}.hero{padding:16px 0 13px}.hero .sub{font-size:12px}.tools{padding:12px}.tools input,.tools select{font-size:13px;padding:8px}.cols,.item{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr) 64px;gap:6px;font-size:13px}#samples small{display:none}#detail{padding:17px}.try{gap:6px;padding:12px}.try output{font-size:17px}.try input{font-size:14px;padding:7px}#list{height:190px}.tabs{gap:18px}.brand{font-size:18px}.locale button{padding:4px 8px}}
+</style>
+</head>
+<body>
+<header><div class="wrap spread">
+  <div class="row"><div class="brand row"><svg width="27" height="27" viewBox="0 0 28 28" aria-hidden="true"><rect x="0" y="12" width="7" height="15" rx="3" fill="#13bad2"/><rect x="10" y="1" width="7" height="26" rx="3" fill="#1677ff"/><rect x="20" y="6" width="7" height="21" rx="3" fill="#74acff"/></svg>DataSeer</div><span id="path" class="path"></span></div>
+  <div class="row"><span class="tag" id="status"></span><div class="locale"><button id="zh">中文</button><button id="en">English</button></div></div>
+</div></header>
+<main class="wrap">
+  <div class="hero spread"><div><h1 id="title"></h1><p class="sub" id="stats"></p></div><nav class="tabs" id="tabs"></nav></div>
+  <div id="samples"></div>
+  <div class="grid">
+    <div class="panel">
+      <div class="tools">
+        <div class="search"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="8" cy="8" r="6"/><path d="m12.5 12.5 5.5 5.5"/></svg><input id="q" type="search" autocomplete="off"></div>
+        <select id="dataset"></select>
+      </div>
+      <div id="cols" class="cols"></div>
+      <div id="list"></div>
+      <div class="meta spread"><span id="count"></span><span id="scope"></span></div>
+    </div>
+    <div id="detail" class="panel"></div>
+  </div>
+  <footer id="foot"></footer>
+</main>
+<script type="module">
+__FORMAT_JS__
+const data = __DATA__;
+const { languages, rules, visual, datasets, relations, links, labels, supplemental, issues, counts, charts } = data;
+const $ = id => document.getElementById(id);
+const esc = input => String(input).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+const primary = 'T_CURRENT_ALARM.SEVERITY';
+const samples = new Map([
+  [primary,['2','告警级别','Alarm severity']],
+  ['T_CURRENT_ALARM.OCCURUTC',['1797072996000','发生时间','Occurrence time']],
+  ['NetworkDeviceKPI.cpuUsage',['56.32','CPU 使用率','CPU usage']],
+  ['HuaweiStorageDevice.usedCapacityRate',['0.5632','容量利用率','Capacity usage']],
+  ['NetworkDeviceInterfaceKPI.ifHCInOctetsSpeed',['125','接口速率','Interface rate']],
+  ['HuaweiStorageDevice.usedCapacity',['1234.56789','已用容量','Used capacity']],
+]);
+const names = {
+  timeEncodingMissing:['时间编码待核实，保留原值','Time encoding missing. Raw value retained.'],
+  timeFormatConflict:['时间格式有两种精度，预览采用界面配置','Conflicting time formats. Using the UI pattern.'],
+  emptyEnum:['枚举字典为空','Empty enum dictionary'],
+  enumCodeType:['枚举码与字段类型不一致，需核实','Enum and column types differ. Check the code type.'],
+  unitOnText:['带单位的文本字段，仅格式化数字文本','Only numeric strings are formatted.'],
+  invalidUi:['原稿的 UI 配置为数组，使用字段枚举','Invalid UI object. Using the field dictionary.'],
+};
+const byField = new Map(), drafts = new Set(supplemental);
+for (const label of labels) {
+  const symbol = label.dataset+'::'+label.member;
+  const {source, labelOrigin} = links[symbol];
+  if (!byField.has(source)) byField.set(source, []);
+  byField.get(source).push({...label, symbol, labelOrigin});
+}
+const warnings = id => Object.keys(names).filter(k => issues[k]?.includes(id));
+const zh = languages['zh-CN'], en = languages['en-US'];
+const fields = [...new Set([...samples.keys(), ...Object.keys(rules)])];
+const owner = key => key.split('.')[0];
+const search = new Map();
+for(const key of [...fields,...Object.keys(relations)]){
+  const rel = relations[key];
+  const tokens = [key,...(byField.get(key)||[]).flatMap(x=>[x.symbol,x.zh,x.en])];
+  for(const lang of [zh,en]){
+    if(rel) tokens.push(rel.source,rel.target,lang.datasets[rel.source],lang.datasets[rel.target],lang.relations[key]);
+    else tokens.push(lang.fields[key],lang.datasets[owner(key)],...(lang.enums[key]||[]).map(v=>v.label));
+  }
+  search.set(key,tokens.join(' ').toLowerCase());
+}
+let locale='zh-CN', mode='fields', selected=primary, raw='2', zone=data.types.timeZone;
+const t = (cn,us) => locale==='zh-CN'?cn:us;
+const lang = () => languages[locale];
+const line = (title,body) => '<div class="line"><span>'+esc(title)+'</span><span>'+body+'</span></div>';
+const role = r => ({measure:t('度量','Measure'),dimension:t('维度','Dimension'),timestamp:t('时间','Time')})[r];
+function sample(key){
+  const r = rules[key];
+  return samples.get(key)?.[0] ?? String(zh.enums[key]?.[0]?.value ??
+    (r.timeEncoding==='EpochMillis'?'1797072996000':r.timeEncoding==='Rfc3339Text'?'2026-12-12T10:56:36Z':
+    r.timeEncoding==='DateText'?'2026-12-12':r.unitName?'12.5':r.storage==='boolean'?'true':
+    ['long','integer','double','float'].includes(r.storage)?'12':''));
+}
+function select(key){
+  selected=key;
+  raw=selected && rules[key]?sample(key):'';
+}
+function mark(button,on){
+  button.classList.toggle('active',on);
+  button.setAttribute('aria-pressed',String(on));
+}
+function showPage(){
+  document.documentElement.lang=locale;
+  document.title='DataSeer · '+t('IC 展示知识','IC presentation');
+  mark($('zh'),locale==='zh-CN');mark($('en'),locale==='en-US');
+  $('path').textContent=t('IC 展示知识','IC presentation');
+  $('status').textContent=t('离线试用','Offline draft');
+  $('title').textContent=mode==='relations'?t('实体关系','Relationships'):t('字段与格式','Fields & formats');
+  const c=counts;
+  $('stats').textContent=t(c.datasets+' 张逻辑表 · '+c.fields+' 个字段 · '+c.enumValues+' 个枚举值 · '+c.relations+' 条关系',
+    c.datasets+' tables · '+c.fields+' fields · '+c.enumValues+' enum values · '+c.relations+' relationships');
+  $('tabs').replaceChildren();
+  for(const [id,txt] of [['fields',t('全部字段','All fields')],['review',t('字段待核对','Field review')],['relations',t('关系','Relations')]]){
+    const b=document.createElement('button');b.textContent=txt;mark(b,mode===id);
+    b.onclick=()=>{if(mode===id)return;mode=id;$('q').value='';$('dataset').value='';select(null);showPage()};
+    $('tabs').append(b);
+  }
+  $('samples').hidden=mode!=='fields';
+  $('samples').innerHTML='<small>'+t('试试这些字段','Examples')+'</small>';
+  for(const [id,[,cn,us]] of samples){
+    const b=document.createElement('button');b.textContent=t(cn,us);b.dataset.key=id;
+    b.onclick=()=>{$('q').value='';$('dataset').value='';select(id);showList(true)};
+    $('samples').append(b);
+  }
+  $('q').placeholder=mode==='relations'?t('搜索关系、实体','Search names or entities'):t('搜索字段、枚举、模型名','Search names, enums, symbols');
+  $('q').setAttribute('aria-label',$('q').placeholder);
+  const table=$('dataset').value;
+  $('dataset').setAttribute('aria-label',t('筛选逻辑表','Filter tables'));
+  $('dataset').replaceChildren(new Option(t('全部逻辑表','All tables'),''),
+    ...Object.keys(datasets).map(key=>new Option(lang().datasets[key]+' · '+key,key)));
+  $('dataset').value=table;
+  $('cols').innerHTML=(mode==='relations'?[t('关系','Relationship'),t('来源 / 目标','From / to'),t('基数','Cardinality')]:
+    [t('字段','Field'),t('逻辑表','Table'),t('类型','Type')]).map(v=>'<span>'+v+'</span>').join('');
+  $('scope').textContent=mode==='relations'?t('英文为补译草稿','Draft translations'):t('已绑定 '+c.bindings+' 个模型成员',c.bindings+' model bindings');
+  $('foot').textContent=t('取自 doc/metadata 原稿。输入仅用于本页试算，不连接 DSH，不写入业务数据。','Source: doc/metadata. Sample inputs stay on this page. No connection to DSH.');
+  showList(true);
+}
+function showList(reveal=false){
+  const q=$('q').value.trim().toLowerCase(), ds=$('dataset').value, rel=mode==='relations', l=lang();
+  const keys=(rel?Object.keys(relations):fields).filter(key=>{
+    if(ds && !(rel?[relations[key].source,relations[key].target].includes(ds):owner(key)===ds))return false;
+    if(mode==='review' && !warnings(key).length && !drafts.has(key))return false;
+    return search.get(key).includes(q);
+  });
+  if(!keys.includes(selected)) select(keys[0]);
+  $('count').textContent=t('共 '+keys.length+' 项',keys.length+' results');
+  $('list').innerHTML=keys.map(key=>{
+    const link=relations[key],table=owner(key);
+    const a=link?l.relations[key]:l.fields[key], b=link?l.datasets[link.source]:l.datasets[table];
+    const c=link?l.datasets[link.target]:table;
+    return '<button class="item" data-key="'+esc(key)+'" title="'+esc(a+' · '+key)+'"><span><strong>'+esc(a)+
+      '</strong><code>'+esc(link?key:key.slice(table.length+1))+'</code></span><span>'+esc(b)+'<small>'+esc(c)+
+      '</small></span><span class="role">'+(link?esc(link.cardinality):role(rules[key].role))+'</span></button>';
+  }).join('') || '<div class="empty">'+t('没有匹配项','No matches')+'</div>';
+  $('list').scrollTop=0;
+  updateDetail(reveal);
+}
+function updateDetail(reveal){
+  for(const b of document.querySelectorAll('[data-key]'))mark(b,b.dataset.key===selected);
+  const active=$('list').querySelector('.active');
+  if(reveal && active)$('list').scrollTop=active.offsetTop-$('list').firstElementChild.offsetTop;
+  const id=selected, l=lang(), detail=$('detail'), rel=relations[id];
+  if(!id){detail.innerHTML='<div class="empty">'+t('换一个关键词或逻辑表试试。','Try another keyword or table.')+'</div>';return}
+  const note=drafts.has(id)?'<div class="alert">'+t('英文为补译草稿，待业务确认。','English translation pending review.')+'</div>':'';
+  if(rel){
+    detail.innerHTML='<h2>'+esc(l.relations[id])+'</h2><code>'+esc(id)+'</code><section>'+
+      line(t('来源','Source'),esc(l.datasets[rel.source])+' <code>'+esc(rel.source)+'</code>')+
+      line(t('目标','Target'),esc(l.datasets[rel.target])+' <code>'+esc(rel.target)+'</code>')+
+      line(t('基数','Cardinality'),esc(rel.cardinality))+line(t('原稿','Source file'),'<code>'+esc(rel.file)+'</code>')+'</section>'+note;
+    return;
+  }
+  const rule=rules[id], entries=l.enums[id]||[], values=byField.get(id)||[], fmt=rule.valueFormat;
+  const priority=visual[id]?.displayPriority;
+  const hint=({high:t('优先展示','High priority'),normal:t('常规展示','Normal'),never:t('默认隐藏','Hidden by default')})[priority]??t('未指定优先级','No priority');
+  const colors=id===charts.severity.field?charts.severity.colors:[];
+  let desc=t('保留原值','Raw value');
+  if(issues.enumCodeType?.includes(id))desc=t('编码类型待确认，保留原值','Code type pending review. Raw value retained.');
+  else if(entries.length)desc=t('按原始码查找，未知值保留原文','Match by code. Keep unknown values.');
+  else if(rule.timeEncoding)desc=esc(rule.timeEncoding)+' · '+esc(fmt?.format||t('地区格式','Locale format'));
+  else if(fmt?.type==='percentage')desc=t('原值 × 100，再加 %','Multiply by 100, append %');
+  else if(rule.unitName==='percent')desc=t('原值已是百分数，直接加 %','Already a percentage. Append %');
+  else if(fmt?.rate)desc=t('每秒字节数 × 8，显示为 bps','Bytes per second × 8 → bps');
+  else if(fmt?.unit || rule.unitName)desc=t('显示单位 ','Unit ')+esc(fmt?.unit||data.types.units[rule.unitName]);
+  if(Number.isInteger(fmt?.decimal))desc+=t('，保留 '+fmt.decimal+' 位小数',', '+fmt.decimal+' decimal places');
+  if(fmt?.roundingMode==='truncate')desc+=t('，直接截断',', truncate');
+  if(fmt?.nullValues?.length)desc+=' · '+esc(fmt.nullValues.join(', '))+' → —';
+  const bindings=values.map(v=>{
+    const items=(v.values||[]).map(entry=>'<code>'+esc(entry.value)+'</code> → '+esc(t(entry.zh,entry.en))).join(' · ');
+    return '<div class="binding"><div class="spread"><strong>'+esc(t(v.zh,v.en))+'</strong><small>'+
+      (v.labelOrigin==='model'?t('沿用模型名称','Existing model label'):t('源自字段','From metadata'))+
+      '</small></div><code>'+esc(v.symbol)+'</code>'+
+      (items?'<details><summary>'+t('模型枚举','Model variants')+' · '+v.values.length+'</summary>'+items+'</details>':'')+'</div>';
+  }).join('');
+  detail.innerHTML='<div class="spread"><h2>'+esc(l.fields[id])+'</h2><span class="tag">'+role(rule.role)+' · '+esc(rule.storage)+'</span></div>'+
+    '<code>'+esc(id)+'</code><div class="try"><label><small>'+t('原始值','Raw value')+'</small>'+
+    '<input type="text" id="raw" autocomplete="off" placeholder="'+t('输入示例值','Enter value')+'"></label>'+
+    '<svg width="22" height="20" viewBox="0 0 22 20" aria-hidden="true" fill="none" stroke="#6194d5" stroke-width="1.8"><path d="M2 10h17m-6-6 6 6-6 6"/></svg>'+
+    '<div><small>'+t('显示结果','Display value')+'</small><output id="result" for="raw"></output></div></div>'+
+    (entries.length?'<section><h3>'+t('枚举对照','Enum values')+' · '+entries.length+'</h3><div class="chips">'+entries.map((v,i)=>
+      '<button data-i="'+i+'"><b>'+esc(JSON.stringify(v.value))+'</b>'+esc(v.label)+'</button>').join('')+'</div></section>':'')+
+    '<section><h3>'+t('展示规则','Display rules')+'</h3>'+line(t('值格式','Format'),desc)+
+    (['EpochMillis','Rfc3339Text'].includes(rule.timeEncoding)?line(t('时区','Time zone'),'<select id="zone" aria-label="'+t('时区','Time zone')+'"><option>Asia/Shanghai</option><option>UTC</option><option>America/New_York</option></select>'):'')+
+    line(t('表格','Table'),hint)+line(t('原稿','Source file'),'<code>'+esc(datasets[owner(id)])+'</code>')+
+    '<details><summary>'+t('查看规则原文','Inspect rules')+'</summary><pre>'+esc(JSON.stringify({...rule,...visual[id]},null,2))+'</pre></details>'+
+    '</section>'+note+warnings(id).map(k=>'<div class="alert">'+t(...names[k])+'</div>').join('')+
+    '<section><h3>'+t('对话表头与模型成员','Table headers & model members')+'</h3>'+
+    (bindings||'<p class="sub">'+t('暂无确定映射，仅保留原稿字段。','No verified binding. Only source metadata is shown.')+'</p>')+'</section>';
+  const input=$('raw');
+  input.value=raw;
+  function recalc(){
+    raw=input.value;
+    const result=$('result');
+    const match=entries.find(e=>String(e.value)===raw);
+    const typed=match && !issues.enumCodeType?.includes(id)?match.value:raw;
+    const translated=issues.enumCodeType?.includes(id)?[]:entries;
+    result.textContent=raw===''?'—':formatValue(typed,{...rule,enum:translated},locale,zone);
+    result.style.color=colors.find(x=>x.value===typed)?.color||'';
+    for(const button of detail.querySelectorAll('[data-i]'))mark(button,entries[button.dataset.i]===match);
+  }
+  input.oninput=recalc;
+  if($('zone')){$('zone').value=zone;$('zone').onchange=()=>{zone=$('zone').value;recalc()}}
+  for(const b of detail.querySelectorAll('[data-i]'))b.onclick=()=>{input.value=entries[b.dataset.i].value;recalc()};
+  recalc();
+}
+$('list').addEventListener('click',e=>{
+  const button=e.target.closest('button');
+  if(button){select(button.dataset.key);updateDetail(false)}
+});
+$('q').oninput=()=>showList();
+$('dataset').onchange=()=>showList();
+$('zh').onclick=()=>{locale='zh-CN';showPage()};
+$('en').onclick=()=>{locale='en-US';showPage()};
+showPage();
+</script>
+</body>
+</html>

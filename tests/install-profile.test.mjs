@@ -13,7 +13,7 @@ const TMP=process.env.TMPDIR||path.join(homedir(),'.cache/tmp');
 fs.mkdirSync(TMP,{recursive:true});
 
 function writeRelease(dari,version,fs,path){
- for(const [name,entry]of [['dsh-plugin-dari','lib/index.mjs'],['dsh-plugin-dari-client','lib/client.mjs'],['dsh-plugin-exam','lib/index.mjs']]){
+ for(const [name,entry]of [['dsh-plugin-dari','lib/index.mjs'],['dsh-plugin-dari-client','lib/client.js'],['dsh-plugin-exam','lib/index.mjs']]){
   const dir=path.join(dari,'dist',name);
   fs.mkdirSync(path.dirname(path.join(dir,entry)),{recursive:true});
   fs.writeFileSync(path.join(dir,entry),'// '+version+'\n');
@@ -25,7 +25,13 @@ const fs=require('node:fs'),path=require('node:path');
 const {spawnSync}=require('node:child_process');
 const args=process.argv.slice(2),cmd=path.basename(process.argv[1]);
 fs.appendFileSync(process.env.CALL_LOG,JSON.stringify({cmd,args,cwd:process.cwd(),home:process.env.DSH_HOME})+'\n');
-if(cmd==='npm')throw Error('The test must not invoke a real dependency install');
+if(cmd==='npm'){
+ if(args.join(' ')!=='run build'||path.basename(process.cwd())!=='dataseer-ui')throw Error('Unexpected npm command');
+ if(process.env.FAIL_UI_BUILD)throw Error('UI build failed');
+ fs.mkdirSync('dist/web',{recursive:true});
+ fs.writeFileSync('dist/web/view.mjs','// interactive renderer\n');
+ process.exit(0);
+}
 if(cmd==='watchexec'){
  const at=args.indexOf('--'),result=spawnSync(args[at+1],args.slice(at+2),{stdio:'inherit'});
  process.exit(result.status??1);
@@ -67,6 +73,14 @@ function fixture(){
  for(const file of ['package.json','pnpm-lock.yaml','pnpm-workspace.yaml','candidate-profile.patch.yml'])fs.copyFileSync(path.join(REPO,'runtime',file),path.join(repo,'runtime',file));
  fs.cpSync(path.join(REPO,'runtime/patches'),path.join(repo,'runtime/patches'),{recursive:true});
  fs.mkdirSync(path.join(dari,'packages/dsh/node_modules'),{recursive:true});fs.mkdirSync(path.join(dari,'node_modules'));
+ fs.mkdirSync(path.join(repo,'vendors/dataseer-ui/node_modules'),{recursive:true});
+ fs.mkdirSync(path.join(repo,'scripts'));
+ fs.writeFileSync(path.join(repo,'scripts/bundle-dsh-client.mjs'),String.raw`
+import fs from 'node:fs';
+const client='vendors/dari/dist/dsh-plugin-dari-client/lib/client.js';
+fs.appendFileSync(process.env.CALL_LOG,JSON.stringify({cmd:'bundle-dsh-client',args:[]})+'\n');
+fs.appendFileSync(client,fs.readFileSync('vendors/dataseer-ui/dist/web/view.mjs'));
+`);
  fs.cpSync(path.join(REPO,'vendors/dari/packages/dsh/dsh-preset-dari'),path.join(dari,'packages/dsh/dsh-preset-dari'),{recursive:true,filter:p=>path.basename(p)!=='node_modules'});
  fs.mkdirSync(path.join(dari,'scripts'));
  fs.writeFileSync(path.join(dari,'scripts/package-runtime.mjs'),String.raw`
@@ -83,13 +97,14 @@ fs.mkdirSync(process.argv[2],{recursive:true});fs.writeFileSync(path.join(proces
  const tools=path.join(root,'tools');fs.mkdirSync(tools);
  for(const name of ['pnpm','dsh','watchexec','npm'])writeTool(path.join(tools,name),CALL_STUB);
  const log=path.join(root,'calls.jsonl'),env={...process.env,PATH:tools+':'+process.env.PATH,CALL_LOG:log,TEST_TOOLS:tools,JUST_TEMPDIR:root};
- for(const key of ['DSH_CMD','DSH_HOME','DSH_PROFILE','DEPLOY_ROOT','DARI_REPO','FAIL_BUILD'])delete env[key];
+ for(const key of ['DSH_CMD','DSH_HOME','DSH_PROFILE','DEPLOY_ROOT','DARI_REPO','DARI_INTERACTIVE_CHARTS','FAIL_BUILD','FAIL_UI_BUILD'])delete env[key];
  const invoke=(args,extra={})=>spawnSync('just',['--justfile',path.join(repo,'justfile'),...args],{cwd:root,env:{...env,...extra},encoding:'utf8'});
  return {root,repo,dari,tools,log,env,invoke,target:(port,base=path.join(repo,'.deploy'))=>path.join(base,port,'dsh'),cleanup:()=>fs.rmSync(root,{recursive:true,force:true})};
 }
 const success=result=>assert.equal(result.status,0,result.stdout+result.stderr);
 const manifest=target=>JSON.parse(fs.readFileSync(path.join(target,'profiles/web/package.json'),'utf8'));
 const published=target=>path.join(target,'packages/dsh-plugin-dari/lib/index.mjs');
+const installedClient=target=>fs.readFileSync(path.join(target,'profiles/web/node_modules/@local/dsh-plugin-dari-client/lib/client.js'),'utf8');
 
 test('install-profile refreshes releases, links current bundles and preserves user state',()=>{
  const f=fixture();try{
@@ -112,6 +127,7 @@ test('install-profile refreshes releases, links current bundles and preserves us
    assert.equal(fs.realpathSync(path.join(target,'profiles/web/node_modules/@local',name)),dir);
   }
   assert.equal(fs.readFileSync(published(target),'utf8'),'// upgraded\n');
+  assert.equal(installedClient(target),'// upgraded\n');
   assert.equal(fs.readFileSync(path.join(workspace,'analysis.dari'),'utf8'),'# user analysis\n');
   assert.equal(fs.readFileSync(path.join(target,'.ctrl'),'utf8'),'checkpoint');
   const yaml=fs.readFileSync(patch,'utf8');
@@ -119,13 +135,13 @@ test('install-profile refreshes releases, links current bundles and preserves us
   assert(!yaml.split('\n').some(line=>line.trim()==='[]'));
   assert.equal(yaml.split('id: llm-deepseek\n').length-1,1);assert(yaml.includes('MALFORMED_RESPONSE'));
   assert.equal(yaml.split('# BEGIN dataseer-ic candidate profile').length-1,1);
-  assert.match(yaml,/id: skill-office\n  disabled: true/);
+  assert.match(yaml,/id: skill-office\r?\n  disabled: true/);
   assert.match(yaml,/includeHarnessIdentity: false/);
   assert(!yaml.includes('id: preset-dari\n'),'The preset patch belongs to its package, not the profile patch');
   assert.deepEqual(fs.readFileSync(path.join(target,'packages/dsh-preset-dari/cordis.patch.yml')),fs.readFileSync(path.join(f.dari,'packages/dsh/dsh-preset-dari/cordis.patch.yml')));
   for(const name of ['dsh-plugin-dari','dsh-preset-dari']){
    const pluginPatch=fs.readFileSync(path.join(target,'packages',name,'cordis.patch.yml'),'utf8');
-   assert.match(pluginPatch,/name: ["']@local\/dsh-plugin-dari["']\n[ \t]+config: \{\}/);
+   assert.match(pluginPatch,/name: ["']@local\/dsh-plugin-dari["']\r?\n[ \t]+config: \{\}/);
   }
   assert.deepEqual(fs.readFileSync(path.join(target,'runtime/pnpm-lock.yaml')),fs.readFileSync(path.join(f.repo,'runtime/pnpm-lock.yaml')));
   assert(readCalls(f.log).filter(c=>c.cmd==='pnpm').every(c=>c.args.join(' ')==='install --frozen-lockfile --reporter=append-only'));
@@ -174,9 +190,13 @@ test('deploy isolates ports, preserves workspaces and leaves releases intact on 
     printf '%s' '${JSON.stringify({window:{endExclusive:metadata.anchor_utc},database:{sha256:metadata.sha256}})}' > "{{output}}/manifest.json"
     printf 'generated\\n' >> generation.log
 `);
-  for(const port of ['10924','10925']){
-   success(f.invoke(['deploy',port]));const target=f.target(port);
-   for(const file of ['run.sh','run-dsh.sh','.ctrl','demo-ws','runtime/pnpm-lock.yaml','packages/dsh-plugin-dari/lib/index.mjs','packages/dsh-plugin-dari-client/lib/client.mjs'])assert(fs.existsSync(path.join(target,file)),file);
+  for(const [port,env] of [['10924',{}],['10925',{DARI_INTERACTIVE_CHARTS:'0'}]]){
+   const start=readCalls(f.log).length;
+   success(f.invoke(['deploy',port],env));const target=f.target(port);
+   const builds=readCalls(f.log).slice(start).filter(c=>c.args.join(' ')==='run build'||c.cmd==='bundle-dsh-client');
+   assert.deepEqual(builds.map(c=>c.cmd),port==='10924'?['npm','pnpm','bundle-dsh-client']:['pnpm']);
+   assert.equal(installedClient(target),port==='10924'?'// built\n// interactive renderer\n':'// built\n');
+   for(const file of ['run.sh','run-dsh.sh','.ctrl','demo-ws','runtime/pnpm-lock.yaml','packages/dsh-plugin-dari/lib/index.mjs'])assert(fs.existsSync(path.join(target,file)),file);
    assert.equal(fs.readFileSync(path.join(target,'db.sqlite'),'utf8'),'database');
    assert.deepEqual(JSON.parse(fs.readFileSync(path.join(target,'db.sqlite.json'))),metadata);
    const deployed = JSON.parse(fs.readFileSync(path.join(target,'demo-ws/dari.json')));
@@ -207,10 +227,20 @@ test('deploy isolates ports, preserves workspaces and leaves releases intact on 
   assert.equal(fs.statSync(otherControl).mtimeMs,otherMtime);
   assert.equal(fs.readFileSync(path.join(target,'ic-model.wasm'),'utf8'),'fresh model');
   const before=fs.readFileSync(published(target));
+  const uiBefore=installedClient(target);
+  assert.equal(uiBefore,'// built\n// interactive renderer\n');
+  const uiStart=readCalls(f.log).length;
+  const uiFailed=f.invoke(['deploy','10924'],{FAIL_UI_BUILD:'1'});
+  assert.notEqual(uiFailed.status,0);assert.match(uiFailed.stderr,/UI build failed/);
+  assert.deepEqual(readCalls(f.log).slice(uiStart).map(c=>c.cmd),['npm']);
+  assert.equal(installedClient(target),uiBefore);
+  assert.deepEqual(fs.readFileSync(published(target)),before);
+  assert.equal(fs.statSync(control).mtimeMs,deployedMtime);
   const failed=f.invoke(['deploy','10924'],{FAIL_BUILD:'1'});
   assert.notEqual(failed.status,0);assert.match(failed.stderr,/构建失败/);
   assert.equal(fs.statSync(control).mtimeMs,deployedMtime);
   assert.deepEqual(fs.readFileSync(published(target)),before);
+  assert.equal(installedClient(target),uiBefore);
   assert.equal(fs.readFileSync(path.join(f.repo,'exam/generation.log'),'utf8'),'generated\ngenerated\n');
   fs.writeFileSync(source,'bad copy');
   fs.writeFileSync(source+'.json',JSON.stringify(metadata));
@@ -259,7 +289,6 @@ test('only touching .ctrl restarts the isolated fake runtime',{skip:!realWatcher
 test('run-exam starts the examiner profile with the shared patched runtime',()=>{
  const f=fixture();try{
   const scripts=path.join(f.repo,'scripts');
-  fs.mkdirSync(scripts);
   fs.copyFileSync(path.join(REPO,'scripts/capture-token.mjs'),path.join(scripts,'capture-token.mjs'));
   success(f.invoke(['run-exam','10922']));
   const target=f.target('10922',path.join(f.repo,'.deploy/exam'));

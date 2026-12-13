@@ -1,0 +1,17 @@
+{
+  "preferenceKey": "dataseer-ic.classic",
+  "fontFamily": "-apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, \"PingFang SC\", \"Microsoft YaHei\", sans-serif",
+  "fontSize": 14,
+  "radius": 6,
+  "axisFontSize": 12,
+  "lineWidth": 2.5,
+  "pointSize": 6,
+  "light": {
+    "primary": "#1677ff",
+    "palette": ["#5B8FF9", "#5AD8A6", "#5D7092", "#F6BD16", "#6F5EF9", "#6DC8EC", "#945FB9", "#FF9845", "#1E9493", "#FF99C3"]
+  },
+  "dark": {
+    "primary": "#69b1ff",
+    "palette": ["#5B8FF9", "#5AD8A6", "#5D7092", "#F6BD16", "#6F5EF9", "#6DC8EC", "#945FB9", "#FF9845", "#1E9493", "#FF99C3"]
+  }
+}

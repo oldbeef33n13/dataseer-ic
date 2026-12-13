@@ -1,0 +1,19 @@
+data storage = query_remote! {
+    let d = from(ic::STORAGE_DEVICE);
+    let rows = d |> project({
+        device: d.name,
+        status: d.unified_status,
+        usage: d.used_capacity_rate,
+        used: d.used_capacity,
+        free: d.un_used_capacity,
+        total: d.total_capacity,
+        created: to_datetime_utc(d.create_time)
+    });
+    rows |> order_by(desc(rows.usage)) |> truncate(110)
+};
+answer tree! { Answer [
+    h1 ["存储设备容量与利用率"],
+    Table(data = storage, spec = {
+        columns: [$.device, $.status, $.usage, $.used, $.free, $.total, $.created]
+    })
+] };
