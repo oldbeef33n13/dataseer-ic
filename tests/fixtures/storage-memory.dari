@@ -1,0 +1,31 @@
+data ctx = context! { now: Context::Now };
+data zone = TimeZone("Asia/Shanghai");
+data windows = time_windows(
+    {epoch_millis: ctx.now, time_zone: zone},
+    {unit: TimeUnit::Day, count: 30, mode: WindowMode::Complete}
+);
+data start_at = windows[0].start.date_time_utc;
+data end_at = windows[29].end.date_time_utc;
+
+data daily = query_remote! {
+    let k = from(ic::STORAGE_DEVICE_KPI);
+    let windowed = k |> filter(k.ts >= start_at && k.ts < end_at);
+    let keyed = windowed |> group_by({day: calendar_bucket(k.ts, CalendarUnit::Day, zone)});
+    let g = keyed |> project({
+        day: keyed.day,
+        memory: avg(k.memory_usage),
+        samples: count(k.memory_usage),
+        devices: count_distinct(k.res_id)
+    });
+    g |> order_by(asc(g.day)) |> top(100)
+};
+
+answer tree! { Answer [
+    LineChart(data = daily, spec = {
+        title: "存储设备内存使用率日均趋势",
+        x: $.day,
+        value: $.memory,
+        value_label: "内存使用率",
+        formats: {day: {time_zone: zone, date_style: DateStyle::Date}}
+    })
+] };

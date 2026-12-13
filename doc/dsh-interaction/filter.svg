@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1140 754" width="1140" height="754" role="img" aria-labelledby="title desc">
+  <title id="title">选择重要告警，只更新指定明细表</title>
+  <desc id="desc">用户向饼图与两张表发送将对照表翻到第 402 页。用户向饼图与两张表发送点击橙色的“重要”扇区。饼图与两张表向DSH 动作服务发送page 目标表与类别索引。DSH 动作服务向IC 查询执行器发送按原始级别键筛选第一表。IC 查询执行器向DSH 动作服务发送1,842 条，返回第 1 页。DSH 动作服务向饼图与两张表发送只替换目标表的结果。饼图与两张表向用户发送对照表仍在第 402 页。用户向饼图与两张表发送清除类别筛选。饼图与两张表向DSH 动作服务发送page 移除该维度条件。DSH 动作服务向饼图与两张表发送第一表恢复 10,046 条</desc>
+  <defs>
+    <marker id="next" viewBox="0 0 10 10" markerWidth="6" markerHeight="6" refX="9" refY="5" orient="auto"><path d="M0,0 L10,5 0,10Z" fill="#1867c0"/></marker>
+    <marker id="back" viewBox="0 0 10 10" markerWidth="6" markerHeight="6" refX="9" refY="5" orient="auto"><path d="M0,0 L10,5 0,10Z" fill="#007e73"/></marker>
+  </defs>
+  <rect x="1" y="1" width="1138" height="752" fill="white" stroke="#d6e0ee" rx="16"/>
+  <g font-family="Segoe UI, PingFang SC, Microsoft YaHei, sans-serif" fill="#142c4a">
+    <text x="25" y="39" font-size="21" font-weight="700">02　选择重要告警，只更新指定明细表</text>
+    <text x="1114" y="37" text-anchor="end" font-size="15" fill="#566e8a">实线为请求　 ·　虚线为返回</text>
+    <rect x="25" y="61" width="230" height="48" rx="9" fill="#e8f8f5"/>
+    <text x="140" y="91" text-anchor="middle" font-size="19" font-weight="600">用户</text>
+    <path d="M140,109 V683" stroke="#bdcde0" stroke-width="1.5" stroke-dasharray="5 5"/>
+    <rect x="312" y="61" width="230" height="48" rx="9" fill="#edf5ff"/>
+    <text x="427" y="91" text-anchor="middle" font-size="19" font-weight="600">饼图与两张表</text>
+    <path d="M427,109 V683" stroke="#bdcde0" stroke-width="1.5" stroke-dasharray="5 5"/>
+    <rect x="599" y="61" width="230" height="48" rx="9" fill="#edf5ff"/>
+    <text x="714" y="91" text-anchor="middle" font-size="19" font-weight="600">DSH 动作服务</text>
+    <path d="M714,109 V683" stroke="#bdcde0" stroke-width="1.5" stroke-dasharray="5 5"/>
+    <rect x="886" y="61" width="230" height="48" rx="9" fill="#edf5ff"/>
+    <text x="1001" y="91" text-anchor="middle" font-size="19" font-weight="600">IC 查询执行器</text>
+    <path d="M1001,109 V683" stroke="#bdcde0" stroke-width="1.5" stroke-dasharray="5 5"/>
+    <path d="M140,154 H427" stroke="#1867c0" stroke-width="2" marker-end="url(#next)"/>
+    <circle cx="140" cy="154" r="4" fill="#1867c0"/>
+    <rect x="181" y="123" width="205" height="26" fill="white"/>
+    <text x="283.5" y="143" fill="#1867c0" font-size="17" text-anchor="middle">将对照表翻到第 402 页</text>
+    <path d="M140,209 H427" stroke="#1867c0" stroke-width="2" marker-end="url(#next)"/>
+    <circle cx="140" cy="209" r="4" fill="#1867c0"/>
+    <rect x="178" y="178" width="211" height="26" fill="white"/>
+    <text x="283.5" y="198" fill="#1867c0" font-size="17" text-anchor="middle">点击橙色的“重要”扇区</text>
+    <path d="M427,264 H714" stroke="#1867c0" stroke-width="2" marker-end="url(#next)"/>
+    <circle cx="427" cy="264" r="4" fill="#1867c0"/>
+    <rect x="468" y="233" width="205" height="26" fill="white"/>
+    <text x="570.5" y="253" fill="#1867c0" font-size="17" text-anchor="middle">page 目标表与类别索引</text>
+    <path d="M714,319 H1001" stroke="#1867c0" stroke-width="2" marker-end="url(#next)"/>
+    <circle cx="714" cy="319" r="4" fill="#1867c0"/>
+    <rect x="752" y="288" width="211" height="26" fill="white"/>
+    <text x="857.5" y="308" fill="#1867c0" font-size="17" text-anchor="middle">按原始级别键筛选第一表</text>
+    <path d="M1001,374 H714" stroke="#007e73" stroke-width="2" stroke-dasharray="7 4" marker-end="url(#back)"/>
+    <circle cx="1001" cy="374" r="4" fill="#007e73"/>
+    <rect x="754" y="343" width="206" height="26" fill="white"/>
+    <text x="857.5" y="363" fill="#007e73" font-size="17" text-anchor="middle">1,842 条，返回第 1 页</text>
+    <path d="M714,429 H427" stroke="#007e73" stroke-width="2" stroke-dasharray="7 4" marker-end="url(#back)"/>
+    <circle cx="714" cy="429" r="4" fill="#007e73"/>
+    <rect x="482" y="398" width="177" height="26" fill="white"/>
+    <text x="570.5" y="418" fill="#007e73" font-size="17" text-anchor="middle">只替换目标表的结果</text>
+    <path d="M427,484 H140" stroke="#007e73" stroke-width="2" stroke-dasharray="7 4" marker-end="url(#back)"/>
+    <circle cx="427" cy="484" r="4" fill="#007e73"/>
+    <rect x="190" y="453" width="187" height="26" fill="white"/>
+    <text x="283.5" y="473" fill="#007e73" font-size="17" text-anchor="middle">对照表仍在第 402 页</text>
+    <path d="M140,539 H427" stroke="#1867c0" stroke-width="2" marker-end="url(#next)"/>
+    <circle cx="140" cy="539" r="4" fill="#1867c0"/>
+    <rect x="221" y="508" width="124" height="26" fill="white"/>
+    <text x="283.5" y="528" fill="#1867c0" font-size="17" text-anchor="middle">清除类别筛选</text>
+    <path d="M427,594 H714" stroke="#1867c0" stroke-width="2" marker-end="url(#next)"/>
+    <circle cx="427" cy="594" r="4" fill="#1867c0"/>
+    <rect x="477" y="563" width="187" height="26" fill="white"/>
+    <text x="570.5" y="583" fill="#1867c0" font-size="17" text-anchor="middle">page 移除该维度条件</text>
+    <path d="M714,649 H427" stroke="#007e73" stroke-width="2" stroke-dasharray="7 4" marker-end="url(#back)"/>
+    <circle cx="714" cy="649" r="4" fill="#007e73"/>
+    <rect x="472" y="618" width="197" height="26" fill="white"/>
+    <text x="570.5" y="638" fill="#007e73" font-size="17" text-anchor="middle">第一表恢复 10,046 条</text>
+    <rect x="25" y="697" width="1090" height="38" rx="8" fill="#f3f7fb"/>
+    <text x="42" y="722" font-size="16" fill="#415775">目标由声明限定，值由服务端按原始分组键解析。对照表的页码、排序与搜索均独立。</text>
+  </g>
+</svg>

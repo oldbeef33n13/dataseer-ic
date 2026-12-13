@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1140 919" width="1140" height="919" role="img" aria-labelledby="title desc">
+  <title id="title">从类型日均值逐层核对样本</title>
+  <desc id="desc">用户向折线图与明细发送点击无线接入点 47.03%。折线图与明细向DSH 动作服务发送drill 图点与站点动作。DSH 动作服务向IC 查询执行器发送限定原日期、类型及租户。IC 查询执行器向DSH 动作服务发送按站点汇总有效样本。DSH 动作服务向折线图与明细发送2 个站点，42 + 21 次。用户向折线图与明细发送选择江州总部。折线图与明细向DSH 动作服务发送children 使用本站凭据。DSH 动作服务向IC 查询执行器发送保留范围并限定江州总部。IC 查询执行器向DSH 动作服务发送2 台设备，各 21 次采样。DSH 动作服务向折线图与明细发送展示本站设备明细。用户向折线图与明细发送返回并选择另一站点。折线图与明细向DSH 动作服务发送children 切换站点凭据。DSH 动作服务向折线图与明细发送仅返回本站 1 台设备</desc>
+  <defs>
+    <marker id="next" viewBox="0 0 10 10" markerWidth="6" markerHeight="6" refX="9" refY="5" orient="auto"><path d="M0,0 L10,5 0,10Z" fill="#1867c0"/></marker>
+    <marker id="back" viewBox="0 0 10 10" markerWidth="6" markerHeight="6" refX="9" refY="5" orient="auto"><path d="M0,0 L10,5 0,10Z" fill="#007e73"/></marker>
+  </defs>
+  <rect x="1" y="1" width="1138" height="917" fill="white" stroke="#d6e0ee" rx="16"/>
+  <g font-family="Segoe UI, PingFang SC, Microsoft YaHei, sans-serif" fill="#142c4a">
+    <text x="25" y="39" font-size="21" font-weight="700">03　从类型日均值逐层核对样本</text>
+    <text x="1114" y="37" text-anchor="end" font-size="15" fill="#566e8a">实线为请求　 ·　虚线为返回</text>
+    <rect x="25" y="61" width="230" height="48" rx="9" fill="#e8f8f5"/>
+    <text x="140" y="91" text-anchor="middle" font-size="19" font-weight="600">用户</text>
+    <path d="M140,109 V848" stroke="#bdcde0" stroke-width="1.5" stroke-dasharray="5 5"/>
+    <rect x="312" y="61" width="230" height="48" rx="9" fill="#edf5ff"/>
+    <text x="427" y="91" text-anchor="middle" font-size="19" font-weight="600">折线图与明细</text>
+    <path d="M427,109 V848" stroke="#bdcde0" stroke-width="1.5" stroke-dasharray="5 5"/>
+    <rect x="599" y="61" width="230" height="48" rx="9" fill="#edf5ff"/>
+    <text x="714" y="91" text-anchor="middle" font-size="19" font-weight="600">DSH 动作服务</text>
+    <path d="M714,109 V848" stroke="#bdcde0" stroke-width="1.5" stroke-dasharray="5 5"/>
+    <rect x="886" y="61" width="230" height="48" rx="9" fill="#edf5ff"/>
+    <text x="1001" y="91" text-anchor="middle" font-size="19" font-weight="600">IC 查询执行器</text>
+    <path d="M1001,109 V848" stroke="#bdcde0" stroke-width="1.5" stroke-dasharray="5 5"/>
+    <path d="M140,154 H427" stroke="#1867c0" stroke-width="2" marker-end="url(#next)"/>
+    <circle cx="140" cy="154" r="4" fill="#1867c0"/>
+    <rect x="181" y="123" width="205" height="26" fill="white"/>
+    <text x="283.5" y="143" fill="#1867c0" font-size="17" text-anchor="middle">点击无线接入点 47.03%</text>
+    <path d="M427,209 H714" stroke="#1867c0" stroke-width="2" marker-end="url(#next)"/>
+    <circle cx="427" cy="209" r="4" fill="#1867c0"/>
+    <rect x="472" y="178" width="196" height="26" fill="white"/>
+    <text x="570.5" y="198" fill="#1867c0" font-size="17" text-anchor="middle">drill 图点与站点动作</text>
+    <path d="M714,264 H1001" stroke="#1867c0" stroke-width="2" marker-end="url(#next)"/>
+    <circle cx="714" cy="264" r="4" fill="#1867c0"/>
+    <rect x="752" y="233" width="211" height="26" fill="white"/>
+    <text x="857.5" y="253" fill="#1867c0" font-size="17" text-anchor="middle">限定原日期、类型及租户</text>
+    <path d="M1001,319 H714" stroke="#007e73" stroke-width="2" stroke-dasharray="7 4" marker-end="url(#back)"/>
+    <circle cx="1001" cy="319" r="4" fill="#007e73"/>
+    <rect x="769" y="288" width="177" height="26" fill="white"/>
+    <text x="857.5" y="308" fill="#007e73" font-size="17" text-anchor="middle">按站点汇总有效样本</text>
+    <path d="M714,374 H427" stroke="#007e73" stroke-width="2" stroke-dasharray="7 4" marker-end="url(#back)"/>
+    <circle cx="714" cy="374" r="4" fill="#007e73"/>
+    <rect x="472" y="343" width="198" height="26" fill="white"/>
+    <text x="570.5" y="363" fill="#007e73" font-size="17" text-anchor="middle">2 个站点，42 + 21 次</text>
+    <path d="M140,429 H427" stroke="#1867c0" stroke-width="2" marker-end="url(#next)"/>
+    <circle cx="140" cy="429" r="4" fill="#1867c0"/>
+    <rect x="221" y="398" width="124" height="26" fill="white"/>
+    <text x="283.5" y="418" fill="#1867c0" font-size="17" text-anchor="middle">选择江州总部</text>
+    <path d="M427,484 H714" stroke="#1867c0" stroke-width="2" marker-end="url(#next)"/>
+    <circle cx="427" cy="484" r="4" fill="#1867c0"/>
+    <rect x="467" y="453" width="206" height="26" fill="white"/>
+    <text x="570.5" y="473" fill="#1867c0" font-size="17" text-anchor="middle">children 使用本站凭据</text>
+    <path d="M714,539 H1001" stroke="#1867c0" stroke-width="2" marker-end="url(#next)"/>
+    <circle cx="714" cy="539" r="4" fill="#1867c0"/>
+    <rect x="752" y="508" width="211" height="26" fill="white"/>
+    <text x="857.5" y="528" fill="#1867c0" font-size="17" text-anchor="middle">保留范围并限定江州总部</text>
+    <path d="M1001,594 H714" stroke="#007e73" stroke-width="2" stroke-dasharray="7 4" marker-end="url(#back)"/>
+    <circle cx="1001" cy="594" r="4" fill="#007e73"/>
+    <rect x="751" y="563" width="214" height="26" fill="white"/>
+    <text x="857.5" y="583" fill="#007e73" font-size="17" text-anchor="middle">2 台设备，各 21 次采样</text>
+    <path d="M714,649 H427" stroke="#007e73" stroke-width="2" stroke-dasharray="7 4" marker-end="url(#back)"/>
+    <circle cx="714" cy="649" r="4" fill="#007e73"/>
+    <rect x="491" y="618" width="159" height="26" fill="white"/>
+    <text x="570.5" y="638" fill="#007e73" font-size="17" text-anchor="middle">展示本站设备明细</text>
+    <path d="M140,704 H427" stroke="#1867c0" stroke-width="2" marker-end="url(#next)"/>
+    <circle cx="140" cy="704" r="4" fill="#1867c0"/>
+    <rect x="195" y="673" width="177" height="26" fill="white"/>
+    <text x="283.5" y="693" fill="#1867c0" font-size="17" text-anchor="middle">返回并选择另一站点</text>
+    <path d="M427,759 H714" stroke="#1867c0" stroke-width="2" marker-end="url(#next)"/>
+    <circle cx="427" cy="759" r="4" fill="#1867c0"/>
+    <rect x="467" y="728" width="206" height="26" fill="white"/>
+    <text x="570.5" y="748" fill="#1867c0" font-size="17" text-anchor="middle">children 切换站点凭据</text>
+    <path d="M714,814 H427" stroke="#007e73" stroke-width="2" stroke-dasharray="7 4" marker-end="url(#back)"/>
+    <circle cx="714" cy="814" r="4" fill="#007e73"/>
+    <rect x="477" y="783" width="187" height="26" fill="white"/>
+    <text x="570.5" y="803" fill="#007e73" font-size="17" text-anchor="middle">仅返回本站 1 台设备</text>
+    <rect x="25" y="862" width="1090" height="38" rx="8" fill="#f3f7fb"/>
+    <text x="42" y="887" font-size="16" fill="#415775">以有效采样次数加权复核主值。返回站点列表沿用原图点，切换站点不会沿用上一站的设备。</text>
+  </g>
+</svg>

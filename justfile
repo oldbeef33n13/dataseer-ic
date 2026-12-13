@@ -12,12 +12,133 @@ default:
 update-deps:
     pnpm install --ignore-scripts
 
-# 构建所有包到发布目录 dist/（不进入版本控制）。
+# 构建工作台、图表探索器和浏览器渲染器。
+build-ui:
+    #!/usr/bin/env bash
+    set -euo pipefail
+    cd vendors/dataseer-ui
+    [ -d node_modules ] || npm ci --no-audit --no-fund
+    npm run build
+
+# 将已验证的图表和表格渲染器打包进问数客户端，不写入运行中的 DSH profile。
+build-interaction: build-ui
+    #!/usr/bin/env bash
+    set -euo pipefail
+    DARI_REPO="$PWD/vendors/dari" just build-dsh-dari
+    node scripts/bundle-dsh-client.mjs
+
+# 在本仓库内检查 DARI 执行、DSH 交付和 UI 离线渲染。
+test-interaction: build-interaction
+    #!/usr/bin/env bash
+    set -euo pipefail
+    node vendors/dari/tests/ports-test.ts
+    node vendors/dari/tests/interaction-test.ts
+    node vendors/dari/tests/interaction-manifest-test.ts
+    node vendors/dari/tests/table-preview-test.ts
+    node vendors/dari/tests/pivot-table-test.ts
+    node vendors/dari/tests/figure-preview-test.ts
+    node vendors/dari/packages/dsh/dsh-plugin-dari/tests/device-actions-test.ts
+    node vendors/dari/packages/dsh/dsh-plugin-dari/tests/view-actions-test.ts
+    node vendors/dari/packages/dsh/dsh-plugin-dari-client/tests/client-test.mjs
+    node --test tests/interaction-browser.test.mjs
+    node --test vendors/dataseer-ui/apps/dsh/line.test.mjs vendors/dataseer-ui/apps/dsh/figure.test.mjs vendors/dataseer-ui/apps/dsh/table.test.mjs
+    (
+      cd vendors/dari/packages/dsh/dsh-plugin-dari
+      node --import ./scripts/markdown-loader.mjs tests/smoke.ts
+      node --import ./scripts/markdown-loader.mjs tests/chart-row-identity-test.ts
+      node --import ./scripts/markdown-loader.mjs tests/device-drill-test.ts
+    )
+    cd vendors/dataseer-ui
+    npm run test:offline
+    npm run verify:standalone
+    npm run verify:dsh-fixtures
+
+# 用 IC 模型和临时合成数据库核对设备和站点下钻，不读取当前部署的数据。
+[positional-arguments]
+test-device-drill model="":
+    #!/usr/bin/env bash
+    set -euo pipefail
+    model="$1"
+    if [[ -z "$model" ]]; then
+      just build-model
+      model="$PWD/vendors/lab-ontology/dist/ic-model.wasm"
+    fi
+    [ -d vendors/dari/node_modules ] || npm --prefix vendors/dari ci --ignore-scripts
+    node tests/device-drill-sqlite.mjs "$model"
+    node tests/table-page-sqlite.mjs "$model"
+    node tests/table-filter-sqlite.mjs "$model"
+    node tests/table-joined-sqlite.mjs "$model"
+    node tests/union-page-sqlite.mjs "$model"
+    node tests/table-localization-sqlite.mjs "$model"
+
+# 用本地 IC 模型校验字段符号，生成展示知识和独立预览。
+[positional-arguments]
+presentation model="vendors/lab-ontology/dist/ic-model.wasm":
+    #!/usr/bin/env bash
+    set -euo pipefail
+    python3_bin="$(command -v python || command -v python3)"
+    "$python3_bin" -X utf8 scripts/presentation/build.py --model "$1"
+
+# 将已校订的展示 YAML 编译成与模型逐字节匹配的运行文件。
+[positional-arguments]
+compile-presentation model="vendors/lab-ontology/dist/ic-model.wasm" output=".deploy/presentation/runtime/ic-model.presentation.json":
+    #!/usr/bin/env bash
+    set -euo pipefail
+    python3_bin="$(command -v python || command -v python3)"
+    "$python3_bin" -X utf8 scripts/presentation/build.py --model "$1" --compile "$2"
+
+# 复核展示知识、格式化样例和隔离的 Dari 查询。
+[positional-arguments]
+test-presentation model="vendors/lab-ontology/dist/ic-model.wasm":
+    #!/usr/bin/env bash
+    set -euo pipefail
+    python3_bin="$(command -v python || command -v python3)"
+    "$python3_bin" -X utf8 scripts/presentation/build.py --model "$1" --check
+    node --test scripts/presentation/format.test.mjs scripts/presentation/preview.test.mjs
+    node vendors/dari/tests/presentation-catalog-test.ts
+    node vendors/dari/tests/presentation-lookup-test.ts
+    node vendors/dari/tests/projected-display-test.ts
+    node vendors/dari/tests/field-format-test.ts
+    just compile-presentation "$1"
+    node scripts/presentation/check.mjs "$1" .deploy/presentation/runtime/ic-model.presentation.json
+
+# 试派 I 系列并核验题面。传入考生会话名可输出 exam_enqueue_tasks 的参数。
+[positional-arguments]
+plan-i-exam session="":
+    #!/usr/bin/env bash
+    set -euo pipefail
+    node tests/interaction-exam/plan.mjs "$1"
+
+# 仅用于隔离端口。每次创建全新工作区和基准会话，不向模型发问。
+[positional-arguments]
+run-i-trial port:
+    #!/usr/bin/env bash
+    set -euo pipefail
+    [[ "$1" =~ ^[1-9][0-9]{0,4}$ ]] && (( $1 <= 65535 )) || exit 2
+    umask 077
+    root="$PWD"
+    export DSH_HOME="{{exam_deploy_root}}/$1/dsh"
+    [[ -f "$DSH_HOME/db.sqlite.json" && -f "$DSH_HOME/db.sqlite" && -f "$DSH_HOME/ic-model.wasm" && -x "$DSH_HOME/runtime/node_modules/.bin/dsh" ]]
+    export IC_TRIAL_HOME="$(realpath "$DSH_HOME")"
+    cd "$DSH_HOME"
+    node -e 'require("node:net").createServer().listen(+process.argv[1],"127.0.0.1",function(){this.close()})' "$1"
+    printf '{"stage":"starting"}\n' >trial-status.json
+    "$DSH_HOME/runtime/node_modules/.bin/dsh" --profile web --patch "$root/tests/interaction-exam/trial.patch.yml" --port "$1" --host 127.0.0.1 --no-open | node "$root/scripts/capture-token.mjs" "$DSH_HOME/trial-token"
+
+# 运行浏览器复核，结果和截图仅保存在本地。
+[positional-arguments]
+check-i-trial port:
+    #!/usr/bin/env bash
+    set -euo pipefail
+    [[ "$1" =~ ^[1-9][0-9]{0,4}$ ]] && (( $1 <= 65535 )) || exit 2
+    node tests/interaction-exam/browser.mjs "{{exam_deploy_root}}/$1/dsh" ".deploy/i-results/$1"
+
+# 构建 DARI 和 DSH 插件到引擎仓库的 dist/。
 build-dsh-dari:
     #!/usr/bin/env bash
     set -euo pipefail
     command -v pnpm >/dev/null 2>&1 || { printf 'build: 需要 pnpm\n' >&2; exit 1; }
-    # 插件随 dari 仓库演进：默认从同级 ../dari 构建，可用 DARI_REPO 指定。
+    # 默认使用本仓库锁定的引擎子模块。
     DARI_REPO="${DARI_REPO:-$PWD/vendors/dari}"
     # 首次构建前补齐依赖：引擎用 npm，插件用 pnpm。
     [ -d "$DARI_REPO/node_modules" ] || npm --prefix "$DARI_REPO" ci --ignore-scripts
@@ -65,10 +186,16 @@ deploy deploy_port model="" data="":
       fi
     fi
     [[ -f "$DATAFILE" ]] || { printf 'deploy: 找不到数据库 %s，请为该端口生成数据\n' "$DATAFILE" >&2; exit 1; }
-    just build-dsh-dari
+    # 默认将 UI 随问数插件发布。显式指定独立引擎或关闭增强时沿用 Markdown 交付。
+    if [[ "${DARI_INTERACTIVE_CHARTS:-1}" == 1 && -z "${DARI_REPO:-}" ]]; then
+      just build-interaction
+    else
+      just build-dsh-dari
+    fi
     mkdir -p "$DEPLOY_DIR"
     node --input-type=module - "$DEPLOY_DIR" "$MODEL" "$DATAFILE" "$DOMAIN" <<'JS'
-    import { copyFileSync, createReadStream, mkdirSync, mkdtempSync, readFileSync, renameSync, rmSync, writeFileSync } from 'node:fs';
+    import { copyFileSync, createReadStream, existsSync, mkdirSync, mkdtempSync, readFileSync, renameSync, rmSync, writeFileSync } from 'node:fs';
+    import { execFileSync } from 'node:child_process';
     import { createHash } from 'node:crypto';
     import { join, resolve } from 'node:path';
 
@@ -92,6 +219,13 @@ deploy deploy_port model="" data="":
       const config = { version: 1, domain, model: resolve(directory, 'ic-model.wasm'), dataFile: resolve(directory, 'db.sqlite') };
       writeFileSync(join(staging, 'db.sqlite.json'), JSON.stringify(metadata, null, 2) + '\n');
       copyFileSync(model, join(staging, 'ic-model.wasm'));
+      const catalog = 'ic-model.presentation.json';
+      const usePresentation = domain === 'ic' && process.env.IC_PRESENTATION !== '0' &&
+        existsSync('vendors/lab-ontology/icloud_model/presentation/bindings.yaml');
+      if (usePresentation) {
+        execFileSync('just', ['compile-presentation', resolve(staging, 'ic-model.wasm'), resolve(staging, catalog)],
+          { stdio: 'inherit' });
+      }
       const configText = JSON.stringify(config, null, 2) + '\n';
       writeFileSync(join(staging, 'dari.json'), configText);
       writeFileSync(join(staging, 'exam-dari.json'), configText);
@@ -100,6 +234,8 @@ deploy deploy_port model="" data="":
         renameSync(join(staging, 'db.sqlite.json'), config.dataFile + '.json');
       }
       renameSync(join(staging, 'ic-model.wasm'), config.model);
+      if (usePresentation) renameSync(join(staging, catalog), join(directory, catalog));
+      else rmSync(join(directory, catalog), { force: true });
       renameSync(join(staging, 'dari.json'), join(workspace, 'dari.json'));
       renameSync(join(staging, 'exam-dari.json'), join(examWorkspace, 'dari.json'));
     } finally {

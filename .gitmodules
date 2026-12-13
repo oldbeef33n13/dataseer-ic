@@ -1,6 +1,6 @@
 [submodule "vendors/dari"]
 	path = vendors/dari
-	url = https://github.com/hh9527/dari.git
+	url = https://github.com/oldbeef33n13/dari.git
 	branch = main
 [submodule "vendors/telora"]
 	path = vendors/telora
@@ -8,8 +8,12 @@
 	branch = main
 [submodule "vendors/lab-ontology"]
 	path = vendors/lab-ontology
-	url = https://github.com/hh9527/lab-ontology.git
+	url = https://github.com/oldbeef33n13/lab-ontology.git
 	branch = main
 [submodule "exam"]
 	path = exam
-	url = https://github.com/hh9527/dataseer-ic-exam.git
+	url = https://github.com/oldbeef33n13/dataseer-ic-exam.git
+[submodule "vendors/dataseer-ui"]
+	path = vendors/dataseer-ui
+	url = https://gitcode.com/DataSeer/dataseer-ui.git
+	branch = standalone-ui

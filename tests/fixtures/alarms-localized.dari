@@ -1,0 +1,24 @@
+data zone = TimeZone("Asia/Shanghai");
+data page = query_remote! {
+    let a = from(ic::CURRENT_ALARM);
+    let rows = a |> project({
+        alarm: a.alarm_name,
+        severity: a.alarm_severity,
+        kind: a.resource_kind,
+        target: a.managed_object_name,
+        site: a.location,
+        firstSeen: to_datetime_utc(a.alarm_occur_utc_raw),
+        lastSeen: to_datetime_utc(a.latest_occur_utc),
+        cleared: a.alarm_cleared
+    });
+    rows |> order_by(desc(rows.firstSeen)) |> truncate(110)
+};
+data time_format = { time_zone: zone, date_style: DateStyle::DateTime };
+answer tree! { Answer [
+    h1 [Lit(value = "当前告警清单")],
+    Table(data = page, spec = {
+        columns: [$.alarm, $.severity, $.kind, $.target, $.site, $.firstSeen, $.lastSeen, $.cleared],
+        formats: {firstSeen: time_format, lastSeen: time_format}
+    }),
+    p [Lit(value = "本表包含所有告警事件，按首次发生时间倒序排列，时间为上海时间。原表预览前 110 条，交互表每页 25 条。")]
+] };

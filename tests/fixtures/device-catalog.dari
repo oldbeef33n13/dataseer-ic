@@ -1,0 +1,45 @@
+data kind_labels = [
+    {value: ic::ResourceKind::Collaboration, label: "协作设备"},
+    {value: ic::ResourceKind::FcSwitch, label: "FC 交换机"},
+    {value: ic::ResourceKind::NetworkDevice, label: "网络设备"},
+    {value: ic::ResourceKind::PonElement, label: "PON 网元"},
+    {value: ic::ResourceKind::Server, label: "服务器"},
+    {value: ic::ResourceKind::Storage, label: "存储设备"},
+    {value: ic::ResourceKind::SystemService, label: "系统服务"},
+    {value: ic::ResourceKind::Unknown, label: "未知"}
+];
+
+data devices = query_remote! {
+    let u = from_union!(ic::DeviceBase, ic::DeviceBase::ALL);
+    let out = u |> project({
+        name: u.name,
+        kind: u.resource_kind,
+        device_class: u.resource_class,
+        ip: u.ip,
+        status: u.unified_status,
+        vendor: u.vendor
+    });
+    out |> order_by(asc(out.name)) |> truncate(110)
+};
+
+interaction! {
+    on devices.name in inventory {
+        open_profile();
+        navigate(to: ic::SITE, via: ic::DEVICE_BELONGS_TO_SITE);
+        action(ic::current_alarms);
+    }
+}
+
+answer tree! {
+    Answer [
+        h1 ["设备清单"],
+        Table(view="inventory", data = devices, spec = {
+            columns: [$.name, $.kind, $.device_class, $.ip, $.status, $.vendor],
+            labels: {
+                name: "设备名称", kind: "设备类型", device_class: "设备分类",
+                ip: "IP 地址", status: "运行状态", vendor: "厂商"
+            },
+            value_labels: {kind: $.kind.lookup!(kind_labels) |> unwrap_or("未标注类型")}
+        })
+    ]
+};

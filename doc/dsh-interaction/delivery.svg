@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1140 754" width="1140" height="754" role="img" aria-labelledby="title desc">
+  <title id="title">从一次提问到一份可交互的回答</title>
+  <desc id="desc">用户与 DSH向问数模型发送提问并指定交互范围。问数模型向DARI 服务发送dari_check 检查稿件。DARI 服务向IC 模型与数据库发送只核对契约与查询结构。IC 模型与数据库向DARI 服务发送返回类型与查询证明。DARI 服务向问数模型发送候选动作与限制。问数模型向DARI 服务发送修正后调用 dari_submit。DARI 服务向IC 模型与数据库发送按原查询读取数据。IC 模型与数据库向DARI 服务发送结果行、原始分组键与总数。DARI 服务向用户与 DSH发送一次交付原文、图表与已验证的交互附件。DARI 服务向问数模型发送回执列出实际生效的动作</desc>
+  <defs>
+    <marker id="next" viewBox="0 0 10 10" markerWidth="6" markerHeight="6" refX="9" refY="5" orient="auto"><path d="M0,0 L10,5 0,10Z" fill="#1867c0"/></marker>
+    <marker id="back" viewBox="0 0 10 10" markerWidth="6" markerHeight="6" refX="9" refY="5" orient="auto"><path d="M0,0 L10,5 0,10Z" fill="#007e73"/></marker>
+  </defs>
+  <rect x="1" y="1" width="1138" height="752" fill="white" stroke="#d6e0ee" rx="16"/>
+  <g font-family="Segoe UI, PingFang SC, Microsoft YaHei, sans-serif" fill="#142c4a">
+    <text x="25" y="39" font-size="21" font-weight="700">01　从一次提问到一份可交互的回答</text>
+    <text x="1114" y="37" text-anchor="end" font-size="15" fill="#566e8a">实线为请求　 ·　虚线为返回</text>
+    <rect x="25" y="61" width="230" height="48" rx="9" fill="#e8f8f5"/>
+    <text x="140" y="91" text-anchor="middle" font-size="19" font-weight="600">用户与 DSH</text>
+    <path d="M140,109 V683" stroke="#bdcde0" stroke-width="1.5" stroke-dasharray="5 5"/>
+    <rect x="312" y="61" width="230" height="48" rx="9" fill="#edf5ff"/>
+    <text x="427" y="91" text-anchor="middle" font-size="19" font-weight="600">问数模型</text>
+    <path d="M427,109 V683" stroke="#bdcde0" stroke-width="1.5" stroke-dasharray="5 5"/>
+    <rect x="599" y="61" width="230" height="48" rx="9" fill="#edf5ff"/>
+    <text x="714" y="91" text-anchor="middle" font-size="19" font-weight="600">DARI 服务</text>
+    <path d="M714,109 V683" stroke="#bdcde0" stroke-width="1.5" stroke-dasharray="5 5"/>
+    <rect x="886" y="61" width="230" height="48" rx="9" fill="#edf5ff"/>
+    <text x="1001" y="91" text-anchor="middle" font-size="19" font-weight="600">IC 模型与数据库</text>
+    <path d="M1001,109 V683" stroke="#bdcde0" stroke-width="1.5" stroke-dasharray="5 5"/>
+    <path d="M140,154 H427" stroke="#1867c0" stroke-width="2" marker-end="url(#next)"/>
+    <circle cx="140" cy="154" r="4" fill="#1867c0"/>
+    <rect x="195" y="123" width="177" height="26" fill="white"/>
+    <text x="283.5" y="143" fill="#1867c0" font-size="17" text-anchor="middle">提问并指定交互范围</text>
+    <path d="M427,209 H714" stroke="#1867c0" stroke-width="2" marker-end="url(#next)"/>
+    <circle cx="427" cy="209" r="4" fill="#1867c0"/>
+    <rect x="476" y="178" width="190" height="26" fill="white"/>
+    <text x="570.5" y="198" fill="#1867c0" font-size="17" text-anchor="middle">dari_check 检查稿件</text>
+    <path d="M714,264 H1001" stroke="#1867c0" stroke-width="2" marker-end="url(#next)"/>
+    <circle cx="714" cy="264" r="4" fill="#1867c0"/>
+    <rect x="761" y="233" width="194" height="26" fill="white"/>
+    <text x="857.5" y="253" fill="#1867c0" font-size="17" text-anchor="middle">只核对契约与查询结构</text>
+    <path d="M1001,319 H714" stroke="#007e73" stroke-width="2" stroke-dasharray="7 4" marker-end="url(#back)"/>
+    <circle cx="1001" cy="319" r="4" fill="#007e73"/>
+    <rect x="769" y="288" width="177" height="26" fill="white"/>
+    <text x="857.5" y="308" fill="#007e73" font-size="17" text-anchor="middle">返回类型与查询证明</text>
+    <path d="M714,374 H427" stroke="#007e73" stroke-width="2" stroke-dasharray="7 4" marker-end="url(#back)"/>
+    <circle cx="714" cy="374" r="4" fill="#007e73"/>
+    <rect x="500" y="343" width="142" height="26" fill="white"/>
+    <text x="570.5" y="363" fill="#007e73" font-size="17" text-anchor="middle">候选动作与限制</text>
+    <path d="M427,429 H714" stroke="#1867c0" stroke-width="2" marker-end="url(#next)"/>
+    <circle cx="427" cy="429" r="4" fill="#1867c0"/>
+    <rect x="462" y="398" width="216" height="26" fill="white"/>
+    <text x="570.5" y="418" fill="#1867c0" font-size="17" text-anchor="middle">修正后调用 dari_submit</text>
+    <path d="M714,484 H1001" stroke="#1867c0" stroke-width="2" marker-end="url(#next)"/>
+    <circle cx="714" cy="484" r="4" fill="#1867c0"/>
+    <rect x="778" y="453" width="159" height="26" fill="white"/>
+    <text x="857.5" y="473" fill="#1867c0" font-size="17" text-anchor="middle">按原查询读取数据</text>
+    <path d="M1001,539 H714" stroke="#007e73" stroke-width="2" stroke-dasharray="7 4" marker-end="url(#back)"/>
+    <circle cx="1001" cy="539" r="4" fill="#007e73"/>
+    <rect x="743" y="508" width="229" height="26" fill="white"/>
+    <text x="857.5" y="528" fill="#007e73" font-size="17" text-anchor="middle">结果行、原始分组键与总数</text>
+    <path d="M714,594 H140" stroke="#007e73" stroke-width="2" stroke-dasharray="7 4" marker-end="url(#back)"/>
+    <circle cx="714" cy="594" r="4" fill="#007e73"/>
+    <rect x="260" y="563" width="333" height="26" fill="white"/>
+    <text x="427" y="583" fill="#007e73" font-size="17" text-anchor="middle">一次交付原文、图表与已验证的交互附件</text>
+    <path d="M714,649 H427" stroke="#007e73" stroke-width="2" stroke-dasharray="7 4" marker-end="url(#back)"/>
+    <circle cx="714" cy="649" r="4" fill="#007e73"/>
+    <rect x="465" y="618" width="211" height="26" fill="white"/>
+    <text x="570.5" y="638" fill="#007e73" font-size="17" text-anchor="middle">回执列出实际生效的动作</text>
+    <rect x="25" y="697" width="1090" height="38" rx="8" fill="#f3f7fb"/>
+    <text x="42" y="722" font-size="16" fill="#415775">预检不读取业务行。图表组件挂载失败时，原文和原图仍可阅读。</text>
+  </g>
+</svg>

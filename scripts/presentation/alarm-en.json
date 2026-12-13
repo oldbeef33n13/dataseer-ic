@@ -1,0 +1,22 @@
+{
+  "AlarmRecord": "Alarm Record",
+  "csn": "Alarm Serial Number",
+  "cleared": "Clearance Status",
+  "clearUtc": "Clearance Time (UTC)",
+  "clearCategory": "Automatic Clearance Supported",
+  "acked": "Acknowledgment Status",
+  "ackUtc": "Acknowledgment or Unacknowledgment Time (UTC)",
+  "arriveUtc": "Arrival at the NMS (UTC)",
+  "latestOccurUtc": "Alarm Occurrence Time (UTC)",
+  "meDn": "Managed Object ID",
+  "meName": "Managed Object Name",
+  "meType": "Managed Object Type",
+  "eventType": "Event Type",
+  "alarmId": "Alarm ID",
+  "alarmName": "Alarm Name",
+  "severity": "Alarm Severity",
+  "probableCause": "X.733 Probable Cause Name",
+  "additionalInformation": "Additional Information",
+  "nativeMeDn": "Driver Resource ID",
+  "moi": "Location Information"
+}
