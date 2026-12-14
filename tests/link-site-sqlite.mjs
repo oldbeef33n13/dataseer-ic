@@ -47,6 +47,15 @@ try {
           ('unknown','shared','fc','sv',1),
           ('null','shared','n2','pon',NULL);
     `);
+    for(const table of ['EntNetworkElementView','PhysicalServerView','HuaweiStorageDevice','EntPonElement','FCSwitchDevice']){
+        db.exec(`ALTER TABLE ${table} ADD COLUMN tenantId TEXT DEFAULT 'alarm-tenant';
+            ALTER TABLE ${table} ADD COLUMN sn TEXT;`);
+    }
+    db.exec(`UPDATE PhysicalServerView SET sn='fallback';
+        CREATE TABLE T_CURRENT_ALARM(CSN INTEGER,MEDN TEXT,TENANTID TEXT,MECATEGORY TEXT);
+        INSERT INTO T_CURRENT_ALARM VALUES(1,'n1','alarm-tenant','NetworkElement'),(2,'fallback','alarm-tenant','PhysicalServer'),
+        (3,'fc','alarm-tenant','FCSwitchDevice'),(4,'disk','alarm-tenant','HuaweiStorageDevice'),(5,'pon','alarm-tenant','EntPonElement'),
+        (6,'n1','other','NetworkElement');`);
     const integration = await createIntegration({ model, database: path });
     try {
         const source = `data rows=query_remote! {
@@ -63,6 +72,11 @@ try {
         const run = text => resolve(compile(text),{}, {
             model:integration.executor, contextContractId:integration.options.contextContractId
         }).values.rows;
+        const alarmSites=source.replace('PHYSICAL_LINK_ENDPOINT_SITE','ALARM_MAIN_DEVICE_SITE')
+            .replace('PHYSICAL_LINK','CURRENT_ALARM').replace('physical_link_id','alarm_csn')
+            .replace(/.*filter\(deny_none.*\n/,'');
+        assert.deepEqual(run(alarmSites).map(r=>[r.id,r.n]),[['a',2],['b',1],['c',2]]);
+
         assert.deepEqual(run(source), [
             {id:'a',name:'同名',n:3}, {id:'b',name:'同名',n:2}, {id:'c',name:'其他',n:1}
         ]);
@@ -90,6 +104,22 @@ try {
             ('olt-onu','pon','pon','onu',2),('non-device','other','spl','other',2),
             ('loop','loop','n1','n1',2),('missing-status','none','unknown',NULL,NULL);
             INSERT INTO EntNetworkElementView(id) VALUES ('unknown');`);
+        // A and Z may satisfy separate conditions. Both must hold for the same device.
+        db.exec(`CREATE TABLE V_TENANT(REL_TENANT_ID TEXT, TENANT_NAME TEXT);
+          INSERT INTO V_TENANT VALUES ('t','target');
+          UPDATE EntNetworkElementView SET tenantId='t' WHERE id='n1';
+          UPDATE EntNetworkElementView SET neOsVersion='V' WHERE id='n2';`);
+        const nested=`data rows=query_remote! {
+          let l=from(ic::PHYSICAL_LINK); let d=from(ic::NETWORK_DEVICE); let t=from(ic::TENANT);
+          let hits=l |> filter(exists(ic::PHYSICAL_LINK_ATTACHED_DEVICE,l,d,
+            deny_none(d.ne_os_version=="V") && exists(ic::NETWORK_DEVICE_BELONGS_TO_TENANT,d,t,deny_none(t.tenant_name=="target"))));
+          let g=hits |> group_by({}); g |> project({n:count()})
+        };answer tree! {Answer [Table(data=rows,spec={columns:[$.n]})]};`;
+        assert.deepEqual(run(nested),[{n:0}]);
+        db.exec("UPDATE EntNetworkElementView SET tenantId='t' WHERE id='n2'");
+        assert.deepEqual(run(nested),[{n:3}]);
+        const byIdentity=`data rows=query_remote! {let d=from(ic::NETWORK_DEVICE); let g=d |> group_by({owner:d}); let r=g |> project({id:g.owner,n:count()}); r |> order_by(asc(r.id)) |> top(10)};answer tree! {Answer [Table(data=rows)]};`;
+        assert.deepEqual(run(byIdentity),run(byIdentity.replace("id:g.owner","id:g.owner.id")));
         const graph={datasets:{physical_link:{}},relations:{},types:{},tools:{},items:[],
             abstractDatasetUnions:integration.checker.abstractDatasetUnions};
         const route=routePoints(graph,{from:'datasets/physical_link',to:'ic::DeviceBase::ALL'}).paths[0];
@@ -97,11 +127,84 @@ try {
         assert.equal(route.edges[0].relation,'ic::DEVICE_ATTACHED_LINK');
         assert.deepEqual(route.edges[0].cardinality,{from:'Many0',to:'Many0'});
         const info=renderInfo({}, {data:readPoints(graph,{ids:['ic::DEVICE_ATTACHED_LINK']})})[0].text;
-        assert.match(info,/任一端/);
-        assert.doesNotMatch(info,/connect\(/);
+        assert.match(info,/两端设备/);
+        assert.match(info,/connect\(deny_none\(ic::DEVICE_ATTACHED_LINK\)/);
+        const endpoints=`data rows=query_remote! {
+            let d=from_union!(ic::DeviceBase,ic::DeviceBase::ALL);
+            let l=from(ic::PHYSICAL_LINK);
+            let n=from(ic::NETWORK_DEVICE);
+            let hits=d |> filter(exists(ic::DEVICE_ATTACHED_LINK,d,l,
+                exists(ic::PHYSICAL_LINK_ATTACHED_DEVICE,l,n,deny_none(n.ne_os_version=="V"))));
+            let rows=hits |> project({id:d.device_id});
+            rows |> order_by(asc(rows.id)) |> top(100)
+        };answer tree! {Answer [Table(data=rows)]};`;
+        assert.deepEqual(run(endpoints).map(row=>row.id),['n1','n2','pon']);
+        const expanded=endpoints.replace(/let hits=[^;]+;/,
+            'let hits=l |> connect(deny_none(ic::DEVICE_ATTACHED_LINK),d,l);');
+        const groupedLinks=expanded.replace('hits |> project({id:d.device_id})',
+            'hits |> group_by(d) |> project({id:d.device_id,n:count_distinct(l.physical_link_id)})');
+        assert.equal(run(groupedLinks).find(row=>row.id==='n1').n,4);
+        const inferred=groupedLinks.replace(/let d=from_union![^;]+;/,'')
+            .replace('ic::DEVICE_ATTACHED_LINK),d,l)','ic::DEVICE_ATTACHED_LINK)).as!(d)');
+        assert.deepEqual(run(inferred),run(groupedLinks));
+        const chain=inferred.replace(/let l=from[^;]+;\s*let n=from[^;]+;\s*let hits=l/,
+            `let hits=from(ic::NETWORK_DEVICE).as!(local)
+                |> filter(deny_none(local.ne_os_version=="V"))
+                |> connect(deny_none(ic::DEVICE_ATTACHED_LINK)).as!(l)`);
+        assert.deepEqual(run(chain).map(row=>row.id),['n1','n2','pon']);
+        const across=`data rows=query_remote! {
+            let src=from_union!(ic::DeviceBase,ic::DeviceBase::ALL);
+            let local=src |> filter(src.resource_kind==ic::ResourceKind::NetworkDevice);
+            let links=local |> connect(deny_none(ic::DEVICE_ATTACHED_LINK)).as!(link);
+            let peers=links |> connect(deny_none(ic::DEVICE_ATTACHED_LINK)).as!(peer);
+            let others=peers |> filter(src.resource_kind!=peer.resource_kind || src.device_id!=peer.device_id);
+            let grouped=others |> group_by(peer);
+            let result=grouped |> project({id:grouped.device_id});
+            result |> order_by(asc(result.id)) |> top(100)
+        };answer tree! {Answer [Table(data=rows)]};`;
+        assert.deepEqual(run(across).map(row=>row.id),['fc','n1','n2','pon','sv']);
+        assert.deepEqual(run(across.replace('grouped.device_id','grouped.peer.device_id')),run(across));
+        assert.throws(()=>compile(across.replace('grouped.device_id','grouped.src.device_id')),/grouped identity/);
+        const siteFilter=`data rows=query_remote! {
+            let d=from(ic::NETWORK_DEVICE);
+            let s=from(ic::SITE);
+            let matched=d |> filter(exists(ic::DEVICE_BELONGS_TO_SITE,d,s,deny_none(s.site_name=="同名")));
+            let linked=matched |> connect(deny_none(ic::DEVICE_BELONGS_TO_SITE),d,s);
+            let result=linked |> project({id:s.site_id});
+            result |> order_by(asc(result.id)) |> top(100)
+        };answer tree! {Answer [Table(data=rows)]};`;
+        assert.deepEqual(run(siteFilter),[{id:'a'},{id:'a'}]);
+        assert.throws(()=>compile(groupedLinks.replace('count_distinct(l.physical_link_id)','count()')), /展开|重复/);
+        const ids=run(expanded).map(row=>row.id);
+        assert.equal(ids.filter(id=>id==='n1').length,4);
+        assert.equal(ids.filter(id=>id==='pon').length,3);
+        assert.ok(!ids.includes('other'));
+        assert.equal(ids.filter(id=>id==='spl').length,1);
+        const managed=expanded.replace('DeviceBase::ALL','DeviceBase::MANAGED');
+        assert.deepEqual(run(managed).map(row=>row.id),ids.filter(id=>id!=='spl'));
+        assert.deepEqual(run(expanded.replace('ic::DeviceBase::ALL','[ic::PON_OLT,ic::PON_ONU]')).map(row=>row.id),
+            ids.filter(id=>id==='pon'||id==='onu'));
+        const classes=expanded.replace('ic::DeviceBase::ALL','[ic::PON_DEVICE]').replace('id:d.device_id','id:d.device_id,kind:d.resource_class');
+        assert.deepEqual(Object.fromEntries(run(classes).map(row=>[row.id,row.kind.tag])),{pon:'PonOlt',onu:'PonOnu',spl:'PonSplitter'});
+        assert.throws(()=>compile(expanded.replace('deny_none','allow_none')), /requires deny_none/);
+        const branches=`data rows=query_remote! {
+            let l=from(ic::PHYSICAL_LINK);
+            let a=l |> connect(deny_none(ic::PHYSICAL_LINK_ATTACHED_DEVICE)).as!(network);
+            let b=l |> connect(deny_none(ic::PHYSICAL_LINK_ATTACHED_SERVER)).as!(server);
+            let devices=union_all!(ic::DeviceBase,[a,b]);
+            let rows=devices |> project({id:devices.device_id});
+            rows |> order_by(asc(rows.id)) |> top(100)
+        };answer tree! {Answer [Table(data=rows)]};`;
+        assert.deepEqual(run(branches).map(row=>row.id),ids.filter(id=>['n1','n2','unknown','sv'].includes(id)));
+        const unique=branches.replace('let rows=devices |> project({id:devices.device_id});',
+            'let groups=devices |> group_by({id:devices.device_id}); let rows=groups |> project({id:groups.id});');
+        assert.deepEqual(run(unique).map(row=>row.id),['n1','n2','sv','unknown']);
+        assert.throws(()=>compile(unique.replace('id:groups.id','id:groups.id,n:count()')),/展开|multiply|multiplying/);
+        assert.throws(()=>compile(branches.replace('[a,b]','[l,b]')),error=>
+            /ic::PHYSICAL_LINK cannot align/.test(error.message)&&!error.message.includes('cast_as'));
         const match='exists(ic::DEVICE_ATTACHED_LINK,d,l,deny_none(l.physical_link_status == ic::PhysicalLinkStatus::Fault))';
         const count=(step,root='d')=>run(`data rows=query_remote! {
-            let d=from_union!(ic::DeviceBase,ic::DeviceBase::ALL);
+            let d=from_union!(ic::DeviceBase,ic::DeviceBase::MANAGED);
             let l=from(ic::PHYSICAL_LINK);
             let selected=${root} |> ${step};
             let g=selected |> group_by({});
@@ -128,6 +231,84 @@ try {
         assert.equal(count('filter('+match+' || '+offline+')'),7);
         assert.equal(count('filter('+match+' || !'+match+')'),9);
         assert.equal(count('filter(exists(ic::DEVICE_ATTACHED_LINK,d,l,d.resource_kind == ic::ResourceKind::Server))','l'),3);
+        db.exec(`UPDATE PhysicalServerView SET oriResId='origin';
+            CREATE TABLE EnterpriseSlot(id TEXT PRIMARY KEY, refParentNE TEXT, functionType TEXT, name TEXT, unifiedHealthStatus INTEGER);
+            INSERT INTO EnterpriseSlot VALUES ('fan','n1','FAN','同名',9),('power','n1','PWR','模块',1),('board','n1','OTHER','板卡',1);
+            CREATE TABLE PhysicalServerFan(id TEXT PRIMARY KEY,parentResId TEXT);
+            CREATE TABLE PhysicalServerPSU(id TEXT PRIMARY KEY,parentResId TEXT);
+            CREATE TABLE SYS_Fan(id TEXT PRIMARY KEY,parentResId TEXT);
+            CREATE TABLE SYS_PowerSupply(id TEXT PRIMARY KEY,parentResId TEXT);
+            INSERT INTO PhysicalServerFan VALUES ('a','origin'),('b','origin'),('wrong','sv');
+            INSERT INTO PhysicalServerPSU VALUES ('a','origin'),('b','origin'),('c','origin');
+            INSERT INTO SYS_Fan VALUES ('a','disk'),('orphan',NULL);`);
+        db.exec(`ALTER TABLE PhysicalServerFan ADD COLUMN name TEXT DEFAULT '同名';
+            ALTER TABLE PhysicalServerFan ADD COLUMN unifiedHealthStatus INTEGER DEFAULT 5;
+            ALTER TABLE SYS_Fan ADD COLUMN name TEXT DEFAULT '同名';
+            ALTER TABLE SYS_Fan ADD COLUMN unifiedHealthStatus INTEGER;
+            UPDATE SYS_Fan SET unifiedHealthStatus = 0 WHERE id='orphan';`);
+        const fanRows=`data rows=query_remote! {
+            let f=from_union!(ic::Fan,ic::Fan::ALL);
+            let r=f |> project({fan:f.component_name,host:f.name,health:f.unified_health_status});
+            r |> order_by(asc(r.fan)) |> truncate(100)
+        };answer tree! {Answer [Table(data=rows)]};`;
+        const fans=run(fanRows);
+        assert.equal(fans.length,6);
+        assert.ok(fans.every(row=>row.fan==='同名'));
+        assert.deepEqual(fans.map(row=>row.health?.tag??'missing').sort(),['Inconsistent','Major','Major','Major','Unknown','missing']);
+        assert.equal(run(fanRows.replace('let r=f |> project','let r=f |> filter(deny_none(f.site_name=="同名")) |> project')).length,3);
+        const traitInfo=renderInfo({}, {data:readPoints(graph,{ids:['ic::WithFan','ic::WithPower']})})
+            .map(item=>item.text).join('\n');
+        assert.match(traitInfo,/count\(d.fans\)/);
+        assert.match(traitInfo,/count\(d.power_supplies\)/);
+        const constraints='ic::DeviceBase + ic::WithFan + ic::WithPower';
+        const components=source=>`data rows=query_remote! {
+            ${source}
+            let o=d |> project({id:d.device_id,fans:count(d.fans),psu:count(d.power_supplies)});
+            o |> order_by(asc(o.id)) |> top(10)
+        };answer tree! {Answer [Table(data=rows)]};`;
+        const directComponents=components(`let d=from_union!(${constraints},[ic::SERVER_DEVICE,ic::STORAGE_DEVICE]);`);
+        const combined=components(`let a=from(ic::SERVER_DEVICE);let b=from(ic::STORAGE_DEVICE);
+            let d=union_all!(${constraints},[a,b]);`);
+        for(const query of [directComponents,combined]){
+            assert.deepEqual(run(query),[{id:'disk',fans:1,psu:0},{id:'sv',fans:2,psu:3}]);
+            const fanOnly=query.replace(' + ic::WithPower','').replace(',psu:count(d.power_supplies)','');
+            assert.deepEqual(run(fanOnly),[{id:'disk',fans:1},{id:'sv',fans:2}]);
+            assert.throws(()=>compile(query.replace(' + ic::WithPower','')),/power_supplies.*ic::WithPower/);
+            assert.throws(()=>compile(query.replace('ic::WithPower','ic::WithFan')),/Duplicate union constraint/);
+        }
+        const optional=constraints.replaceAll('+ ic::','+ ?ic::');
+        for(const query of [directComponents,combined]){
+            const mixed=query.replace(constraints,optional).replace('ic::SERVER_DEVICE','ic::NETWORK_DEVICE');
+            assert.deepEqual(run(mixed),[
+                {id:'disk',fans:1,psu:0}, {id:'n1',fans:1,psu:1},
+                {id:'n2',fans:0,psu:0}, {id:'unknown',fans:0,psu:0}
+            ]);
+            assert.throws(()=>compile(mixed.replace('?ic::WithPower','?ic::WithTypo')),/未发布能力 ic::WithTypo/);
+            const rows=compile(query.replace('ic::WithPower','?ic::WithPower')).bindings.get('rows');
+            assert.equal(rows.type.inner.fields.psu.kind,'option');
+            assert.equal(rows.type.inner.fields.fans.name,'Int');
+        }
+        const partial=directComponents.replace('ic::STORAGE_DEVICE','ic::FC_SWITCH');
+        assert.deepEqual(run(partial),[{id:'sv',fans:2,psu:3}]);
+        assert.throws(()=>compile(partial.replace('ic::SERVER_DEVICE','ic::PON_DEVICE')),/候选列表.*ic::WithFan.*ic::WithPower/);
+        const strict=combined.replace('ic::STORAGE_DEVICE','ic::FC_SWITCH');
+        assert.throws(()=>compile(strict),/ic::FC_SWITCH.*ic::WithFan.*ic::WithPower/);
+        assert.throws(()=>compile(strict.replace('ic::WithPower','?ic::WithPower')),/ic::FC_SWITCH.*ic::WithFan/);
+        const symbols=new Map(Object.values(integration.checker.datasets).map(d=>[d.id,d.symbol]));
+        for(const scope of ['ALL','MANAGED']){
+            const query=directComponents.replace('[ic::SERVER_DEVICE,ic::STORAGE_DEVICE]','ic::DeviceBase::'+scope);
+            const scopeName='ic::DeviceBase::'+scope;
+            const members=graph.abstractDatasetUnions.get(scopeName).datasets.map(id=>symbols.get(id));
+            const expanded=query.replace(scopeName,'['+members.join(',')+']');
+            for(const target of [constraints,optional,constraints.replace('ic::WithPower','?ic::WithPower')]){
+                assert.deepEqual(run(expanded.replace(constraints,target)),run(query.replace(constraints,target)));
+            }
+            assert.deepEqual(run(query),run(directComponents.replace('[ic::SERVER_DEVICE,','[ic::NETWORK_DEVICE,ic::SERVER_DEVICE,')));
+            const all=run(query.replace(constraints,optional));
+            assert.equal(all.length,scope==='ALL'?10:9);
+            assert.deepEqual(all.filter(row=>row.psu!==null),run(query));
+            assert.ok(all.every(row=>row.psu!==null||row.fans===null));
+        }
     } finally {
         await integration.close();
     }

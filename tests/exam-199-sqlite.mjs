@@ -27,18 +27,19 @@ function verify(question, body, sql, params = []) {
     console.log(question, rows.length);
     return rows;
 }
-const devices = 'let d=from_union!(ic::DeviceBase,ic::DeviceBase::ALL);';
-const subjects = `
+const devices = 'let d=from_union!(ic::DeviceBase,ic::DeviceBase::MANAGED);';
+const inventory = (ponFilter) => `
     SELECT id,tenantId,projectId,unifiedStatus FROM EntNetworkElementView UNION ALL
     SELECT id,tenantId,projectId,unifiedStatus FROM PhysicalServerView UNION ALL
     SELECT id,tenantId,projectId,unifiedStatus FROM HuaweiStorageDevice UNION ALL
     SELECT id,tenantId,projectId,unifiedStatus FROM FCSwitchDevice UNION ALL
     SELECT id,tenantId,projectId,unifiedStatus FROM EntPonElement
-        WHERE classification IN ('ne.category.pon.onu','ne.category.olt') UNION ALL
+        ${ponFilter} UNION ALL
     SELECT id,tenantId,projectId,unifiedStatus FROM EntCollaborationElement`;
+const subjects = inventory("WHERE classification IN ('ne.category.pon.onu','ne.category.olt')");
 try {
     console.log('Anchor',anchor);
-    const tenants = verify('D5-021', devices+`
+    const tenantCounts = `
         let t=from(ic::TENANT);
         let j=d |> connect(deny_none(ic::DEVICE_BELONGS_TO_TENANT),d,t);
         let g=j |> group_by(t);
@@ -47,10 +48,14 @@ try {
         let allrows=a |> project({id:a.tenant_id,name:a.tenant_name});
         let joined=allrows |> left_join(counts,allrows.id == counts.tid);
         let o=joined |> project({id:joined.id,name:joined.name,n:joined.n |> unwrap_or(0)});
-        o |> order_by(asc(o.id)) |> top(110)`, `
-        WITH d AS (${subjects})
+        o |> order_by(asc(o.id)) |> top(110)`;
+    const tenantSql = sources => `
+        WITH d AS (${sources})
         SELECT t.REL_TENANT_ID AS id,t.TENANT_NAME AS name,count(d.id) AS n
-        FROM V_TENANT t LEFT JOIN d ON d.tenantId=t.REL_TENANT_ID GROUP BY t.REL_TENANT_ID ORDER BY 1`);
+        FROM V_TENANT t LEFT JOIN d ON d.tenantId=t.REL_TENANT_ID GROUP BY t.REL_TENANT_ID ORDER BY 1`;
+    const tenants = verify('D5-021', 'let d=from_union!(ic::DeviceBase,ic::DeviceBase::ALL);'+tenantCounts,
+        tenantSql(inventory('')));
+    verify('managed devices by tenant',devices+tenantCounts,tenantSql(subjects));
     assert.ok(tenants.some(t=>t.n===0),'D5-021 requires an empty tenant');
     verify('D2-019', devices+`
         let t=from(ic::TENANT);
@@ -130,9 +135,9 @@ try {
             |> filter(k.device_kpi_ts_raw >= to_datetime_utc(ctx.now-86400000) && k.device_kpi_ts_raw < to_datetime_utc(ctx.now))
             |> filter(is_some(k.device_cpu_sample));
         let g=j |> group_by(d);
-        let counts=g |> project({id:d.device_id,n:count_if(((k.device_cpu_sample > ic::CpuUtilization(98.0)) |> unwrap_or(False)))});
+        let counts=g |> project({id:d.id,n:count_if(((k.device_cpu_sample > ic::CpuUtilization(98.0)) |> unwrap_or(False)))});
         let selected=counts |> filter(counts.n > 5);
-        let points=j |> project({id:d.device_id,ts:k.device_kpi_ts_raw,cpu:k.device_cpu_sample});
+        let points=j |> project({id:d.id,ts:k.device_kpi_ts_raw,cpu:k.device_cpu_sample});
         let kept=points |> semi_join(selected,points.id == selected.id);
         kept |> order_by(asc(kept.id),asc(kept.ts)) |> truncate(110)`,`
         WITH pts AS (SELECT d.id AS id,k.ts,k.cpuUsage AS cpu FROM NetworkDeviceKPI k

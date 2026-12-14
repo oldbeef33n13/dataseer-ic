@@ -69,7 +69,7 @@ sequenceDiagram
 | 归属关系 | [站点模型](../vendors/lab-ontology/icloud_model/src/typed/site.telora) 有项目、子网两种映射。沿用主查询已选路径，无法判定时停用自动下钻 |
 | 日期 | 使用原时区下选中日的起止瞬时值，与原查询半开时间窗口取交集。保留 [calendar_bucket](../vendors/dari/docs/LANGUAGE.md) 的分桶键，按当地日历计算次日边界 |
 | 聚合 | 使用 [CPU 和内存指标](../vendors/lab-ontology/icloud_model/src/typed/metric_values.telora) 各自的非空采样。每台设备返回 `avg(采样列)` 和 `count(采样列)`，整组无有效值的设备不计入贡献设备 |
-| 结果完整性 | [行数约束](../vendors/dari/packages/dari-core/src/plan.ts) 为远端最多 500 行、展示最多 110 行。截断时明确展示范围，覆盖未知时不作完整性结论 |
+| 结果完整性 | [行数约束](../vendors/dari/packages/dari-core/src/plan.ts) 为远端最多 500 行，折线图输入最多 500 行，其他图表和表格输入最多 110 行。截断时明确展示范围，覆盖未知时不作完整性结论 |
 
 服务端按工作区、会话、交付与视图版本保存动作。设备查询必须重新通过模型检查和参数绑定。数据或模型发生变化、动作过期或无权限时，保留原图并提示重新查询。连续改选时取消旧请求，忽略迟到结果。
 

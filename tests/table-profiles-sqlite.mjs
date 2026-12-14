@@ -121,7 +121,8 @@ try {
       assert.deepEqual(block.preview.rows, rows.map(row => row.cells));
       assert.deepEqual(block.profiles.internalEntities, [
         {domain:'alarm', index:2, ids:rows.map(row => row.alarm.id)},
-        {domain:'device', index:0, ids:rows.map(row => row.device?.id ?? null)}
+        {domain:'device', index:0, ids:rows.map(row => row.device?.id ?? null),
+          kinds:rows.map(row => row.device ? 'NetworkDevice' : null)}
       ]);
     }
   }

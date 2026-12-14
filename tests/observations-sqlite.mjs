@@ -55,6 +55,20 @@ try {
         assert.deepEqual(run(access), [
             {kind:{tag:'NetworkDevice'},id:'a',n:2}, {kind:{tag:'PonElement'},id:'b',n:2}
         ]);
+        const flat=access.replace('target:deny_none({kind:t.access_resource_kind, id:t.access_target_id})',
+            'kind:t.access_resource_kind, id:t.access_target_id');
+        assert.throws(()=>run(flat),/Nullable dimension access_target/);
+        assert.throws(()=>run(flat.replace(', id:t.access_target_id','')),/Incomplete grouping dimension/);
+        const named=access.replace('r |> order_by(desc(r.n),asc(r.id))',
+            'let out=r |> lookup_identity(r.id,r.kind,"label"); out |> order_by(asc(out.id))');
+        assert.deepEqual(run(named).map(row=>row.label),['甲','乙']);
+        for(const key of ['access_target_id','access_resource_kind']){
+            const tally=test=>run(`let t=from(ic::TERMINAL_DEVICE);
+                let hits=t |> filter(${test}(t.${key}));
+                hits |> group_by({}) |> project({n:count()})`)[0].n;
+            assert.equal(tally('is_some'),4);
+            assert.equal(tally('is_none'),3);
+        }
         const unmatched = run(access.replaceAll('deny_none','allow_none'));
         assert.equal(unmatched.length, 3);
         assert.deepEqual(unmatched[0], {kind:null,id:null,n:3});
@@ -79,6 +93,25 @@ try {
             {kind:{tag:'Storage'},id:'s',name:'存储',u:65},
             {kind:{tag:'FcSwitch'},id:'f',name:'交换机',u:60}
         ]);
+        db.exec(`ALTER TABLE ServerDeviceKPI ADD COLUMN memUsage REAL;
+            UPDATE ServerDeviceKPI SET memUsage=95;
+            INSERT INTO ServerDeviceKPI VALUES ('bad','t','2026-12-12T09:00:00.000Z',90,NULL);
+            ALTER TABLE StorageDeviceKPI ADD COLUMN memoryusage REAL;
+            UPDATE StorageDeviceKPI SET memoryusage=85;`);
+        const memory=`
+            let d=from_union!(ic::DeviceMemorySample,[ic::SERVER_KPI,ic::STORAGE_DEVICE_KPI]);
+            let m=d |> project({k:d.resource_kind,id:d.device_id,t:d.ts,u:d.memory_usage});
+            let latest=m |> top_per({k:m.k,id:m.id},desc(m.t),1);
+            let hot=latest |> filter(deny_none(latest.u>ic::MemoryUtilization(80.0)));
+            hot |> order_by(asc(hot.id)) |> truncate(10)`;
+        assert.deepEqual(run(memory).map(row=>row.id),['a','f','s']);
+        const latestSample=`
+            let d=from_union!(ic::DeviceMemorySample,[ic::SERVER_KPI,ic::STORAGE_DEVICE_KPI]);
+            let latest=d |> top_per({kind:d.resource_kind,id:d.device_id},desc(d.ts),1);
+            let hot=latest |> filter(deny_none(d.memory_usage>ic::MemoryUtilization(80.0)));
+            let result=hot |> project({id:d.device_id});
+            result |> order_by(asc(result.id)) |> truncate(10)`;
+        assert.deepEqual(run(latestSample).map(row=>row.id),['a','f','s']);
         const drill = access.replace('r |> order_by(desc(r.n),asc(r.id)) |> top(10)', `
             let best=r |> order_by(desc(r.n),asc(r.id)) |> top(1);
             let d=from_union!(ic::DeviceCpuSample,ic::DeviceCpuSample::ALL);
@@ -90,6 +123,17 @@ try {
         assert.deepEqual(run(drill.replace('asc(r.id)','desc(r.id)')), []);
         assert.throws(()=>run(samples.replace('ic::DeviceCpuSample::ALL', '[ic::NETWORK_BOARD_KPI]')), /concrete member/);
         console.log('Polymorphic target uniqueness, ties, empty matches and cross-domain CPU sampling passed');
+        db.exec(`ALTER TABLE EntPonElement ADD COLUMN parentOltResId TEXT;
+            INSERT INTO EntPonElement(id,classification,parentOltResId) VALUES
+                ('olt1','ne.category.olt',NULL),('olt2','ne.category.olt',NULL),
+                ('onu1','ne.category.pon.onu','olt1'),('onu2','ne.category.pon.onu','olt1');`);
+        const children=`let olt=from(ic::PON_OLT); let onu=from(ic::PON_ONU);
+            let expanded=olt |> connect(allow_none(ic::PON_ONU_PARENT_OLT),onu,olt);
+            let g=expanded |> group_by(olt);
+            let out=g |> project({id:g.id,n:count(onu.id)});
+            out |> order_by(asc(out.id)) |> top(10)`;
+        assert.deepEqual(run(children),[{id:'olt1',n:2},{id:'olt2',n:0}]);
+        assert.throws(()=>run(children.replace('count(onu.id)','count(olt.id)')),/展开|multiplying/);
     } finally {
         await integration.close();
     }

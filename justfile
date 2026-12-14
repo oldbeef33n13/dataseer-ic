@@ -461,6 +461,7 @@ install-profile deploy_port role="candidate":
     say "启动：$DSH_HOME_DIR/run.sh（端口 $INSTALL_PORT，工作区 $DEPLOY_WORKSPACE）"
 
 test-composition:
+    node tests/remote-metrics.mjs vendors/lab-ontology/dist/ic-model.wasm
     node vendors/dari/tests/v4-integration.ts vendors/lab-ontology/dist/ic-model.wasm
     node tests/remote-composition-sqlite.mjs vendors/lab-ontology/dist/ic-model.wasm
     node tests/typed-expression-sqlite.mjs vendors/lab-ontology/dist/ic-model.wasm
@@ -518,3 +519,27 @@ generate-data port *args:
     mv -f -- "$staging/generated/icloud.sqlite" "$DATA_DIR/db.sqlite"
     mv -f -- "$staging/generated/db.sqlite.json" "$DATA_DIR/db.sqlite.json"
     printf '%s\n' "$DATA_DIR/db.sqlite" "$DATA_DIR/db.sqlite.json"
+
+# 前台考官，参数是考生 DSH 的端口。触碰 .ctrl 可重启。
+[positional-arguments]
+exam-service port:
+    #!/usr/bin/env bash
+    set -euo pipefail
+    [[ "$1" =~ ^[1-9][0-9]{0,4}$ ]] && (( $1 <= 65535 )) || exit 2
+    umask 077
+    deployment={{quote(exam_deploy_root)}}/"$1"
+    mkdir -p "$deployment/exam-service"
+    cd "$deployment/exam-service"
+    exec 9>service.lock
+    flock -n 9 || { echo '考官服务已启动' >&2; exit 1; }
+    touch .ctrl
+    exec watchexec --restart --ignore-nothing --shell=none -w .ctrl -- node --experimental-strip-types {{quote(justfile_directory())}}/scripts/exam-service.mjs "$deployment"
+
+# 向独立考官发送命令。
+[positional-arguments]
+exam port *args:
+    @node scripts/exam.mjs {{quote(exam_deploy_root)}} "$@"
+
+# 用隔离的模拟 DSH 验收独立考官。
+test-exam-service:
+    @node tests/exam-service.mjs

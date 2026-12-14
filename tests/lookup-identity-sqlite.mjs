@@ -14,22 +14,29 @@ const population = `
     let grouped = a |> group_by({dev:deny_none({kind:a.resource_kind, id:a.main_device_id})});
     let r = grouped |> project({kind:grouped.kind, id:grouped.id, alarms:count()});
 `;
-function run(last) {
+function run(last, count=false) {
     const source = `data rows = query_remote! { ${population} ${last} };
-answer tree! { Answer [Table(data=rows)] };`;
+${count?"data total=rows.total_count;":""} answer tree! { Answer [${count?"UseValue(ref=total),":""}Table(data=rows)] };`;
     const program = check(source, integration.checker, {...integration.options});
     return resolve(program, {}, {
         contextContractId:integration.options.contextContractId,
         model:integration.executor
-    }).values.rows;
+    }).values[count?"total":"rows"];
 }
 try {
+    const tally = condition => run(`let source=from(ic::CURRENT_ALARM); let filtered=source |> filter(${condition}); let all=filtered |> group_by({}); all |> project({n:count()})`)[0].n;
+    assert.equal(tally("is_some(source.main_device_id)") + tally("is_none(source.main_device_id)"), run("let source=from(ic::CURRENT_ALARM); let all=source |> group_by({}); all |> project({n:count()})")[0].n);
     const rankedLookup = `
         let limited = r |> ${order} |> top(5);
         let named = limited |> lookup_identity(limited.id, limited.kind, "device_name");
     `;
     const named = run(rankedLookup + 'named');
     assert.equal(named.length, 5);
+    const page=rankedLookup.replace('top(5)','truncate(5)')+'named';
+    assert.deepEqual(run(page),named);
+    const total=run('r |> '+order+' |> truncate(5)',true);
+    assert.ok(total>5);
+    assert.equal(run(page,true),total);
     assert.ok(named.some(row => row.device_name != null));
     const filtered = run(rankedLookup + `named |> filter(is_some(named.device_name)) |>
         order_by(desc(named.alarms), asc(named.id)) |> top(2)`);

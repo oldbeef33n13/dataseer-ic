@@ -4,7 +4,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { DatabaseSync } from 'node:sqlite';
 import { createServiceHandler } from '../vendors/dari/packages/dari/src/service.ts';
-import { createIntegration, planTablePage, tableQuery, profileQuery } from '../vendors/dari/packages/dari-model/src/index.ts';
+import { createIntegration, planTablePage, tableQuery, profileQuery, navigationQuery } from '../vendors/dari/packages/dari-model/src/index.ts';
 
 const model = process.argv[2] || 'vendors/lab-ontology/dist/ic-model.wasm';
 const draft = `
@@ -14,8 +14,8 @@ data devices = query_remote! {
  rows |> order_by(desc(rows.label)) |> truncate(110)
 };
 answer tree! { Answer [Table(data=devices)] };`;
-// Filtering the public type by ResourceKind leaves one member for most kinds,
-// but keeps two for PON. Both shapes must page in the same answer.
+// ALL uses the full PON dataset. MANAGED uses only its OLT/ONU role subsets.
+// Both shapes must paginate without counting a physical device twice.
 const byKind = [
   ['NetworkDevice', 'EntNetworkElementView', 278],
   ['Server', 'PhysicalServerView', 279],
@@ -149,7 +149,7 @@ try {
   assert.ok(!basic.fields.some(f=>f.label.includes('告警')));
   const ambiguous=profileQuery(backend,{...address,id:'private-key-Collaboration-001'},false);
   assert.equal(ambiguous.fields.find(f=>f.label==='当前告警总数').value,'0');
-  // PON includes two virtual members of the same physical dataset.
+  // Both OLT and ONU records must open their own profiles.
   for(const id of ['private-key-003', 'private-key-Storage-001', 'private-key-PonElement-001',
      'private-key-PonElement-002','private-key-FcSwitch-001','private-key-Collaboration-150']){
     const p=profileQuery(backend,{...address,id},false);
@@ -167,6 +167,20 @@ try {
   const splitter=profileQuery(backend,{...address,id:'private-key-spl'},false);
   assert.equal(splitter.title,'分光器甲');
   assert.ok(splitter.fields.some(field=>field.value==='PON 分光器'));
+  const ponIndex = byKind.findIndex(([kind]) => kind === 'PonElement');
+  const managedCount = byKind[ponIndex][2];
+  for (const scope of ['ALL', 'MANAGED']) {
+    const source = split.replaceAll('DeviceBase::ALL', 'DeviceBase::' + scope);
+    const { tableBlocks } = await resolve(source);
+    const pon = tableBlocks[ponIndex + 1].plan;
+    assert.equal(pon.total, managedCount + Number(scope === 'ALL'));
+    const last = tableQuery(backend, source, { ...pon, internalDevices: true }, Math.ceil(pon.total / 25) - 1, false);
+    assert.equal(last.rows.at(-1)[0], scope === 'ALL' ? '分光器甲' : 'PonElement-150');
+    assert.equal(last.internalDevices.at(-1).id, scope === 'ALL' ? 'private-key-spl' : 'private-key-PonElement-150');
+    const hits = tableQuery(backend, source, { ...pon, search: '分光器甲' }, 0, false);
+    assert.equal(hits.total, Number(scope === 'ALL'));
+    assert.ok(!JSON.stringify(hits).includes('private-key-'));
+  }
   assert.throws(()=>profileQuery(backend,{...address,tenant:'not-allowed'},false),/Invalid device address/);
   const limited = await resolve(split.replaceAll('truncate(110)', 'top(110)'));
   assert.ok(limited.tableBlocks.every(b => !b.plan));
@@ -186,9 +200,32 @@ try {
   assert.ok(!JSON.stringify(pages).includes('private-key-'));
   assert.equal(read(0, 'private-key-').total, 0);
   assert.deepEqual(read(0, expected.at(-1).maker).rows, [[expected.at(-1).label, expected.at(-1).maker]]);
+  // DeviceBase IDs are only unique within each kind. Give rows 25 and 26 the
+  // same key and name, then use the hidden kind to open the correct profiles.
+  db.exec(`INSERT INTO EntNetworkElementView (id,name,manufacturer) VALUES ('private-key-025','设备 1','网络厂商')`);
+  const tied = publicId.replace('desc(rows.label)', 'asc(rows.identity)');
+  const reversed = tied.replace('ic::NETWORK_DEVICE, ic::SERVER_DEVICE', 'ic::SERVER_DEVICE, ic::NETWORK_DEVICE');
+  for (const source of [tied, reversed]) {
+    const { tableAction: tiedPlan } = await resolve(source);
+    const boundaryKinds = [[0, 24], [1, 0]].map(([page, offset]) => {
+      const result = tableQuery(backend, source, { ...tiedPlan, internalProfiles: true }, page, false);
+      const { ids, kinds, index } = result.internalEntities.find(e => e.domain === 'device');
+      assert.equal(index, 1);
+      assert.equal(ids[offset], 'private-key-025');
+      const kind = kinds[offset];
+      const detail = navigationQuery(backend, { domain: 'device', id: ids[offset], kind, site: false }, false);
+      assert.equal(detail.title, '设备 1');
+      assert.equal(detail.fields.find(field => field.label === '厂商').value, result.rows[offset][2]);
+      return kind;
+    });
+    assert.deepEqual(boundaryKinds, ['NetworkDevice', 'Server']);
+  }
+  // A technical tie-breaker on the wire value does not make ResourceKind a ranked enum.
+  const businessSort = tied.replace('identity:u.device_id', 'kind:u.resource_kind').replace('rows.identity', 'rows.kind');
+  await assert.rejects(async () => resolve(businessSort), /no declared business ordering/);
   db.exec(`INSERT INTO PhysicalServerView (id,name) VALUES ('private-key-002','duplicate')`);
   assert.throws(()=>profileQuery(backend,address,false),/No unique device/);
-  console.log('DeviceBase paging passed: 557 tied names, 23 pages, typed sorting, filtered profiles for seven datasets and optional entity relations');
+  console.log('DeviceBase paging passed: 557 tied names, 23 pages, typed sorting, ALL and MANAGED profiles and optional entity relations');
 } finally {
   await replay?.close();
   await backend?.close();
