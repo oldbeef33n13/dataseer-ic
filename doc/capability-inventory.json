@@ -360,6 +360,16 @@
     "limit": "一个主体总体与一组可缺失的关联证据，限定已声明的时间窗和阈值。付费 DSH 验收独立执行"
   },
   {
+    "id": "G15",
+    "layers": "1+N+X",
+    "title": "占比查询合并调用与可核验摘要",
+    "source": "vendors/dari/packages/dari-model/src/result-facts.ts",
+    "doc": "doc/g15-verified-answer.md",
+    "suite": "domains",
+    "test": "tests/verified-answer.test.mjs",
+    "limit": "限唯一匹配的占比契约，摘要仅取可见行。下钻独立审批，模型最终措辞和格式需另验"
+  },
+  {
     "id": "考官",
     "layers": "1+N",
     "title": "独立考官服务",

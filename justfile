@@ -520,7 +520,7 @@ semantic-report output="semantic-report.html":
     node scripts/semantic-report.mjs {{quote(output)}}
 
 test-domains:
-    node --test tests/domain-runtime.test.mjs tests/evidence-binding.test.mjs
+    node --test tests/domain-runtime.test.mjs tests/evidence-binding.test.mjs tests/verified-answer.test.mjs
 
 test-cloudops:
     TELORA_BIN="$PWD/vendors/telora/target/release/telora" just --justfile vendors/lab-ontology/justfile build-cloudops
@@ -656,3 +656,10 @@ test-evidence-live:
 
 benchmark-intent:
     node scripts/benchmark-intent.mjs
+
+# 两个版本使用相同的原生 DSH 合成快照。只有 live 入口产生费用。
+test-answer-pairs:
+    node tests/answer-dsh.mjs
+
+test-answer-pairs-live:
+    node tests/answer-dsh.mjs --live

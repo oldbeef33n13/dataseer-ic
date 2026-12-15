@@ -31,7 +31,7 @@ async function open(t,publication=cloudPublication(synthetic(),end)){
     call('check',{ref});
     return call('submit',{ref});
   };
-  return {ask,call,execute};
+  return {ask,call,execute,answer:()=>c.prepareAnswer(session).finish()};
 }
 
 test('same goal name in two domains, mandatory conditions, corrected plan and bound decision',async t=>{
@@ -127,4 +127,17 @@ test('cached preflight invalidates on schema and binding changes, rows always ex
   assert.equal(run(),7);
   db.exec('alter table input rename column n to changed');
   assert.throws(()=>provider.compile(['answer']),/no such column/);
+});
+
+test('one-shot Pod answer preserves namespace grain and manual result order',async t=>{
+  const {ask,answer,execute}=await open(t);
+  ask(pod);
+  const result=answer();
+  assert.equal(result.domain,'kubernetes');
+  assert.equal(result.status,'Verified');
+  assert.ok(result.columns.some(k=>k.includes('namespace')));
+  const manual=execute().rows.joint;
+  assert.ok(manual.length);
+  assert.deepEqual(result.table,manual.map((point,i)=>result.columns.map(k=>
+    k==='row'?i:k==='misses'?point[result.columns.at(-4)]-point[result.columns.at(-5)]-point[result.columns.at(-3)]:point[k])));
 });

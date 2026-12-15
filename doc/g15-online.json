@@ -1,0 +1,663 @@
+{
+  "paired": {
+    "totals": {
+      "G14": {
+        "content": 2,
+        "strictContent": 2,
+        "verified": 1,
+        "strictVerified": 1,
+        "elapsed": 13487,
+        "tokens": 46096,
+        "turns": 22,
+        "toolMs": 35.02,
+        "inputTokens": 7866,
+        "outputTokens": 2518,
+        "cacheReadTokens": 35712,
+        "cacheWriteTokens": 0
+      },
+      "G15": {
+        "content": 4,
+        "strictContent": 3,
+        "verified": 4,
+        "strictVerified": 3,
+        "elapsed": 10482,
+        "tokens": 23073,
+        "turns": 13,
+        "toolMs": 32.6,
+        "inputTokens": 5021,
+        "outputTokens": 1668,
+        "cacheReadTokens": 16384,
+        "cacheWriteTokens": 0
+      }
+    },
+    "samples": [
+      {
+        "version": "G14",
+        "name": "original",
+        "model": "deepseek-flash",
+        "elapsed": 4018,
+        "toolMs": 15.2,
+        "actions": [
+          "discover",
+          "plan",
+          "check",
+          "submit",
+          "drill"
+        ],
+        "turns": 6,
+        "approvals": 2,
+        "tokens": 12419,
+        "usage": [
+          {
+            "inputTokens": 1178,
+            "outputTokens": 40,
+            "cacheReadTokens": 0,
+            "cacheWriteTokens": 0,
+            "totalTokens": 1218,
+            "ms": 756
+          },
+          {
+            "inputTokens": 250,
+            "outputTokens": 75,
+            "cacheReadTokens": 1152,
+            "cacheWriteTokens": 0,
+            "totalTokens": 1477,
+            "ms": 471
+          },
+          {
+            "inputTokens": 326,
+            "outputTokens": 75,
+            "cacheReadTokens": 1408,
+            "cacheWriteTokens": 0,
+            "totalTokens": 1809,
+            "ms": 472
+          },
+          {
+            "inputTokens": 155,
+            "outputTokens": 75,
+            "cacheReadTokens": 1792,
+            "cacheWriteTokens": 0,
+            "totalTokens": 2022,
+            "ms": 722
+          },
+          {
+            "inputTokens": 650,
+            "outputTokens": 108,
+            "cacheReadTokens": 1920,
+            "cacheWriteTokens": 0,
+            "totalTokens": 2678,
+            "ms": 448
+          },
+          {
+            "inputTokens": 328,
+            "outputTokens": 327,
+            "cacheReadTokens": 2560,
+            "cacheWriteTokens": 0,
+            "totalTokens": 3215,
+            "ms": 1132
+          }
+        ],
+        "checks": {
+          "rows": true,
+          "members": true,
+          "summary": false,
+          "drill": true,
+          "evidence": false
+        },
+        "strictJSON": true,
+        "content": false,
+        "verified": false,
+        "text": "{\"rows\":[[\"A\",\"2026-12-14\",1,3,1,33.33],[\"A\",\"2026-12-13\",0,3,1,0.00],[\"A\",\"2026-12-12\",0,3,1,0.00],[\"A\",\"2026-12-11\",0,3,1,0.00],[\"A\",\"2026-12-10\",0,3,1,0.00],[\"A\",\"2026-12-09\",0,3,1,0.00],[\"A\",\"2026-12-08\",0,3,1,0.00],[\"B\",\"2026-12-14\",0,2,0,0.00],[\"B\",\"2026-12-13\",0,1,0,0.00],[\"B\",\"2026-12-12\",0,1,0,0.00],[\"B\",\"2026-12-11\",0,1,0,0.00],[\"B\",\"2026-12-10\",0,1,0,0.00],[\"B\",\"2026-12-09\",0,1,0,0.00],[\"B\",\"2026-12-08\",0,1,0,0.00]],\"members\":{\"x\":1,\"y\":0,\"z\":null},\"summary\":\"A 1/3，未知 1；B 0/2，未知 0；未知不计入分母。\"}"
+      },
+      {
+        "version": "G15",
+        "name": "original",
+        "model": "deepseek-flash",
+        "elapsed": 2515,
+        "toolMs": 15.83,
+        "actions": [
+          "answer",
+          "drill"
+        ],
+        "turns": 3,
+        "approvals": 2,
+        "tokens": 5795,
+        "usage": [
+          {
+            "inputTokens": 983,
+            "outputTokens": 39,
+            "cacheReadTokens": 256,
+            "cacheWriteTokens": 0,
+            "totalTokens": 1278,
+            "ms": 677
+          },
+          {
+            "inputTokens": 723,
+            "outputTokens": 109,
+            "cacheReadTokens": 1152,
+            "cacheWriteTokens": 0,
+            "totalTokens": 1984,
+            "ms": 514
+          },
+          {
+            "inputTokens": 274,
+            "outputTokens": 339,
+            "cacheReadTokens": 1920,
+            "cacheWriteTokens": 0,
+            "totalTokens": 2533,
+            "ms": 1308
+          }
+        ],
+        "checks": {
+          "rows": true,
+          "members": true,
+          "summary": true,
+          "drill": true,
+          "evidence": true
+        },
+        "strictJSON": true,
+        "content": true,
+        "verified": true,
+        "text": "{\"rows\":[[\"A\",\"2026-12-08\",0,3,1,0.00],[\"A\",\"2026-12-09\",0,3,1,0.00],[\"A\",\"2026-12-10\",0,3,1,0.00],[\"A\",\"2026-12-11\",0,3,1,0.00],[\"A\",\"2026-12-12\",0,3,1,0.00],[\"A\",\"2026-12-13\",0,3,1,0.00],[\"A\",\"2026-12-14\",1,3,1,33.33],[\"B\",\"2026-12-08\",0,1,0,0.00],[\"B\",\"2026-12-09\",0,1,0,0.00],[\"B\",\"2026-12-10\",0,1,0,0.00],[\"B\",\"2026-12-11\",0,1,0,0.00],[\"B\",\"2026-12-12\",0,1,0,0.00],[\"B\",\"2026-12-13\",0,1,0,0.00],[\"B\",\"2026-12-14\",0,2,0,0.00]],\"members\":{\"x\":1,\"y\":0,\"z\":null},\"summary\":\"末日 2026-12-14：A 命中 1/3，未知 1；B 命中 0/2，未知 0；未知计入分母。\"}"
+      },
+      {
+        "version": "G15",
+        "name": "migration",
+        "model": "deepseek-flash",
+        "elapsed": 2304,
+        "toolMs": 9.24,
+        "actions": [
+          "answer",
+          "drill"
+        ],
+        "turns": 3,
+        "approvals": 2,
+        "tokens": 5766,
+        "usage": [
+          {
+            "inputTokens": 215,
+            "outputTokens": 47,
+            "cacheReadTokens": 1024,
+            "cacheWriteTokens": 0,
+            "totalTokens": 1286,
+            "ms": 412
+          },
+          {
+            "inputTokens": 606,
+            "outputTokens": 112,
+            "cacheReadTokens": 1280,
+            "cacheWriteTokens": 0,
+            "totalTokens": 1998,
+            "ms": 602
+          },
+          {
+            "inputTokens": 236,
+            "outputTokens": 326,
+            "cacheReadTokens": 1920,
+            "cacheWriteTokens": 0,
+            "totalTokens": 2482,
+            "ms": 1281
+          }
+        ],
+        "checks": {
+          "rows": true,
+          "members": true,
+          "summary": true,
+          "drill": true,
+          "evidence": true
+        },
+        "strictJSON": true,
+        "content": true,
+        "verified": true,
+        "text": "{\"rows\":[[\"A\",\"2026-12-08\",0,3,1,0.00],[\"A\",\"2026-12-09\",0,3,1,0.00],[\"A\",\"2026-12-10\",0,3,1,0.00],[\"A\",\"2026-12-11\",0,3,1,0.00],[\"A\",\"2026-12-12\",0,3,1,0.00],[\"A\",\"2026-12-13\",0,3,1,0.00],[\"A\",\"2026-12-14\",1,3,1,33.33],[\"B\",\"2026-12-08\",0,1,0,0.00],[\"B\",\"2026-12-09\",0,1,0,0.00],[\"B\",\"2026-12-10\",0,1,0,0.00],[\"B\",\"2026-12-11\",0,1,0,0.00],[\"B\",\"2026-12-12\",0,1,0,0.00],[\"B\",\"2026-12-13\",0,1,0,0.00],[\"B\",\"2026-12-14\",0,2,0,0.00]],\"members\":{\"low\":0,\"x\":0},\"summary\":\"A 命中 1/3，未知 1；B 命中 0/2，未知 0，未知计入分母。\"}"
+      },
+      {
+        "version": "G14",
+        "name": "migration",
+        "model": "deepseek-flash",
+        "elapsed": 4259,
+        "toolMs": 9.82,
+        "actions": [
+          "discover",
+          "plan",
+          "check",
+          "submit",
+          "drill",
+          "summarize"
+        ],
+        "turns": 7,
+        "approvals": 3,
+        "tokens": 16276,
+        "usage": [
+          {
+            "inputTokens": 154,
+            "outputTokens": 40,
+            "cacheReadTokens": 1024,
+            "cacheWriteTokens": 0,
+            "totalTokens": 1218,
+            "ms": 345
+          },
+          {
+            "inputTokens": 250,
+            "outputTokens": 75,
+            "cacheReadTokens": 1152,
+            "cacheWriteTokens": 0,
+            "totalTokens": 1477,
+            "ms": 462
+          },
+          {
+            "inputTokens": 330,
+            "outputTokens": 79,
+            "cacheReadTokens": 1408,
+            "cacheWriteTokens": 0,
+            "totalTokens": 1817,
+            "ms": 385
+          },
+          {
+            "inputTokens": 167,
+            "outputTokens": 79,
+            "cacheReadTokens": 1792,
+            "cacheWriteTokens": 0,
+            "totalTokens": 2038,
+            "ms": 560
+          },
+          {
+            "inputTokens": 669,
+            "outputTokens": 111,
+            "cacheReadTokens": 1920,
+            "cacheWriteTokens": 0,
+            "totalTokens": 2700,
+            "ms": 713
+          },
+          {
+            "inputTokens": 170,
+            "outputTokens": 207,
+            "cacheReadTokens": 2688,
+            "cacheWriteTokens": 0,
+            "totalTokens": 3065,
+            "ms": 783
+          },
+          {
+            "inputTokens": 687,
+            "outputTokens": 330,
+            "cacheReadTokens": 2944,
+            "cacheWriteTokens": 0,
+            "totalTokens": 3961,
+            "ms": 1002
+          }
+        ],
+        "checks": {
+          "rows": true,
+          "members": true,
+          "summary": false,
+          "drill": true,
+          "evidence": false
+        },
+        "strictJSON": true,
+        "content": false,
+        "verified": false,
+        "text": "{\"rows\":[[\"A\",\"2026-12-08\",0,3,1,0.00],[\"A\",\"2026-12-09\",0,3,1,0.00],[\"A\",\"2026-12-10\",0,3,1,0.00],[\"A\",\"2026-12-11\",0,3,1,0.00],[\"A\",\"2026-12-12\",0,3,1,0.00],[\"A\",\"2026-12-13\",0,3,1,0.00],[\"A\",\"2026-12-14\",1,3,1,33.33],[\"B\",\"2026-12-08\",0,1,0,0.00],[\"B\",\"2026-12-09\",0,1,0,0.00],[\"B\",\"2026-12-10\",0,1,0,0.00],[\"B\",\"2026-12-11\",0,1,0,0.00],[\"B\",\"2026-12-12\",0,1,0,0.00],[\"B\",\"2026-12-13\",0,1,0,0.00],[\"B\",\"2026-12-14\",0,2,0,0.00]],\"members\":{\"low\":0,\"x\":0},\"summary\":\"末日 A 集群命中 1/3，未知 1；B 集群命中 0/2，未知 0；未知不计入分母。\"}"
+      },
+      {
+        "version": "G14",
+        "name": "changed",
+        "model": "deepseek-flash",
+        "elapsed": 4322,
+        "toolMs": 9.48,
+        "actions": [
+          "discover",
+          "plan",
+          "plan",
+          "check",
+          "submit",
+          "drill"
+        ],
+        "turns": 7,
+        "approvals": 2,
+        "tokens": 14894,
+        "usage": [
+          {
+            "inputTokens": 154,
+            "outputTokens": 40,
+            "cacheReadTokens": 1024,
+            "cacheWriteTokens": 0,
+            "totalTokens": 1218,
+            "ms": 282
+          },
+          {
+            "inputTokens": 250,
+            "outputTokens": 112,
+            "cacheReadTokens": 1152,
+            "cacheWriteTokens": 0,
+            "totalTokens": 1514,
+            "ms": 567
+          },
+          {
+            "inputTokens": 175,
+            "outputTokens": 75,
+            "cacheReadTokens": 1408,
+            "cacheWriteTokens": 0,
+            "totalTokens": 1658,
+            "ms": 466
+          },
+          {
+            "inputTokens": 383,
+            "outputTokens": 78,
+            "cacheReadTokens": 1536,
+            "cacheWriteTokens": 0,
+            "totalTokens": 1997,
+            "ms": 611
+          },
+          {
+            "inputTokens": 219,
+            "outputTokens": 78,
+            "cacheReadTokens": 1920,
+            "cacheWriteTokens": 0,
+            "totalTokens": 2217,
+            "ms": 643
+          },
+          {
+            "inputTokens": 589,
+            "outputTokens": 107,
+            "cacheReadTokens": 2176,
+            "cacheWriteTokens": 0,
+            "totalTokens": 2872,
+            "ms": 586
+          },
+          {
+            "inputTokens": 269,
+            "outputTokens": 333,
+            "cacheReadTokens": 2816,
+            "cacheWriteTokens": 0,
+            "totalTokens": 3418,
+            "ms": 1158
+          }
+        ],
+        "checks": {
+          "rows": true,
+          "members": true,
+          "summary": true,
+          "drill": true,
+          "evidence": false
+        },
+        "strictJSON": true,
+        "content": true,
+        "verified": false,
+        "text": "{\"rows\":[[\"A\",\"2026-12-08\",0,3,1,0.00],[\"A\",\"2026-12-09\",0,3,1,0.00],[\"A\",\"2026-12-10\",0,3,1,0.00],[\"A\",\"2026-12-11\",0,3,1,0.00],[\"A\",\"2026-12-12\",0,3,1,0.00],[\"A\",\"2026-12-13\",0,3,1,0.00],[\"A\",\"2026-12-14\",2,3,0,66.67],[\"B\",\"2026-12-08\",0,1,0,0.00],[\"B\",\"2026-12-09\",0,1,0,0.00],[\"B\",\"2026-12-10\",0,1,0,0.00],[\"B\",\"2026-12-11\",0,1,0,0.00],[\"B\",\"2026-12-12\",0,1,0,0.00],[\"B\",\"2026-12-13\",0,1,0,0.00],[\"B\",\"2026-12-14\",0,2,0,0.00]],\"members\":{\"x\":1,\"y\":0,\"z\":1},\"summary\":\"末日 A 集群命中 2/3，未知 0；B 集群命中 0/2，未知 0。未知计入分母。\"}"
+      },
+      {
+        "version": "G15",
+        "name": "changed",
+        "model": "deepseek-flash",
+        "elapsed": 2314,
+        "toolMs": 6.21,
+        "actions": [
+          "answer",
+          "drill"
+        ],
+        "turns": 3,
+        "approvals": 2,
+        "tokens": 5808,
+        "usage": [
+          {
+            "inputTokens": 215,
+            "outputTokens": 39,
+            "cacheReadTokens": 1024,
+            "cacheWriteTokens": 0,
+            "totalTokens": 1278,
+            "ms": 342
+          },
+          {
+            "inputTokens": 725,
+            "outputTokens": 110,
+            "cacheReadTokens": 1152,
+            "cacheWriteTokens": 0,
+            "totalTokens": 1987,
+            "ms": 656
+          },
+          {
+            "inputTokens": 280,
+            "outputTokens": 343,
+            "cacheReadTokens": 1920,
+            "cacheWriteTokens": 0,
+            "totalTokens": 2543,
+            "ms": 1309
+          }
+        ],
+        "checks": {
+          "rows": false,
+          "members": false,
+          "summary": false,
+          "drill": true,
+          "evidence": true
+        },
+        "strictJSON": false,
+        "content": true,
+        "verified": true,
+        "text": "```json\n{\"rows\":[[\"A\",\"2026-12-08\",0,3,1,0.00],[\"A\",\"2026-12-09\",0,3,1,0.00],[\"A\",\"2026-12-10\",0,3,1,0.00],[\"A\",\"2026-12-11\",0,3,1,0.00],[\"A\",\"2026-12-12\",0,3,1,0.00],[\"A\",\"2026-12-13\",0,3,1,0.00],[\"A\",\"2026-12-14\",2,3,0,66.67],[\"B\",\"2026-12-08\",0,1,0,0.00],[\"B\",\"2026-12-09\",0,1,0,0.00],[\"B\",\"2026-12-10\",0,1,0,0.00],[\"B\",\"2026-12-11\",0,1,0,0.00],[\"B\",\"2026-12-12\",0,1,0,0.00],[\"B\",\"2026-12-13\",0,1,0,0.00],[\"B\",\"2026-12-14\",0,2,0,0.00]],\"members\":{\"x\":1,\"y\":0,\"z\":1},\"summary\":\"末日 2026-12-14：A 2/3，未知 0；B 0/2，未知 0；未知计入分母，不计入分子。\"}\n```"
+      },
+      {
+        "version": "G15",
+        "name": "clarify",
+        "model": "deepseek-flash",
+        "elapsed": 3349,
+        "toolMs": 1.32,
+        "actions": [
+          "answer",
+          "decide",
+          "answer"
+        ],
+        "turns": 4,
+        "approvals": 0,
+        "tokens": 5704,
+        "usage": [
+          {
+            "inputTokens": 212,
+            "outputTokens": 39,
+            "cacheReadTokens": 1024,
+            "cacheWriteTokens": 0,
+            "totalTokens": 1275,
+            "ms": 544
+          },
+          {
+            "inputTokens": 166,
+            "outputTokens": 88,
+            "cacheReadTokens": 1152,
+            "cacheWriteTokens": 0,
+            "totalTokens": 1406,
+            "ms": 508
+          },
+          {
+            "inputTokens": 152,
+            "outputTokens": 39,
+            "cacheReadTokens": 1280,
+            "cacheWriteTokens": 0,
+            "totalTokens": 1471,
+            "ms": 358
+          },
+          {
+            "inputTokens": 234,
+            "outputTokens": 38,
+            "cacheReadTokens": 1280,
+            "cacheWriteTokens": 0,
+            "totalTokens": 1552,
+            "ms": 1938
+          }
+        ],
+        "checks": {
+          "clarify": true
+        },
+        "strictJSON": true,
+        "content": true,
+        "verified": true,
+        "text": "{\"question\":\"请确认“网卡丢包率超限”的阈值口径：是否为网卡日丢包率超过 1%？（请确认或给出具体阈值）\"}"
+      },
+      {
+        "version": "G14",
+        "name": "clarify",
+        "model": "deepseek-flash",
+        "elapsed": 888,
+        "toolMs": 0.52,
+        "actions": [
+          "discover"
+        ],
+        "turns": 2,
+        "approvals": 0,
+        "tokens": 2507,
+        "usage": [
+          {
+            "inputTokens": 279,
+            "outputTokens": 40,
+            "cacheReadTokens": 896,
+            "cacheWriteTokens": 0,
+            "totalTokens": 1215,
+            "ms": 333
+          },
+          {
+            "inputTokens": 234,
+            "outputTokens": 34,
+            "cacheReadTokens": 1024,
+            "cacheWriteTokens": 0,
+            "totalTokens": 1292,
+            "ms": 554
+          }
+        ],
+        "checks": {
+          "clarify": true
+        },
+        "strictJSON": true,
+        "content": true,
+        "verified": true,
+        "text": "{\"question\":\"请确认“网卡丢包率超限”的阈值口径：是否按网卡日丢包率超过 1% 判定？\"}"
+      }
+    ]
+  },
+  "clarificationRetest": {
+    "totals": {
+      "G14": {
+        "content": 1,
+        "strictContent": 1,
+        "verified": 1,
+        "strictVerified": 1,
+        "elapsed": 1858,
+        "tokens": 5467,
+        "turns": 4,
+        "toolMs": 2.25,
+        "inputTokens": 782,
+        "outputTokens": 205,
+        "cacheReadTokens": 4480,
+        "cacheWriteTokens": 0
+      },
+      "G15": {
+        "content": 1,
+        "strictContent": 1,
+        "verified": 1,
+        "strictVerified": 1,
+        "elapsed": 1940,
+        "tokens": 2652,
+        "turns": 2,
+        "toolMs": 2.13,
+        "inputTokens": 400,
+        "outputTokens": 76,
+        "cacheReadTokens": 2176,
+        "cacheWriteTokens": 0
+      }
+    },
+    "samples": [
+      {
+        "version": "G15",
+        "name": "clarify",
+        "model": "deepseek-flash",
+        "elapsed": 1940,
+        "toolMs": 2.13,
+        "actions": [
+          "answer"
+        ],
+        "turns": 2,
+        "approvals": 0,
+        "tokens": 2652,
+        "usage": [
+          {
+            "inputTokens": 212,
+            "outputTokens": 39,
+            "cacheReadTokens": 1024,
+            "cacheWriteTokens": 0,
+            "totalTokens": 1275,
+            "ms": 641
+          },
+          {
+            "inputTokens": 188,
+            "outputTokens": 37,
+            "cacheReadTokens": 1152,
+            "cacheWriteTokens": 0,
+            "totalTokens": 1377,
+            "ms": 1297
+          }
+        ],
+        "checks": {
+          "clarify": true
+        },
+        "strictJSON": true,
+        "content": true,
+        "verified": true,
+        "text": "{\"question\":\"请确认：网卡日丢包率“超限”超过 1% 是否就是你要用的定义？如果另有阈值，请直接给出数值。\"}"
+      },
+      {
+        "version": "G14",
+        "name": "clarify",
+        "model": "deepseek-flash",
+        "elapsed": 1858,
+        "toolMs": 2.25,
+        "actions": [
+          "discover",
+          "decide",
+          "discover"
+        ],
+        "turns": 4,
+        "approvals": 0,
+        "tokens": 5467,
+        "usage": [
+          {
+            "inputTokens": 151,
+            "outputTokens": 40,
+            "cacheReadTokens": 1024,
+            "cacheWriteTokens": 0,
+            "totalTokens": 1215,
+            "ms": 329
+          },
+          {
+            "inputTokens": 234,
+            "outputTokens": 88,
+            "cacheReadTokens": 1024,
+            "cacheWriteTokens": 0,
+            "totalTokens": 1346,
+            "ms": 608
+          },
+          {
+            "inputTokens": 221,
+            "outputTokens": 40,
+            "cacheReadTokens": 1152,
+            "cacheWriteTokens": 0,
+            "totalTokens": 1413,
+            "ms": 495
+          },
+          {
+            "inputTokens": 176,
+            "outputTokens": 37,
+            "cacheReadTokens": 1280,
+            "cacheWriteTokens": 0,
+            "totalTokens": 1493,
+            "ms": 424
+          }
+        ],
+        "checks": {
+          "clarify": true
+        },
+        "strictJSON": true,
+        "content": true,
+        "verified": true,
+        "text": "{\"question\":\"“网卡丢包率超限”的具体阈值口径是什么？请确认是否以网卡日丢包率超过 1% 为超限。\"}"
+      }
+    ]
+  }
+}
