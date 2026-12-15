@@ -55,10 +55,10 @@
 
 ## 快速开始
 
-安装 Git 和 mise，然后克隆仓库并安装项目固定版本的工具链。此集成分支的 UI 子模块使用私有仓库 `oldbeef33n13/dataseer-ui`，递归克隆前需确认当前 GitHub 账号有读取权限。
+安装 Git 和 mise，然后克隆仓库并安装项目固定版本的工具链。UI 子模块使用私有仓库 `oldbeef33n13/dataseer-ui`，递归克隆前需确认当前 GitHub 账号有读取权限。
 
 ```sh
-git clone --recurse-submodules --branch integrate/capability-governance https://github.com/oldbeef33n13/dataseer-ic.git
+git clone --recurse-submodules --branch main https://github.com/oldbeef33n13/dataseer-ic.git
 cd dataseer-ic
 mise trust
 mise install

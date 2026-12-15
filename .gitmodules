@@ -16,4 +16,4 @@
 [submodule "vendors/dataseer-ui"]
 	path = vendors/dataseer-ui
 	url = https://github.com/oldbeef33n13/dataseer-ui.git
-	branch = integrate/capability-governance
+	branch = main
