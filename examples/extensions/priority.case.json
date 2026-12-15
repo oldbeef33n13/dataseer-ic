@@ -1,0 +1,109 @@
+{
+  "ontology": "circuit_model/manifest.json",
+  "tenant": "example",
+  "bindings": {
+    "since": 1735689600,
+    "until": 1735776000
+  },
+  "data": {
+    "probes": [
+      {
+        "tenant_id": "example",
+        "region": "east",
+        "circuit": "a",
+        "ts": 1735689600,
+        "sent": 10,
+        "lost": 1,
+        "rtt": 90
+      },
+      {
+        "tenant_id": "example",
+        "region": "east",
+        "circuit": "a",
+        "ts": 1735689601,
+        "sent": 990,
+        "lost": 0,
+        "rtt": 90
+      },
+      {
+        "tenant_id": "example",
+        "region": "east",
+        "circuit": "b",
+        "ts": 1735689602,
+        "sent": 100,
+        "lost": 2,
+        "rtt": 100
+      },
+      {
+        "tenant_id": "example",
+        "region": "east",
+        "circuit": "c",
+        "ts": 1735689603,
+        "sent": 100,
+        "lost": 5,
+        "rtt": null
+      },
+      {
+        "tenant_id": "example",
+        "region": "east",
+        "circuit": "d",
+        "ts": 1735689604,
+        "sent": 0,
+        "lost": 0,
+        "rtt": 99
+      },
+      {
+        "tenant_id": "example",
+        "region": "east",
+        "circuit": "e",
+        "ts": 1735689605,
+        "sent": 100,
+        "lost": 1,
+        "rtt": 110
+      },
+      {
+        "tenant_id": "example",
+        "region": "east",
+        "circuit": "f",
+        "ts": 1735689606,
+        "sent": 8,
+        "lost": 11,
+        "rtt": 40
+      }
+    ]
+  },
+  "checks": [
+    {
+      "goal": "lossy",
+      "expected": [
+        {
+          "region": "east",
+          "day": "2025-01-01",
+          "total": 4,
+          "hits": 2,
+          "unknown": 0,
+          "share": 0.5
+        }
+      ]
+    },
+    {
+      "goal": "affected",
+      "expected": [
+        {
+          "region": "east",
+          "day": "2025-01-01",
+          "total": 4,
+          "hits": 1,
+          "unknown": 1,
+          "share": 0.25
+        }
+      ],
+      "coverage": {
+        "eligible": 4,
+        "included": 4,
+        "filtered": 0
+      }
+    }
+  ],
+  "extension": "priority.json"
+}

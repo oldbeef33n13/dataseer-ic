@@ -1,0 +1,70 @@
+# 澄川公司最近七天哪个站点报警最多
+# 按站点身份统计首次发生时间在 [now - 7 天, now) 的事件，保留已清除告警
+# 任一租户名称匹配即可。前十名只限制柱图，不限制站点内的明细
+
+data ctx = context! { now: Context::Now, tz: Context::ClientTz };
+data start_at = to_datetime_utc(ctx.now - 604800000);
+data end_at = to_datetime_utc(ctx.now);
+data start_ms = to_epoch_millis(start_at);
+data end_ms = to_epoch_millis(end_at);
+
+data chart_rows = query_remote! {
+    let alarm = from(ic::CURRENT_ALARM).as!(a);
+    let linked = alarm
+        |> connect(deny_none(ic::ALARM_SITE_REFERENCE)).as!(s)
+        |> connect(allow_none(ic::SITE_BELONGS_TO_TENANT)).as!(t);
+    let scoped = linked
+        |> filter(a.alarm_occur_utc_raw >= start_ms)
+        |> filter(a.alarm_occur_utc_raw < end_ms)
+        |> filter((contains(a.tenant, "澄川") || contains(t.tenant_name, "澄川")) |> unwrap_or(False));
+    let grouped = scoped |> group_by({site: deny_none(s)});
+    let output = grouped
+        |> project({
+            site_id: grouped.site.site_id,
+            site_name: grouped.site.site_name,
+            n: count()
+        });
+    output |> order_by(desc(output.n), asc(output.site_id)) |> top(10)
+};
+
+data rank_rows = query_remote! {
+    let alarm = from(ic::CURRENT_ALARM).as!(a);
+    let linked = alarm
+        |> connect(deny_none(ic::ALARM_SITE_REFERENCE)).as!(s)
+        |> connect(allow_none(ic::SITE_BELONGS_TO_TENANT)).as!(t);
+    let scoped = linked
+        |> filter(a.alarm_occur_utc_raw >= start_ms)
+        |> filter(a.alarm_occur_utc_raw < end_ms)
+        |> filter((contains(a.tenant, "澄川") || contains(t.tenant_name, "澄川")) |> unwrap_or(False));
+    let grouped = scoped |> group_by({site: deny_none(s)});
+    let output = grouped
+        |> project({
+            site_id: grouped.site.site_id,
+            site_name: grouped.site.site_name,
+            n: count()
+        });
+    output |> order_by(desc(output.n), asc(output.site_id)) |> truncate(110)
+};
+
+answer tree! {
+    Answer [
+        h1 ["澄川公司最近七天的站点告警"],
+        p ["按首次发生时间统计，包含已清除和未清除的告警。告警或站点所属租户名称含“澄川”即可计入。"],
+        BarChart(data = chart_rows, spec = {
+            title: "站点告警条数（前 10 名）",
+            category: $.site_name,
+            value: $.n,
+            x_label: "站点",
+            value_label: "告警条数"
+        }),
+        h2 ["站点排名"],
+        Table(data = rank_rows, spec = {
+            columns: [$.site_name, $.n, $.site_id],
+            labels: {
+                site_name: "站点名称",
+                n: "告警条数",
+                site_id: "站点 ID"
+            }
+        })
+    ]
+};

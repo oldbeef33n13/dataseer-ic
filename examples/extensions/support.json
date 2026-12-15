@@ -1,0 +1,24 @@
+{
+  "domain": "inventory",
+  "baseVersion": "1",
+  "version": "1",
+  "indicators": {
+    "offline_known": {
+      "label": "已知状态中的离线率",
+      "expression": {
+        "population": [
+          "assigned"
+        ],
+        "where": {
+          "known": "state"
+        },
+        "match": {
+          "field": "state",
+          "unit": "text",
+          "op": "eq",
+          "value": "Offline"
+        }
+      }
+    }
+  }
+}

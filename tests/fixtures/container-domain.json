@@ -1,0 +1,29 @@
+{
+  "id": "containers",
+  "version": "1",
+  "catalog": {"online_rate": "各命名空间就绪 Pod 数占全部 Pod 数的比例"},
+  "details": {"online_rate": ["members"]},
+  "keys": ["namespace"],
+  "bindings": {"ready": 1},
+  "tables": {
+    "pods": {
+      "columns": {"tenant_id": "text", "uid": "text", "namespace": "text", "ready": "integer"},
+      "identity": ["uid"]
+    }
+  },
+  "definition": {
+    "sources": ["pods"],
+    "permissions": ["identity"],
+    "preserve": ["namespace"],
+    "recipes": {
+      "members": {
+        "sql": "select namespace,uid,coalesce(ready=$ready,0) matched from @pods",
+        "requires": ["identity"]
+      },
+      "online_rate": {
+        "sql": "select namespace,sum(matched) hits,count(*) total,avg(matched) rate from @members group by namespace",
+        "population": {"port":"members","keys":["namespace"],"subject":"uid"}
+      }
+    }
+  }
+}

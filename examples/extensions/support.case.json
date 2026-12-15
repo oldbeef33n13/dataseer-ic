@@ -1,0 +1,72 @@
+{
+  "ontology": "icloud_model/ledger.json",
+  "extension": "support.json",
+  "tenant": "demo",
+  "data": {
+    "devices": [
+      {
+        "tenant_id": "demo",
+        "device": "r0",
+        "site": "west",
+        "status": "Normal"
+      },
+      {
+        "tenant_id": "demo",
+        "device": "r1",
+        "site": "west",
+        "status": "Alarm"
+      },
+      {
+        "tenant_id": "demo",
+        "device": "r2",
+        "site": "west",
+        "status": "Offline"
+      },
+      {
+        "tenant_id": "demo",
+        "device": "r3",
+        "site": "west",
+        "status": "Unregistered"
+      },
+      {
+        "tenant_id": "demo",
+        "device": "r4",
+        "site": "west",
+        "status": null
+      }
+    ]
+  },
+  "checks": [
+    {
+      "goal": "offline_known",
+      "expected": [
+        {
+          "site": "west",
+          "total": 4,
+          "unknown": 0,
+          "hits": 1,
+          "share": 0.25
+        }
+      ],
+      "coverage": {
+        "eligible": 5,
+        "included": 4,
+        "filtered": 1
+      }
+    },
+    {
+      "intent": "availability",
+      "choice": "online_rate",
+      "goal": "online_rate",
+      "expected": [
+        {
+          "site": "west",
+          "total": 5,
+          "unknown": 0,
+          "hits": 2,
+          "share": 0.4
+        }
+      ]
+    }
+  ]
+}

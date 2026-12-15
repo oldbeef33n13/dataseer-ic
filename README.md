@@ -2,6 +2,38 @@
 
 本仓库通过 Git 子模块管理编译器、领域模型、引擎插件、前端和考卷体系，负责编排构建、部署与本机运行。
 
+[统一待办与 Studio 路线图](TODO.md)记录下一阶段设计、运行时遗留项和验收条件。
+
+首次接手可先运行 `just baseline`。[P18 工程基线](doc/p18-engineering-baseline.md)说明如何区分已提交版本与工作区候选版本、从空目录构建和验收。[能力清单](doc/capability-inventory.json)列出各项能力的实现、测试入口与适用边界。
+
+[P20 通用能力组合推理](doc/p20-composition-engine.md)说明如何从多个目标反推依赖、复用公共步骤、拒绝错误口径并选择可行方案。
+
+[P19 通用 Capability 模型](doc/p19-capability-model.md)说明统计、台账、关联与评分的证明范围，以及何时能从汇总打开明细。
+
+[定向发现与评分推理](doc/p17-focused-capabilities.md)介绍如何按业务词查证据、合并追问和复用策略，并记录两轮真实模型测试结果。
+
+[真实模型闭环实测](doc/p16-live-capability.md)记录 DeepSeek Flash 从自然语言设计评分、导出复用和拒绝确认的表现，包含首次失败及复测结果。
+
+[从业务目标推导新评分](rfcs/0019-policy-derivation.md)覆盖候选发现、澄清、提案验证、确认与增量导出。见 [P15 工具调用](doc/capability-agent.md#p15-从业务目标推导新评分)。
+
+[组合评分与逐层下钻](rfcs/0018-policy-composition.md)通过策略引用、权重和补集推导按站点逐日的设备健康度。见 [P14 配置和调用](doc/capability-agent.md#p14-组合评分)。
+
+[通用业务策略](rfcs/0017-business-policy.md)支持声明当前状态及按日观测条件，按主体计数或计算占比。见 [P13 配置和调用](doc/capability-agent.md#p13-通用业务策略)。
+
+[工作区在线策略](rfcs/0016-online-policy.md)支持仅修改客户声明切换站点设备在线率口径。见 [P12 示例](doc/capability-agent.md#p12-工作区在线策略)。
+
+[台账关系规划](rfcs/0015-inventory-graph.md)从模型声明推导设备与部件的查询路径。见 [P11 示例](doc/capability-agent.md#p11-从台账目录选择设备和部件)。
+
+[跨实体统计](rfcs/0014-related-subjects.md)支持设备的当前端口数、存在未清除告警端口的设备占比，以及 CPU 与端口带宽日均对照。见 [P10 示例](doc/capability-agent.md#p10-设备端口与告警)。
+
+[原子统计规则](rfcs/0013-atomic-statistics.md)从主体日统计、比较和结果推导条件计数与占比。见 [P9 示例](doc/capability-agent.md#p9-按主体组合统计条件)。
+
+[业务目标规划](rfcs/0012-capability-intent.md)支持用主体、粒度、条件、结果和下钻要求表达查询。见 [intent 调用示例](doc/capability-agent.md#p8-用业务目标规划)。
+
+[统计组合与共享分母](rfcs/0011-capability-reductions.md)覆盖站点日峰值、设备日均超阈值占比和在线率与告警率联查。
+
+[大模型能力发现、规划与纠错](doc/capability-agent.md)以站点在线率、告警率、端口速率和插槽温度为例，说明工具调用、贡献者下钻、口径和隔离验收方法。[观测发现设计](rfcs/0010-observation-discovery.md)说明如何从本体声明推导可用的日均指标。
+
 阅读 [DataSeer IC 问数交互设计与实现](doc/dsh-interaction-guide.md)，从“重要告警只筛第一张表”和“站点逐层查看设备”两个案例了解交互规则、时序图、源码入口与考官复测结果。
 
 ## 目录
@@ -12,7 +44,7 @@
 | `vendors/lab-ontology` | IC 领域模型定义，产物 `dist/ic-model.wasm` |
 | `vendors/dari` | 引擎与 DSH 插件（`packages/dsh/*` 发布插件制品） |
 | [`vendors/dataseer-ui`](vendors/dataseer-ui/README.md) | 工作台前端、DARI 渲染器、图表探索器及交互设计文档 |
-| `rfcs/` | 跨模块设计与验收方案，见 [远端查询契约](rfcs/0003-remote-query-contracts.md)与 [DSH 问数交互](rfcs/0004-dsh-interactions.md) |
+| `rfcs/` | 跨模块设计与验收方案，见 [远端查询契约](rfcs/0003-remote-query-contracts.md)、[DSH 问数交互](rfcs/0004-dsh-interactions.md)与 [声明式交互与响应式运行时（草案）](rfcs/0005-declarative-interactions-and-reactive-runtime.md) |
 | `runtime/` | DSH 运行时版本锁定（`pnpm-lock.yaml`）与本地补丁 |
 | `exam/` | 测评子模块：题目、考官方法、工具、IC 数据生成与覆盖检查 |
 | `scripts/` | token 捕获与编辑器启动脚本 |
@@ -23,10 +55,10 @@
 
 ## 快速开始
 
-安装 Git 和 mise，然后克隆仓库并安装项目固定版本的工具链。
+安装 Git 和 mise，然后克隆仓库并安装项目固定版本的工具链。此集成分支的 UI 子模块使用私有仓库 `oldbeef33n13/dataseer-ui`，递归克隆前需确认当前 GitHub 账号有读取权限。
 
 ```sh
-git clone --recurse-submodules --branch main https://github.com/oldbeef33n13/dataseer-ic.git
+git clone --recurse-submodules --branch integrate/capability-governance https://github.com/oldbeef33n13/dataseer-ic.git
 cd dataseer-ic
 mise trust
 mise install
@@ -64,10 +96,12 @@ mise exec -- just run 10924
 | 找到值得比较的对象 | 初选前三个系列。摘要与排名跟随缩放窗口最右端。未选系列在该位置更高时，可点「加入对比」 |
 | 查证一个值 | 点图点、排名行或下方读数。已有有效样本数与同粒度的相关指标会显示在点卡中。设备明细里的链接可打开档案 |
 | 更换时间 | 点左上日期，选择含首尾的自然日再点「重新查询」。也可选择上一时段、下一时段、截至当前所选末日的近 30 天或恢复原日期。失败时保留原结果 |
+| 对照 CPU 和内存 | 用[双趋势稿件](tests/fixtures/trend-comparison.dari)交付两张图。勾选「同步日期」，分别切换日均值、小时均值或自动。展开「查询详情」查看读取量和耗时。[查看操作和限制](doc/dari-interaction.md#两张趋势图同步日期) |
 | 继续提问 | 点「带入追问」把选点和问题追加到当前会话草稿，编辑后自行发送 |
 | 看预览以外的记录 | 可稳定排序的单表明细和 `ic::DeviceBase` 设备清单使用 `truncate(110)` 保留总数。原文预览最多 110 条，交互表每页 25 条。按设备类型分表时，各明细表可独立搜索和跳到末页 |
 | 搜索表格 | 在表格右上角输入设备名、IP 或其他单元格文字，按回车。支持服务端分页的表搜索全部命中行，可继续翻页或清除搜索 |
 | 排序和筛选 | 点列名切换排序。依次点多列可按优先级排序，点表头漏斗可按类型设置条件。点「重置表格查询」清除表内条件 |
+| 核对站点的告警数 | 在[站点排名样例](tests/fixtures/site-alarm-breakdown.dari)里，点柱子或告警条数可逐页查看原时间窗内的事件。点站点名可打开档案，再看当前告警。详见[两条路径的区别](doc/dari-interaction.md#从站点对比追到物理链路) |
 | 核对交互 | 展开结果卡下方的「查看交互能力」，可区分基础操作、自动推导、显式声明和不可用原因 |
 | 按图中类别筛选明细 | 在同一条回答中展示按告警级别统计的饼图和同范围的告警明细。点击「重要」后用「查看明细」定位表格，还可以在重要告警中搜索。点击其他类别切换，用「清除筛选」恢复。环形图和普通柱状图也支持此操作 |
 
@@ -172,6 +206,12 @@ answer tree! { Answer [
 ### I 系列交互能力测评
 
 [I 系列](exam/questions/README.md)共 35 题 37 问，包括 14 个反向案例。运行 `just plan-i-exam` 用真实考官解析器检查派发内容。用 [DSH 隔离试跑](tests/interaction-exam/README.md) 在 Chromium 中回放 15 份基准稿，检查分页、选点、权限范围、失败保留和追问草稿等行为。试跑不向模型发问，正式作答另按[五维复核规则](exam/docs/interaction-score.md)评分。
+
+### P4 与 P5 真实模型与浏览器复核
+
+[P5 同题复考](doc/p5-real-model-assessment.md)记录了企业简称解析、从告警连续追问到对端、双趋势交互预检的实测结果，并列出模型首稿与交付成品之间的差异。
+
+[P4 实测记录](doc/p4-real-model-assessment.md)对照了模型首稿、交付清单、浏览器点击和独立查询，包含站点历史告警、对象跳转、双趋势改期与失败案例。使用独立考官[分组复跑这 10 题](tests/interaction-exam/questions/P4/README.md)。题目依赖固定的 IC 数据快照，单独统计。
 
 ### 独立考官
 

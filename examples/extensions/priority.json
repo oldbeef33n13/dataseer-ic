@@ -1,0 +1,31 @@
+{
+  "domain": "circuits",
+  "baseVersion": "1",
+  "version": "1",
+  "indicators": {
+    "affected": {
+      "label": "日丢包率超过 1% 且日均时延超过 80 毫秒的专线占比（示例）",
+      "expression": {
+        "population": [
+          "loss"
+        ],
+        "match": {
+          "all": [
+            {
+              "field": "loss",
+              "op": "gt",
+              "value": 1,
+              "unit": "percent"
+            },
+            {
+              "field": "delay",
+              "op": "gt",
+              "value": 80,
+              "unit": "unit:ms"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

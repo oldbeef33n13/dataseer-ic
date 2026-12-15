@@ -1,0 +1,126 @@
+{
+  "id": "radio",
+  "version": "1",
+  "bindings": {
+    "since": 0,
+    "until": 86400
+  },
+  "permissions": [],
+  "catalog": {
+    "standard_rate": "高于服务目标",
+    "minimum_rate": "高于保底目标"
+  },
+  "tables": {
+    "observations": {
+      "identity": [
+        "receiver",
+        "ts"
+      ],
+      "columns": {
+        "tenant_id": "text",
+        "region": "text",
+        "receiver": "text",
+        "ts": "integer",
+        "power": "real"
+      }
+    }
+  },
+  "definitions": {
+    "version": "1",
+    "rules": {
+      "denominator": "区域当天有有效信号采样的接收器，按接收器等权",
+      "unit": "dBm",
+      "range": [
+        -160,
+        0
+      ],
+      "since": 0,
+      "until": 86400
+    },
+    "intents": {
+      "signal_quality": {
+        "question": "按哪一档统计达标接收器占比？",
+        "compare": true,
+        "options": [
+          {
+            "goal": "standard_rate",
+            "label": "服务目标",
+            "effect": "日均高于 -70 dBm 计入"
+          },
+          {
+            "goal": "minimum_rate",
+            "label": "保底目标",
+            "effect": "仅日均高于 -90 dBm 计入"
+          }
+        ]
+      }
+    },
+    "ratios": {
+      "standard_rate": {
+        "value": "share",
+        "numerator": "hits",
+        "denominator": "total",
+        "unknown": "unknown"
+      },
+      "minimum_rate": {
+        "value": "share",
+        "numerator": "hits",
+        "denominator": "total",
+        "unknown": "unknown"
+      }
+    }
+  },
+  "semantics": {
+    "group": [
+      "region",
+      "day"
+    ],
+    "subject": "receiver",
+    "subjectKey": [
+      "receiver"
+    ],
+    "relations": [],
+    "streams": {
+      "readings": {
+        "source": "observations",
+        "clock": "ts"
+      }
+    },
+    "measures": {
+      "standard": {
+        "stream": "readings",
+        "value": "power",
+        "range": [
+          -160,
+          0
+        ],
+        "aggregate": "mean",
+        "as": "signal",
+        "above": -70,
+        "flag": "above_target"
+      },
+      "minimum": {
+        "stream": "readings",
+        "value": "power",
+        "range": [
+          -160,
+          0
+        ],
+        "aggregate": "mean",
+        "as": "signal",
+        "above": -90,
+        "flag": "above_target"
+      }
+    },
+    "exists": {},
+    "shares": {
+      "standard_rate": {
+        "base": "standard"
+      },
+      "minimum_rate": {
+        "base": "minimum"
+      }
+    },
+    "rollups": {}
+  }
+}

@@ -11,6 +11,8 @@ import {renderReport} from '../vendors/dari/packages/dsh/dsh-plugin-exam/src/rep
 
 const deployment = process.argv[2];
 const exam = fileURLToPath(new URL('../exam/', import.meta.url));
+// P4 依赖特定的 IC 快照，单独保存，不纳入通用题库和数据生成清单。
+const interactionExam = fileURLToPath(new URL('../tests/interaction-exam/', import.meta.url));
 const profile = parseProfile(readFileSync(join(exam, 'profiles/dari.json'), 'utf8'));
 const address = URL.parse(readFileSync(join(deployment, 'dsh/token'), 'utf8').trim());
 if (!address || !['localhost', '127.0.0.1', '[::1]'].includes(address.hostname)
@@ -96,7 +98,10 @@ async function execute({command, args}, signal) {
       signal.throwIfAborted();
       let result;
       if (command === 'enqueue' && rest.length) {
-        const plan = taskPlan(exam, rest.map(task));
+        const plan = rest.map(task).flatMap((file, task_index) => {
+          const directory = file.name.startsWith('P4-') ? interactionExam : exam;
+          return taskPlan(directory, [file]).map(question => ({...question, task_index}));
+        });
         result = await request('POST', '/enqueue-tasks', name, {plan});
       } else if (command === 'attach' && rest.length === 1) {
         result = await request('POST', '/attach', name, {sessionId: rest[0]});

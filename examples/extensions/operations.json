@@ -1,0 +1,31 @@
+{
+  "domain": "inventory",
+  "baseVersion": "1",
+  "version": "1",
+  "defaults": {
+    "availability": "online_rate"
+  },
+  "indicators": {
+    "alarm_rate": {
+      "label": "当前告警率",
+      "expression": {
+        "population": [
+          "assigned"
+        ],
+        "match": {
+          "all": [
+            {
+              "known": "state"
+            },
+            {
+              "field": "state",
+              "op": "eq",
+              "unit": "text",
+              "value": "Alarm"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

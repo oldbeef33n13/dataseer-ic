@@ -1,0 +1,40 @@
+data zone = TimeZone("Asia/Shanghai");
+data page = query_remote! {
+    let a = from(ic::CURRENT_ALARM);
+    let rows = a |> project({
+        alarm: a.alarm_name,
+        severity: a.alarm_severity,
+        kind: a.resource_kind,
+        firstSeen: to_datetime_utc(a.alarm_occur_utc_raw)
+    });
+    rows |> order_by(desc(rows.firstSeen)) |> truncate(110)
+};
+data time_format = { time_zone: zone, date_style: DateStyle::DateTime };
+
+data categories=query_remote! {
+ let a=from(ic::CURRENT_ALARM);
+ let grouped=a |> group_by({level:a.alarm_severity});
+ let g=grouped |> project({level:grouped.level,n:count()});
+ g |> order_by(desc(g.n)) |> top(10)
+};
+
+data kinds=query_remote! {
+ let a=from(ic::CURRENT_ALARM);
+ let grouped=a |> group_by({kind:a.resource_kind});
+ let g=grouped |> project({kind:grouped.kind,n:count()});
+ g |> order_by(desc(g.n)) |> top(10)
+};
+
+interaction! {
+    on categories.level in severity_chart {
+        filter(target: alarm_rows.severity);
+    }
+}
+
+answer tree! { Answer [
+    h1 ["当前告警分布与对照"],
+    PieChart(view="severity_chart",data=categories,spec={title:"告警级别占比",x:$.level,value:$.n,donut:True}),
+    BarChart(data=kinds,spec={title:"各资源类型告警数量",category:$.kind,value:$.n}),
+    Table(view="alarm_rows",data=page,spec={title:"告警明细",columns:[$.alarm,$.severity,$.kind,$.firstSeen],formats:{firstSeen:time_format}}),
+    Table(view="comparison",data=page,spec={title:"告警对照",columns:[$.alarm,$.severity,$.kind]})
+] };

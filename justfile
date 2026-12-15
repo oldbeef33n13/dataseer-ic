@@ -34,6 +34,10 @@ test-interaction: build-interaction
     node vendors/dari/tests/ports-test.ts
     node vendors/dari/tests/interaction-test.ts
     node vendors/dari/tests/interaction-manifest-test.ts
+    node vendors/dari/tests/interaction-preflight-test.ts
+    node vendors/dari/tests/topology-context-test.ts
+    node vendors/dari/tests/topology-projection-test.ts
+    node vendors/dari/tests/object-context-test.ts
     node vendors/dari/tests/table-preview-test.ts
     node vendors/dari/tests/pivot-table-test.ts
     node vendors/dari/tests/figure-preview-test.ts
@@ -46,6 +50,7 @@ test-interaction: build-interaction
       cd vendors/dari/packages/dsh/dsh-plugin-dari
       node --import ./scripts/markdown-loader.mjs tests/smoke.ts
       node --import ./scripts/markdown-loader.mjs tests/chart-row-identity-test.ts
+      node --import ./scripts/markdown-loader.mjs tests/tenant-resolution-test.ts
       node --import ./scripts/markdown-loader.mjs tests/device-drill-test.ts
     )
     cd vendors/dataseer-ui
@@ -74,6 +79,8 @@ test-device-drill model="":
     node tests/inventory-profiles-sqlite.mjs "$model"
     node tests/topology-profiles-sqlite.mjs "$model"
     node tests/entity-navigation-sqlite.mjs "$model"
+    node tests/site-alarm-drill-sqlite.mjs "$model"
+    node tests/trend-query-sqlite.mjs "$model"
     node tests/table-localization-sqlite.mjs "$model"
 
 # 用本地 IC 模型校验字段符号，生成展示知识和独立预览。
@@ -92,20 +99,32 @@ compile-presentation model="vendors/lab-ontology/dist/ic-model.wasm" output=".de
     python3_bin="$(command -v python || command -v python3)"
     "$python3_bin" -X utf8 scripts/presentation/build.py --model "$1" --compile "$2"
 
-# 复核展示知识、格式化样例和隔离的 Dari 查询。
+# 用随仓发布的展示知识复核格式和查询，不依赖本地原稿与预览包。
 [positional-arguments]
-test-presentation model="vendors/lab-ontology/dist/ic-model.wasm":
+test-presentation-runtime model="vendors/lab-ontology/dist/ic-model.wasm":
     #!/usr/bin/env bash
     set -euo pipefail
-    python3_bin="$(command -v python || command -v python3)"
-    "$python3_bin" -X utf8 scripts/presentation/build.py --model "$1" --check
-    node --test scripts/presentation/format.test.mjs scripts/presentation/preview.test.mjs
+    node --test scripts/presentation/format.test.mjs
     node vendors/dari/tests/presentation-catalog-test.ts
     node vendors/dari/tests/presentation-lookup-test.ts
     node vendors/dari/tests/projected-display-test.ts
     node vendors/dari/tests/field-format-test.ts
     just compile-presentation "$1"
     node scripts/presentation/check.mjs "$1" .deploy/presentation/runtime/ic-model.presentation.json
+
+# 复核展示原稿、离线预览包和运行时。原稿和预览包不在 Git 中。
+[positional-arguments]
+test-presentation model="vendors/lab-ontology/dist/ic-model.wasm":
+    #!/usr/bin/env bash
+    set -euo pipefail
+    if ! compgen -G 'doc/metadata/*.yaml' >/dev/null || [[ ! -f doc/presentation/index.html ]]; then
+      echo '缺少 doc/metadata/*.yaml 或 doc/presentation/index.html。仅复核已发布的展示知识可用 just test-presentation-runtime。' >&2
+      exit 1
+    fi
+    python3_bin="$(command -v python || command -v python3)"
+    "$python3_bin" -X utf8 scripts/presentation/build.py --model "$1" --check
+    node --test scripts/presentation/preview.test.mjs
+    just test-presentation-runtime "$1"
 
 # 试派 I 系列并核验题面。传入考生会话名可输出 exam_enqueue_tasks 的参数。
 [positional-arguments]
@@ -460,6 +479,59 @@ install-profile deploy_port role="candidate":
     JS
     say "启动：$DSH_HOME_DIR/run.sh（端口 $INSTALL_PORT，工作区 $DEPLOY_WORKSPACE）"
 
+test-time-metrics:
+    node --test tests/time-metrics.test.mjs
+
+test-governance:
+    node --test tests/governance.test.mjs
+
+# Run after the DSH plugin build. All definitions share one immutable bundle.
+test-definition-packages:
+    node --test tests/definition-packages.test.mjs
+
+[positional-arguments]
+definitions +args:
+    #!/usr/bin/env bash
+    set -euo pipefail
+    node scripts/definition-admin.mjs "$@"
+
+test-definition-releases:
+    node --test tests/definition-releases.test.mjs
+
+[positional-arguments]
+test-definition-host modules:
+    #!/usr/bin/env bash
+    set -euo pipefail
+    DSH_MODULES="$1" node --test tests/definition-host.test.mjs
+
+time-report output="time-report.html":
+    node scripts/time-report.mjs {{quote(output)}}
+
+test-expressions:
+    node --test tests/expressions.test.mjs
+
+expression-report output="expressions.html":
+    node scripts/expression-report.mjs {{quote(output)}}
+
+test-semantic-plan:
+    node --test tests/semantic-plan.test.mjs
+
+semantic-report output="semantic-report.html":
+    node scripts/semantic-report.mjs {{quote(output)}}
+
+test-domains:
+    node --test tests/domain-runtime.test.mjs
+
+test-cloudops:
+    TELORA_BIN="$PWD/vendors/telora/target/release/telora" just --justfile vendors/lab-ontology/justfile build-cloudops
+    node --test tests/cloudops.test.mjs
+
+test-cloudops-live:
+    node tests/cloudops-live.mjs
+
+cloudops-report output="cloudops.html":
+    node scripts/cloudops-report.mjs {{quote(output)}}
+
 test-composition:
     node tests/remote-metrics.mjs vendors/lab-ontology/dist/ic-model.wasm
     node vendors/dari/tests/v4-integration.ts vendors/lab-ontology/dist/ic-model.wasm
@@ -543,3 +615,23 @@ exam port *args:
 # 用隔离的模拟 DSH 验收独立考官。
 test-exam-service:
     @node tests/exam-service.mjs
+
+# 用隔离的模型和合成台账验证大模型工具链。
+test-capability-agent:
+    @node tests/capability-agent.mjs
+
+# 显式调用 DeepSeek，仅使用合成数据，会产生模型费用。
+test-capability-live scenario="all":
+    @node tests/capability-agent.mjs --live {{quote(scenario)}}
+
+# 工程基线。inventory、strict 只读，test 使用已有构建，rebuild、release 用于独立工作副本。
+baseline mode="inventory" format="text":
+    @node scripts/baseline.mjs {{quote(mode)}} {{quote(format)}}
+
+# 检查基线工具自身，无需编译 IC 模型或安装 npm 依赖。
+test-baseline:
+    @node --test tests/baseline.test.mjs
+
+# 从本机 Git 对象隔离检出。candidate 另复制尚未提交的源码，输出本地副本路径。
+baseline-copy mode="head":
+    @node scripts/baseline-copy.mjs {{quote(mode)}}

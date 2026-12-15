@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import {tmpdir} from 'node:os';
 import {createServer} from 'node:http';
 import {createHash} from 'node:crypto';
 import {execFile, spawn} from 'node:child_process';
@@ -77,7 +78,7 @@ server.on('upgrade', (req, client) => {
 server.listen(0, '127.0.0.1');
 await once(server, 'listening');
 const port = String(server.address().port);
-const root = mkdtempSync(join(process.env.TMPDIR, 'exam-test-'));
+const root = mkdtempSync(join(tmpdir(), 'exam-test-'));
 const dir = join(root, port);
 mkdirSync(join(dir, 'dsh'), {recursive: true});
 writeFileSync(join(dir, 'dsh/token'), 'http://127.0.0.1:' + port + '/?token=test');
@@ -122,6 +123,17 @@ try {
   assert.equal((await cli('advance', 's')).decisions[0].progress, 'finished');
   assert.equal((await cli('report')).questions, 1);
   assert.equal(prompts.length, 2);
+  // 混合题库时，开场白、普通题和 P4 的追问仍按原有顺序派发。
+  const batch = ['_OPENING', 'D2-014', ...Array.from({length: 10}, (_, i) => 'P4-' + String(i + 1).padStart(3, '0'))];
+  assert.equal((await cli('enqueue', 's', ...batch)).queued, batch.length);
+  const {state} = JSON.parse(readFileSync(join(dir, 'exam-service/state.json'), 'utf8'));
+  const plan = new Map(state.sessions).get('s').plan.slice(-14);
+  assert.deepEqual(plan.map(q => q.task_id), batch.flatMap(id => id === 'P4-007' ? [id, id, id] : [id]));
+  for (const q of plan) {
+    assert.equal(q.task_index - plan[0].task_index, batch.indexOf(q.task_id));
+    if (q.task_id.startsWith('P4-')) assert.doesNotMatch(q.text, /可澄清点|考核要点|交互复核|interaction!/);
+  }
+  assert.deepEqual(plan.filter(q => q.task_id === 'P4-007').map(q => q.question_number), [0, 1, 2]);
   console.log('exam-service passed');
 } finally {
   if (service.exitCode === null) process.kill(-service.pid, 'SIGTERM');

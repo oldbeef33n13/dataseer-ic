@@ -1,0 +1,31 @@
+{
+  "domain": "kubernetes",
+  "baseVersion": "1",
+  "version": "1",
+  "indicators": {
+    "recurrent": {
+      "label": "有效 CPU 中重启至少两次且日均不低于 80% 的 Pod 占比",
+      "expression": {
+        "population": [
+          "cpu"
+        ],
+        "match": {
+          "all": [
+            {
+              "field": "cpu",
+              "unit": "percent",
+              "op": "gte",
+              "value": 80
+            },
+            {
+              "field": "restarts",
+              "unit": "count",
+              "op": "gte",
+              "value": 2
+            }
+          ]
+        }
+      }
+    }
+  }
+}

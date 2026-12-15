@@ -1,0 +1,197 @@
+{
+  "vendors/dari/packages/dari-model/src/capability-intent.ts": {
+    "alarm": 8,
+    "normal_alarm": 1,
+    "normal": 1,
+    "站点": 6,
+    "网络设备": 1,
+    "在线率": 2,
+    "告警率": 2,
+    "online_rate": 1,
+    "alarm_rate": 2
+  },
+  "vendors/dari/packages/dari-model/src/chart/option.ts": {
+    "normal": 2
+  },
+  "vendors/dari/packages/dari-model/src/contributor-actions.ts": {
+    "alarm": 3,
+    "alarm_rate": 1
+  },
+  "vendors/dari/packages/dari-model/src/dari-tools.ts": {
+    "alarm": 3,
+    "站点": 5,
+    "网络设备": 1
+  },
+  "vendors/dari/packages/dari-model/src/device-profile.ts": {
+    "alarm": 10,
+    "NETWORK_DEVICE": 2,
+    "网络设备": 2,
+    "STORAGE_DEVICE": 2,
+    "SERVER_DEVICE": 4,
+    "Normal": 1,
+    "Offline": 1,
+    "Alarm": 3,
+    "Unregistered": 1,
+    "ic::": 22,
+    "TenantById": 2,
+    "unified_status": 2,
+    "站点": 1
+  },
+  "vendors/dari/packages/dari-model/src/device-query.ts": {
+    "ic::": 31,
+    "NETWORK_DEVICE": 3,
+    "STORAGE_DEVICE": 1,
+    "SERVER_DEVICE": 1,
+    "站点": 8,
+    "网络设备": 2
+  },
+  "vendors/dari/packages/dari-model/src/domain-summary.ts": {
+    "ic::": 2,
+    "STORAGE_DEVICE": 1
+  },
+  "vendors/dari/packages/dari-model/src/entity-catalog.ts": {
+    "SERVER_DEVICE": 3,
+    "STORAGE_DEVICE": 3,
+    "ic::": 33,
+    "NETWORK_DEVICE": 2,
+    "alarm": 2,
+    "站点": 1
+  },
+  "vendors/dari/packages/dari-model/src/focused-capabilities.ts": {
+    "网络设备": 1,
+    "站点": 4,
+    "alarm_rate": 2,
+    "告警率": 6,
+    "在线率": 2
+  },
+  "vendors/dari/packages/dari-model/src/grouped.ts": {
+    "alarm_rate": 20,
+    "normal_alarm": 1,
+    "unified_status": 1,
+    "alarm": 20,
+    "ic::": 3,
+    "TenantById": 1,
+    "告警率": 4,
+    "在线率": 2,
+    "站点": 11,
+    "online_rate": 6
+  },
+  "vendors/dari/packages/dari-model/src/interaction-ir.ts": {
+    "alarm": 1,
+    "站点": 3
+  },
+  "vendors/dari/packages/dari-model/src/interaction-manifest.ts": {
+    "ic::": 8
+  },
+  "vendors/dari/packages/dari-model/src/interaction-preflight.ts": {
+    "alarm": 1,
+    "ic::": 5,
+    "站点": 12,
+    "网络设备": 1
+  },
+  "vendors/dari/packages/dari-model/src/inventory-profiles.ts": {
+    "站点": 12,
+    "alarm": 8,
+    "normal": 1,
+    "ic::": 26,
+    "TenantById": 3,
+    "Alarm": 1,
+    "NETWORK_DEVICE": 2,
+    "SERVER_DEVICE": 1,
+    "STORAGE_DEVICE": 1
+  },
+  "vendors/dari/packages/dari-model/src/navigation.ts": {
+    "alarm": 2
+  },
+  "vendors/dari/packages/dari-model/src/object-context.ts": {
+    "network_device": 1,
+    "alarm": 4
+  },
+  "vendors/dari/packages/dari-model/src/observations.ts": {
+    "site_daily": 1,
+    "站点": 3
+  },
+  "vendors/dari/packages/dari-model/src/related-queries.ts": {
+    "ic::": 32,
+    "NETWORK_DEVICE": 3,
+    "TenantById": 7,
+    "network_device": 6,
+    "alarm": 3,
+    "网络设备": 3
+  },
+  "vendors/dari/packages/dari-model/src/related-results.ts": {
+    "站点": 9,
+    "网络设备": 4
+  },
+  "vendors/dari/packages/dari-model/src/score-results.ts": {
+    "站点": 3
+  },
+  "vendors/dari/packages/dari-model/src/site-alarm-drill.ts": {
+    "ic::": 8,
+    "alarm": 14
+  },
+  "vendors/dari/packages/dari-model/src/table-profiles.ts": {
+    "alarm": 4,
+    "ic::": 8
+  },
+  "vendors/dari/packages/dari-model/src/topology-context.ts": {
+    "alarm": 15,
+    "网络设备": 2,
+    "ic::": 7,
+    "NETWORK_DEVICE": 1
+  },
+  "vendors/dari/packages/dari-model/src/topology-profiles.ts": {
+    "NETWORK_DEVICE": 2,
+    "网络设备": 1,
+    "SERVER_DEVICE": 2,
+    "STORAGE_DEVICE": 2,
+    "ic::": 20
+  },
+  "vendors/dari/packages/dari-model/src/trend-views.ts": {
+    "网络设备": 1
+  },
+  "vendors/dari/packages/dari-model/src/union-page.ts": {
+    "ic::": 7,
+    "normal": 1
+  },
+  "vendors/dari/packages/dsh/dsh-plugin-dari/src/capability-tool.ts": {
+    "alarm_rate": 6,
+    "站点": 6,
+    "在线率": 3,
+    "告警率": 3,
+    "normal_alarm": 2,
+    "online_rate": 5,
+    "normal": 1,
+    "网络设备": 1,
+    "alarm": 2
+  },
+  "vendors/dari/packages/dsh/dsh-plugin-dari/src/guided-tools.ts": {
+    "ic::": 4,
+    "STORAGE_DEVICE": 2
+  },
+  "vendors/lab-ontology/ontology/src/capability.telora": {
+    "ic::": 9,
+    "site_daily": 1
+  },
+  "vendors/lab-ontology/ontology/src/field_knowledge.telora": {
+    "ic::": 2
+  },
+  "vendors/lab-ontology/ontology/src/groups.telora": {
+    "ic::": 8
+  },
+  "vendors/lab-ontology/ontology/src/intent.telora": {
+    "normal": 1
+  },
+  "vendors/lab-ontology/ontology/src/publication.telora": {
+    "ic::": 1
+  },
+  "vendors/lab-ontology/ontology/src/samples.telora": {
+    "ic::": 10
+  },
+  "vendors/lab-ontology/ontology/src/semantic_lowering.telora": {
+    "ic::": 8
+  },
+  "vendors/lab-ontology/ontology/src/semantic_model.telora": {
+    "ic::": 25
+  }
+}

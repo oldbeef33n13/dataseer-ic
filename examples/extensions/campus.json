@@ -1,0 +1,37 @@
+{
+  "domain": "wireless",
+  "baseVersion": "1",
+  "version": "1",
+  "labels": {
+    "weak": "园区弱覆盖占比"
+  },
+  "defaults": {
+    "quality": "weak"
+  },
+  "indicators": {
+    "degraded": {
+      "label": "园区弱覆盖且高时延接收器占比",
+      "expression": {
+        "population": [
+          "signal"
+        ],
+        "match": {
+          "all": [
+            {
+              "field": "signal",
+              "unit": "unit:dBm",
+              "op": "lt",
+              "value": -75
+            },
+            {
+              "field": "delay",
+              "unit": "unit:ms",
+              "op": "gt",
+              "value": 50
+            }
+          ]
+        }
+      }
+    }
+  }
+}

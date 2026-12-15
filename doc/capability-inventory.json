@@ -1,0 +1,342 @@
+[
+  {
+    "id": "交互",
+    "layers": "1+N",
+    "title": "响应式图表、联动与下钻",
+    "source": "vendors/dari/packages/dari-model/src/interaction-ir.ts",
+    "doc": "rfcs/0005-declarative-interactions-and-reactive-runtime.md",
+    "suite": "interaction",
+    "test": "tests/interaction-browser.test.mjs",
+    "limit": "仅对身份与粒度可证明的视图开放下钻"
+  },
+  {
+    "id": "语言",
+    "layers": "1",
+    "title": "DARI 诊断、补全与悬停",
+    "source": "vendors/dari/packages/dari/src/lsp/server.ts",
+    "doc": "rfcs/0006-dari-language-service.md",
+    "suite": "engine",
+    "test": "vendors/dari/tests/lsp-test.ts",
+    "limit": "编辑器诊断不证明数据正确"
+  },
+  {
+    "id": "P0",
+    "layers": "1",
+    "title": "声明能力与证据",
+    "source": "vendors/lab-ontology/ontology/src/capability.telora",
+    "doc": "vendors/lab-ontology/scripts/capabilities/README.md",
+    "suite": "ontology",
+    "test": "vendors/lab-ontology/scripts/tests/capabilities.test.mjs",
+    "limit": "以本体发布的声明为准"
+  },
+  {
+    "id": "P1",
+    "layers": "1+N",
+    "title": "聚合与贡献者身份",
+    "source": "vendors/dari/packages/dari-model/src/grouped.ts",
+    "doc": "vendors/lab-ontology/scripts/capabilities/README.md",
+    "suite": "ontology",
+    "test": "vendors/lab-ontology/scripts/tests/grouped.test.mjs",
+    "limit": "能聚合不保证能恢复主体"
+  },
+  {
+    "id": "P2",
+    "layers": "1+N",
+    "title": "组合站点设备在线率",
+    "source": "vendors/lab-ontology/ontology/src/goal.telora",
+    "doc": "vendors/lab-ontology/scripts/capabilities/README.md",
+    "suite": "ontology",
+    "test": "vendors/lab-ontology/scripts/tests/capabilities.test.mjs",
+    "limit": "默认正常和告警计入在线，分母为全部设备"
+  },
+  {
+    "id": "P3",
+    "layers": "1+N",
+    "title": "Agent 发现、规划、纠错",
+    "source": "vendors/dari/packages/dsh/dsh-plugin-dari/src/capability-tool.ts",
+    "doc": "rfcs/0007-agent-capability-planning.md",
+    "suite": "agent",
+    "test": "tests/capability-agent.mjs",
+    "limit": "计划有会话、有效期与快照约束"
+  },
+  {
+    "id": "P4",
+    "layers": "1+N",
+    "title": "下钻到贡献设备",
+    "source": "vendors/dari/packages/dari-model/src/grouped.ts",
+    "doc": "rfcs/0008-capability-contributors.md",
+    "suite": "agent",
+    "test": "tests/capability-agent.mjs",
+    "limit": "统计键或快照失效时阻断"
+  },
+  {
+    "id": "P5",
+    "layers": "1+N",
+    "title": "状态与采样指标复用",
+    "source": "vendors/dari/packages/dari-model/src/observations.ts",
+    "doc": "rfcs/0009-metric-capabilities.md",
+    "suite": "agent",
+    "test": "tests/capability-agent.mjs",
+    "limit": "告警率使用当前状态"
+  },
+  {
+    "id": "P6",
+    "layers": "1+N",
+    "title": "按本体发现日均观测",
+    "source": "vendors/dari/packages/dari-model/src/observations.ts",
+    "doc": "rfcs/0010-observation-discovery.md",
+    "suite": "agent",
+    "test": "tests/capability-agent.mjs",
+    "limit": "按主体和单位匹配"
+  },
+  {
+    "id": "P7",
+    "layers": "1+N",
+    "title": "日统计、条件占比和双占比",
+    "source": "vendors/dari/packages/dari-model/src/metric-reduction.ts",
+    "doc": "rfcs/0011-capability-reductions.md",
+    "suite": "engine",
+    "test": "vendors/dari/tests/metric-reduction-test.ts",
+    "limit": "CPU 占比分母只含当天有效采样设备"
+  },
+  {
+    "id": "P8",
+    "layers": "1+N",
+    "title": "从业务意图选择计划",
+    "source": "vendors/dari/packages/dari-model/src/capability-intent.ts",
+    "doc": "rfcs/0012-capability-intent.md",
+    "suite": "engine",
+    "test": "vendors/dari/tests/capability-intent-test.ts",
+    "limit": "分组维度有限"
+  },
+  {
+    "id": "P9",
+    "layers": "1+N",
+    "title": "组合统计量、比较和计数",
+    "source": "vendors/dari/packages/dari-model/src/metric-reduction.ts",
+    "doc": "rfcs/0013-atomic-statistics.md",
+    "suite": "engine",
+    "test": "vendors/dari/tests/atomic-reduction-test.ts",
+    "limit": "需具备相应的统计许可"
+  },
+  {
+    "id": "P10",
+    "layers": "1+N",
+    "title": "设备、端口和活动告警关联",
+    "source": "vendors/dari/packages/dari-model/src/related-queries.ts",
+    "doc": "rfcs/0014-related-subjects.md",
+    "suite": "engine",
+    "test": "vendors/dari/tests/related-results-test.ts",
+    "limit": "IC 指定路径，端口定位歧义不计入"
+  },
+  {
+    "id": "P11",
+    "layers": "1+N",
+    "title": "台账部件关系规划",
+    "source": "vendors/dari/packages/dari-model/src/inventory-graph.ts",
+    "doc": "rfcs/0015-inventory-graph.md",
+    "suite": "engine",
+    "test": "vendors/dari/tests/inventory-graph-test.ts",
+    "limit": "按已声明关系与身份连接"
+  },
+  {
+    "id": "P12",
+    "layers": "1+X",
+    "title": "客户在线口径",
+    "source": "vendors/dari/packages/dari-model/src/online-policy.ts",
+    "doc": "rfcs/0016-online-policy.md",
+    "suite": "engine",
+    "test": "vendors/dari/tests/online-policy-test.ts",
+    "limit": "不接受未知状态或冲突范围"
+  },
+  {
+    "id": "P13",
+    "layers": "1+N+X",
+    "title": "具名策略与版本校验",
+    "source": "vendors/dari/packages/dari-model/src/business-policy.ts",
+    "doc": "rfcs/0017-business-policy.md",
+    "suite": "engine",
+    "test": "vendors/dari/tests/business-policy-test.ts",
+    "limit": "仅支持已声明的策略类型和粒度"
+  },
+  {
+    "id": "P14",
+    "layers": "1+X",
+    "title": "加权评分与逐层明细",
+    "source": "vendors/dari/packages/dari-model/src/score-results.ts",
+    "doc": "rfcs/0018-policy-composition.md",
+    "suite": "engine",
+    "test": "vendors/dari/tests/score-policy-test.ts",
+    "limit": "当前台账无法还原历史，缺项留空"
+  },
+  {
+    "id": "P15",
+    "layers": "1+X",
+    "title": "评分推导、审批与增量导出",
+    "source": "vendors/dari/packages/dari-model/src/derive-policy.ts",
+    "doc": "rfcs/0019-policy-derivation.md",
+    "suite": "engine",
+    "test": "vendors/dari/tests/derive-policy-test.ts",
+    "limit": "持久化仍需合并工作区配置"
+  },
+  {
+    "id": "P16",
+    "layers": "1+N+X",
+    "title": "真实模型四场景",
+    "source": "tests/capability-live.mjs",
+    "doc": "rfcs/0020-live-capability.md",
+    "suite": "live",
+    "test": "tests/capability-agent.mjs",
+    "limit": "合成数据、模拟审批，需另行付费运行"
+  },
+  {
+    "id": "P17",
+    "layers": "1+N+X",
+    "title": "定向发现与决策推理",
+    "source": "vendors/dari/packages/dari-model/src/focused-capabilities.ts",
+    "doc": "rfcs/0021-focused-capabilities.md",
+    "suite": "engine",
+    "test": "vendors/dari/tests/focused-capabilities-test.ts",
+    "limit": "按名称检索，计划仍需完整校验"
+  },
+  {
+    "id": "P18",
+    "layers": "1",
+    "title": "源码盘点、隔离检出与验收",
+    "source": "scripts/baseline.mjs",
+    "doc": "doc/p18-engineering-baseline.md",
+    "suite": "self",
+    "test": "tests/baseline.test.mjs",
+    "limit": "本地复现不证明远端已发布"
+  },
+  {
+    "id": "P19",
+    "layers": "1+N+X",
+    "title": "通用能力定义、证明重放和交互边界",
+    "source": "vendors/dari/packages/dari-model/src/capability-model.ts",
+    "doc": "rfcs/0023-capability-model.md",
+    "suite": "engine",
+    "test": "vendors/dari/tests/capability-model-test.ts",
+    "limit": "逐步验证统计与台账，关联和评分验证输入输出边界，路径搜索另行设计"
+  },
+  {
+    "id": "P20",
+    "layers": "1+N+X",
+    "title": "目标反推、共享依赖、约束剪枝与方案排序",
+    "source": "vendors/dari/packages/dari-model/src/composition-engine.ts",
+    "doc": "rfcs/0024-capability-composition-engine.md",
+    "suite": "engine",
+    "test": "vendors/dari/tests/composition-engine-test.ts",
+    "limit": "搜索已绑定语义的声明图，成本是相对权重，未开放任意关系搜索或新的物理算子"
+  },
+  {
+    "id": "导航",
+    "layers": "1+N",
+    "title": "设备、站点、链路与多页明细导航",
+    "source": "vendors/dari/packages/dari-model/src/device-query.ts",
+    "doc": "doc/dari-interaction.md",
+    "suite": "drill",
+    "test": "tests/device-drill-sqlite.mjs",
+    "limit": "针对 IC 的 SQLite 样本核对身份、行数和分页"
+  },
+  {
+    "id": "展示",
+    "layers": "1+N+X",
+    "title": "已发布的双语标签、枚举、单位与格式",
+    "source": "scripts/presentation/build.py",
+    "doc": "vendors/lab-ontology/icloud_model/presentation/README.md",
+    "suite": "presentation",
+    "test": "scripts/presentation/check.mjs",
+    "limit": "基于已发布的展示知识，手工原稿和本地预览包另验"
+  },
+  {
+    "id": "P21",
+    "layers": "1+N+X",
+    "title": "CloudOps 虚机网络运维与采样时归属",
+    "source": "vendors/lab-ontology/cloudops_model/domain.mjs",
+    "doc": "rfcs/0025-cloudops.md",
+    "suite": "cloudops",
+    "test": "tests/cloudops.test.mjs",
+    "limit": "合成快照。Telora 清单关系与 SQLite 指标适配器独立执行，未连接生产云或 DSH"
+  },
+  {
+    "id": "P22",
+    "layers": "1+N+X",
+    "title": "业务本体注册与统一执行",
+    "source": "vendors/dari/packages/dari-model/src/domain-runtime.ts",
+    "doc": "rfcs/0026-domain-runtime.md",
+    "suite": "domains",
+    "test": "tests/domain-runtime.test.mjs",
+    "limit": "IC 网络台账、CloudOps 合成快照及最小容器域，显式宿主授权，无跨域联接"
+  },
+  {
+    "id": "P23",
+    "layers": "1+N+X",
+    "title": "通用语义算子与自动物理计划生成",
+    "source": "vendors/dari/packages/dari-model/src/semantic-plan.ts",
+    "doc": "rfcs/0027-semantic-lowering.md",
+    "suite": "semantic",
+    "test": "tests/semantic-plan.test.mjs",
+    "limit": "UTC 自然日与 SQLite，CloudOps 核心指标和 Kubernetes 合成数据，尚未接入在线集群"
+  },
+  {
+    "id": "P24",
+    "layers": "1+N+X",
+    "title": "临时语义表达式、分母与三值逻辑",
+    "source": "vendors/dari/packages/dari-model/src/semantic-expression.ts",
+    "doc": "rfcs/0028-semantic-expressions.md",
+    "suite": "expressions",
+    "test": "tests/expressions.test.mjs",
+    "limit": "单域主体日粒度，使用已发布的指标和属性。报表离线切换已验证的表达式"
+  },
+  {
+    "id": "P25",
+    "layers": "1+N+X",
+    "title": "派生指标、连续性和事件窗口",
+    "source": "vendors/dari/packages/dari-model/src/temporal-plan.ts",
+    "doc": "rfcs/0029-temporal-metrics.md",
+    "suite": "temporal",
+    "test": "tests/time-metrics.test.mjs",
+    "limit": "UTC 固定步长、完整窗口与受信事件，基期为零不计算相对增长"
+  },
+  {
+    "id": "G1-G9",
+    "layers": "1+N+X",
+    "title": "平台分层、口径决策与可核对的结果",
+    "source": "vendors/dari/packages/dari-model/src/domain-runtime.ts",
+    "doc": "rfcs/0030-platform-governance.md",
+    "suite": "governance",
+    "test": "tests/governance.test.mjs",
+    "limit": "宿主按需安装，持久化需授权，静态检查限定已登记词表"
+  },
+  {
+    "id": "G10",
+    "layers": "1+N+X",
+    "title": "声明式业务定义与宿主版本切换",
+    "source": "vendors/dari/packages/dari-model/src/definition-package.ts",
+    "doc": "rfcs/0031-definition-packages.md",
+    "suite": "definitions",
+    "test": "tests/definition-packages.test.mjs",
+    "limit": "已授权的快照输入、既有语义算子，审批宿主模拟"
+  },
+  {
+    "id": "G11",
+    "layers": "1+N+X",
+    "title": "业务定义版本发布与 DSH 宿主接入",
+    "source": "vendors/dari/packages/dsh/dsh-plugin-dari/src/released-host.ts",
+    "doc": "rfcs/0032-definition-releases.md",
+    "suite": "releases",
+    "test": "tests/definition-releases.test.mjs",
+    "limit": "发布库走常规基线，DSH 原生执行与审批需另运行 test-definition-host"
+  },
+  {
+    "id": "考官",
+    "layers": "1+N",
+    "title": "独立考官服务",
+    "source": "scripts/exam-service.mjs",
+    "doc": "README.md",
+    "suite": "exam",
+    "test": "tests/exam-service.mjs",
+    "limit": "模拟宿主，未运行全量正式考卷"
+  }
+]

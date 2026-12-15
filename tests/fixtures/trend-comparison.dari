@@ -1,0 +1,30 @@
+data zone = TimeZone("Asia/Shanghai");
+data start = DateTimeUtc("2026-12-07T16:00:00.000Z");
+data end = DateTimeUtc("2026-12-14T16:00:00.000Z");
+
+data daily = query_remote! {
+    let samples = from(ic::NETWORK_DEVICE_KPI).as!(k);
+    let keyed = samples
+        |> filter(k.device_kpi_ts_raw >= start && k.device_kpi_ts_raw < end)
+        |> filter(k.device_kpi_tenant_id == ic::TenantId("T1"))
+        |> group_by({day: calendar_bucket(k.device_kpi_ts_raw, CalendarUnit::Day, zone)});
+    let g = keyed |> project({
+        day: keyed.day,
+        cpu: avg(k.device_cpu_sample), cpu_n: count(k.device_cpu_sample),
+        memory: avg(k.device_memory_sample), memory_n: count(k.device_memory_sample)
+    });
+    g |> order_by(asc(g.day)) |> top(500)
+};
+
+answer tree! { Answer [
+    h1 ["网络设备的 CPU 和内存使用率变化"],
+    p ["分别对每个时段内的有效采样求平均，缺失值不计入。"],
+    LineChart(view="cpu_trend", data=daily, spec={
+        title: "CPU 使用率", x: $.day, value: $.cpu,
+        formats: {day: {time_zone: zone, date_style: DateStyle::Date}}
+    }),
+    LineChart(view="memory_trend", data=daily, spec={
+        title: "内存使用率", x: $.day, value: $.memory,
+        formats: {day: {time_zone: zone, date_style: DateStyle::Date}}
+    })
+] };
