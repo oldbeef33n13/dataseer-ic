@@ -12,7 +12,7 @@ const model = process.argv[2] || 'vendors/lab-ontology/dist/ic-model.wasm';
 const source = `
 data minimum = 8;
 data page = query_remote! {
-  let a = from(ic::CURRENT_ALARM);
+  let a = from(ic::CurrentAlarm::SOURCE);
   let open = a |> filter((a.alarm_cleared == ic::AlarmCleared::Uncleared) |> unwrap_or(False));
   let recent = open |> filter(a.alarm_csn > minimum);
   let rows = recent |> project({alarm: a.alarm_name, at: to_datetime_utc(a.alarm_occur_utc_raw), state: a.alarm_cleared});
@@ -47,7 +47,7 @@ try {
   // the table first to ensure the association is independent of tree order.
   const linked = source.replace('answer tree!', `
 data sectors=query_remote! {
-  let e=from(ic::CURRENT_ALARM);
+  let e=from(ic::CurrentAlarm::SOURCE);
   let active=e |> filter((e.alarm_cleared == ic::AlarmCleared::Uncleared) |> unwrap_or(False));
   let subset=active |> filter(e.alarm_csn > minimum);
   let grouped=subset |> group_by({level:deny_none(e.alarm_severity)});

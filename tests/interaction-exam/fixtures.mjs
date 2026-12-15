@@ -8,7 +8,7 @@ const zone = 'data zone=TimeZone("Asia/Shanghai");';
 function alarms(active, limit) {
   return `${zone}
 data page=query_remote! {
-  let a=from(ic::CURRENT_ALARM);
+  let a=from(ic::CurrentAlarm::SOURCE);
   let rows=a ${active ? '|> filter((a.alarm_cleared == ic::AlarmCleared::Uncleared) |> unwrap_or(False))' : ''}
     |> project({id:a.alarm_csn, alarm:a.alarm_name, severity:a.alarm_severity, target:a.managed_object_name,
       time:to_datetime_utc(a.alarm_occur_utc_raw), cleared:a.alarm_cleared});
@@ -43,7 +43,7 @@ data start=DateTimeUtc("${at(-days)}");
 data end=DateTimeUtc("${partial ? anchor_utc : at(0)}");`;
   const storage = (days,count=false,scalar=false) => `${period(days)}
 data daily=query_remote! {
-  let k=from(ic::STORAGE_DEVICE_KPI);
+  let k=from(ic::StorageDeviceKpi::SOURCE);
   let g=k |> filter(k.ts>=start && k.ts<end)
     ${count?'|> filter(is_some(k.memory_usage))':''}
     |> group_by({day:calendar_bucket(k.ts,CalendarUnit::Day,zone)});
@@ -58,7 +58,7 @@ ${scalar ? 'data reading=map_opt(daily,$.memory); answer tree! { Answer [UseValu
     const classes=!hq&&!sites, cpu=type==='cpu';
     return `${period(sites?14:partial?6:7,partial)}
 data daily=query_remote! {
-  let linked=from(ic::NETWORK_DEVICE_KPI).as!(k)
+  let linked=from(ic::NetworkDeviceKpi::SOURCE).as!(k)
     |> connect(deny_none(ic::NETWORK_DEVICE_KPI_BELONGS_TO_NETWORK_DEVICE)).as!(d)
     ${detached?'':'|> connect(deny_none(ic::NETWORK_DEVICE_LOCATED_AT_SITE)).as!(s)'};
   let g=linked

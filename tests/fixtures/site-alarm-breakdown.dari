@@ -9,7 +9,7 @@ data start_ms = to_epoch_millis(start_at);
 data end_ms = to_epoch_millis(end_at);
 
 data chart_rows = query_remote! {
-    let alarm = from(ic::CURRENT_ALARM).as!(a);
+    let alarm = from(ic::CurrentAlarm::SOURCE).as!(a);
     let linked = alarm
         |> connect(deny_none(ic::ALARM_SITE_REFERENCE)).as!(s)
         |> connect(allow_none(ic::SITE_BELONGS_TO_TENANT)).as!(t);
@@ -28,7 +28,7 @@ data chart_rows = query_remote! {
 };
 
 data rank_rows = query_remote! {
-    let alarm = from(ic::CURRENT_ALARM).as!(a);
+    let alarm = from(ic::CurrentAlarm::SOURCE).as!(a);
     let linked = alarm
         |> connect(deny_none(ic::ALARM_SITE_REFERENCE)).as!(s)
         |> connect(allow_none(ic::SITE_BELONGS_TO_TENANT)).as!(t);

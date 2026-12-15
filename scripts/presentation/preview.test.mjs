@@ -40,7 +40,7 @@ test('离线展示知识能区分原稿字段和模型成员，试算、切换�
   assert.equal(await result(), '99');
 
   const search = page.locator('#q');
-  await search.fill('ic::CURRENT_ALARM::acked');
+  await search.fill('ic::CurrentAlarm::SOURCE::acked');
   await raw.fill('1');
   assert.equal(await result(), '已确认');
   await search.fill('T_CURRENT_ALARM.MECATEGORY');

@@ -8,8 +8,8 @@ data end_at = days[6].end.date_time_utc;
 data date_format = {time_zone: ctx.tz, date_style: DateStyle::Date};
 
 data storage_daily = query_remote! {
-    let d = from(ic::STORAGE_DEVICE);
-    let k = from(ic::STORAGE_DEVICE_KPI);
+    let d = from(ic::StorageDevice::SOURCE);
+    let k = from(ic::StorageDeviceKpi::SOURCE);
     let rows = k |> connect(deny_none(ic::STORAGE_DEVICE_HAS_KPI), d, k);
     let inwin = rows |> filter(k.ts >= start_at) |> filter(k.ts < end_at);
     let per_device_day = inwin |> group_by({

@@ -13,7 +13,7 @@ const { labels } = JSON.parse(readFileSync(catalog, 'utf8'));
 const capacities = readFileSync(new URL('../../tests/fixtures/storage-presentation.dari', import.meta.url), 'utf8');
 const source = `
 data page = query_remote! {
-    let a = from(ic::CURRENT_ALARM);
+    let a = from(ic::CurrentAlarm::SOURCE);
     let rows = a |> project({
         seq: a.alarm_csn, text: a.alarm_name, category: a.domain,
         priority: a.alarm_severity, resource: a.resource_kind, state: a.alarm_cleared
@@ -62,8 +62,8 @@ try {
   replay = await createIntegration({ database, proofs });
   const checked = replay.checker.displayLabels;
   assert.equal(checked.length, labels.length);
-  const alarms = new Map(checked.filter(row => row.dataset === 'ic::CURRENT_ALARM').map(row => [row.member, row]));
-  const originalAlarms = proofs.displayLabels?.filter(row => row.dataset === 'ic::CURRENT_ALARM');
+  const alarms = new Map(checked.filter(row => row.dataset === 'ic::CurrentAlarm::SOURCE').map(row => [row.member, row]));
+  const originalAlarms = proofs.displayLabels?.filter(row => row.dataset === 'ic::CurrentAlarm::SOURCE');
   assert.ok(originalAlarms?.length >= 9, 'Expected IC model with alarm display labels');
   for (const base of originalAlarms) {
     const row = alarms.get(base.member);
@@ -102,8 +102,8 @@ try {
   assert.match(last.rows[0].at(-1), /^2026-12-12 18:56:36 .*Asia\/Shanghai/);
   assert.ok(catalogPage.answer.includes('56.320% | 1,234.567 MB'));
   for (const [dataset, field, label, expected] of [
-    ['NETWORK_DEVICE_KPI','device_cpu_sample','device_name','56.32%'],
-    ['NETWORK_INTERFACE_KPI','if_hc_in_octets_speed','interface_name','1,000 bps'],
+    ['NetworkDeviceKpi::SOURCE','device_cpu_sample','device_name','56.32%'],
+    ['NetworkInterfaceKpi::SOURCE','if_hc_in_octets_speed','interface_name','1,000 bps'],
   ]) {
     const kpi = `data kpi = query_remote! { let d = from(ic::${dataset});
       let rows = d |> project({ x: d.${field}, device: d.${label} });

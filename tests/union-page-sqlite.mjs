@@ -9,7 +9,7 @@ import { createIntegration, planTablePage, tableQuery, profileQuery, navigationQ
 const model = process.argv[2] || 'vendors/lab-ontology/dist/ic-model.wasm';
 const draft = `
 data devices = query_remote! {
- let u = from_union!(ic::DeviceBase, [ic::NETWORK_DEVICE, ic::SERVER_DEVICE]);
+ let u = from_union!(ic::DeviceBase, [ic::NetworkDevice::SOURCE, ic::ServerDevice::SOURCE]);
  let rows = u |> project({label:u.name, maker:u.vendor});
  rows |> order_by(desc(rows.label)) |> truncate(110)
 };
@@ -204,7 +204,7 @@ try {
   // same key and name, then use the hidden kind to open the correct profiles.
   db.exec(`INSERT INTO EntNetworkElementView (id,name,manufacturer) VALUES ('private-key-025','设备 1','网络厂商')`);
   const tied = publicId.replace('desc(rows.label)', 'asc(rows.identity)');
-  const reversed = tied.replace('ic::NETWORK_DEVICE, ic::SERVER_DEVICE', 'ic::SERVER_DEVICE, ic::NETWORK_DEVICE');
+  const reversed = tied.replace('ic::NetworkDevice::SOURCE, ic::ServerDevice::SOURCE', 'ic::ServerDevice::SOURCE, ic::NetworkDevice::SOURCE');
   for (const source of [tied, reversed]) {
     const { tableAction: tiedPlan } = await resolve(source);
     const boundaryKinds = [[0, 24], [1, 0]].map(([page, offset]) => {
@@ -221,8 +221,12 @@ try {
     assert.deepEqual(boundaryKinds, ['NetworkDevice', 'Server']);
   }
   // A technical tie-breaker on the wire value does not make ResourceKind a ranked enum.
-  const businessSort = tied.replace('identity:u.device_id', 'kind:u.resource_kind').replace('rows.identity', 'rows.kind');
-  await assert.rejects(async () => resolve(businessSort), /no declared business ordering/);
+  const displaySort = tied.replace('identity:u.device_id', 'kind:u.resource_kind').replace('rows.identity', 'rows.kind');
+  const {tableAction:displayPlan}=await resolve(displaySort);
+  assert.equal(displayPlan.total,expected.length+1);
+  const ranked=displaySort.replace('rows |> order_by', 'rows |> filter(rows.kind > ic::ResourceKind::NetworkDevice) |> order_by');
+  assert.notEqual(ranked,displaySort);
+  await assert.rejects(async () => resolve(ranked), /order|compar|排序|比较/i);
   db.exec(`INSERT INTO PhysicalServerView (id,name) VALUES ('private-key-002','duplicate')`);
   assert.throws(()=>profileQuery(backend,address,false),/No unique device/);
   console.log('DeviceBase paging passed: 557 tied names, 23 pages, typed sorting, ALL and MANAGED profiles and optional entity relations');

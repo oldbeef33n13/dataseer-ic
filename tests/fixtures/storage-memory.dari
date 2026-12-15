@@ -8,7 +8,7 @@ data start_at = windows[0].start.date_time_utc;
 data end_at = windows[29].end.date_time_utc;
 
 data daily = query_remote! {
-    let k = from(ic::STORAGE_DEVICE_KPI);
+    let k = from(ic::StorageDeviceKpi::SOURCE);
     let windowed = k |> filter(k.ts >= start_at && k.ts < end_at);
     let keyed = windowed |> group_by({day: calendar_bucket(k.ts, CalendarUnit::Day, zone)});
     let g = keyed |> project({

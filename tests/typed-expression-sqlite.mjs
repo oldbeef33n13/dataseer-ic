@@ -49,43 +49,43 @@ try {
             const checked = check(source, checker, options);
             return resolve(checked, {}, {contextContractId: options.contextContractId, model: executor}).values.r;
         };
-        assert.equal(checker.datasets['ic::PON_DEVICE_KPI'].members.ne_unreachable_rate.observation,true);
-        const expanded = `let d=from(ic::SERVER_DEVICE);
-            let f=from(ic::SERVER_FAN);
+        assert.equal(checker.datasets['ic::PonDeviceKpi::SOURCE'].members.ne_unreachable_rate.observation,true);
+        const expanded = `let d=from(ic::ServerDevice::SOURCE);
+            let f=from(ic::ServerFan::SOURCE);
             let rows=d |> connect(allow_none(ic::FAN_PARENT_SERVER),f,d)
                 |> project({id:d.id,fan:f.server_fan_name});
             rows |> order_by(asc(rows.id),asc(rows.fan)) |> top(10)`;
         assert.deepEqual(run(expanded).map(row=>row.fan),['F1','F2','F3','F4',null]);
         assert.equal(run(expanded.replace('allow_none','deny_none')).length,4);
         assert.throws(()=>run(expanded.replace('allow_none(ic::FAN_PARENT_SERVER)','ic::FAN_PARENT_SERVER')),/choose allow_none/);
-        const selected = `let d=from(ic::SERVER_DEVICE);
-            let f=from(ic::SERVER_FAN);
+        const selected = `let d=from(ic::ServerDevice::SOURCE);
+            let f=from(ic::ServerFan::SOURCE);
             let details=d |> connect(deny_none(ic::FAN_PARENT_SERVER),f,d)
                 |> project({id:d.id,fan:f.server_fan_name});
-            let p=from(ic::SERVER_DEVICE);
+            let p=from(ic::ServerDevice::SOURCE);
             let names=p |> project({owner:p.id,label:p.name});
             let picked=names |> order_by(desc(names.label)) |> top(2);
             let keys=picked |> project({key:picked.owner});
-            let hits=details |> semi_join(keys,details.id == keys.key);
+            let hits=details |> filter(exists(keys));
             hits |> order_by(asc(hits.fan)) |> top(10)`;
         assert.deepEqual(run(selected),[{id:'c',fan:'F4'}]);
         assert.throws(()=>check(`data ctx=context! {now:Context::Now};
-            data rows=query_remote! {let a=from(ic::CURRENT_ALARM);
+            data rows=query_remote! {let a=from(ic::CurrentAlarm::SOURCE);
             let g=a |> filter(a.alarm_occur_utc_raw < to_datetime_utc(ctx.now)) |> group_by({});
             g |> project({n:count()})};answer tree! {Answer [Table(data=rows)]};`,checker,options),/to_epoch_millis/);
         const inner = `
-            let kpi=from(ic::SERVER_KPI).as!(k);
+            let kpi=from(ic::ServerKpi::SOURCE).as!(k);
             let samples=kpi |> connect(deny_none(ic::SERVER_KPI_OF_SERVER)).as!(s)
                 |> project({peer:s.id,ts:k.server_kpi_ts_raw,mem:k.server_memory_sample});
             let latest=samples |> top_per({device:samples.peer},desc(samples.ts),1);
             let hits=latest |> filter(deny_none(latest.mem > ic::MemoryUtilization(80.0)));
-            let f=from(ic::SERVER_FAN);
+            let f=from(ic::ServerFan::SOURCE);
             let details=f |> connect(deny_none(ic::FAN_PARENT_SERVER)).as!(d)
                 |> project({device:d.id,dev_name:d.name,fan_name:f.server_fan_name});
-            let matches=details |> inner_join(hits,details.device == hits.peer);
+            let matches=details |> connect(deny_none(hits));
             let out=matches |> project({dev_name:matches.dev_name,fan_name:matches.fan_name,mem:matches.mem});
             out |> order_by(asc(out.fan_name)) |> truncate(100)`;
-        const fans = `let kpi=from(ic::SERVER_KPI).as!(k);
+        const fans = `let kpi=from(ic::ServerKpi::SOURCE).as!(k);
             let srv=kpi |> connect(deny_none(ic::SERVER_KPI_OF_SERVER)).as!(d);
             let latest=srv |> top_per({device:d.id},desc(k.server_kpi_ts_raw),1);
             let hit=latest |> filter(deny_none(k.server_memory_sample > ic::MemoryUtilization(80.0)));
@@ -94,29 +94,32 @@ try {
             rows |> order_by(asc(rows.dev_name),asc(rows.fan_name)) |> truncate(100)`;
         const hot = ['F1','F2'].map(fan_name=>({dev_name:'A',fan_name,mem:85}));
         assert.deepEqual(run(fans),hot);
+        const latestCount=fans.slice(0,fans.indexOf('let fans='))+'hit |> group_by({}) |> project({n:count()})';
+        assert.deepEqual(run(latestCount),[{n:2}]);
+        assert.deepEqual(run(latestCount.replace('hit |> group_by','hit |> project({id:d.id}) |> group_by')),[{n:2}]);
         assert.deepEqual(run(inner),hot);
-        assert.equal(run(inner.replace('inner_join','left_join')).length,4);
-        assert.throws(()=>run(inner.replace('inner_join(hits,details.device == hits.peer)','inner_join(samples,details.device == samples.peer)')), /inner_join requires a proven unique/);
-        assert.throws(()=>run(inner.replace('device:d.id','device:d.id,peer:d.id')), /inner_join requires distinct/);
+        assert.equal(run(inner.replace('connect(deny_none(hits))','connect(allow_none(hits))')).length,4);
+        assert.throws(()=>run(inner.replace('connect(deny_none(hits))','connect(deny_none(samples))')), /connect requires a proven unique/);
+        assert.throws(()=>run(inner.replace('device:d.id','device:d.id,peer:d.id')), /完整身份|connect requires distinct/);
         assert.throws(()=>check(`data ctx=context! {now:Context::Now};
-            data rows=query_remote! {let k=from(ic::SERVER_KPI);
+            data rows=query_remote! {let k=from(ic::ServerKpi::SOURCE);
             let g=k |> filter(k.server_kpi_ts_raw < ctx.now) |> group_by({});
             g |> project({n:count()})}; answer tree! {Answer [Table(data=rows)]};`,checker,options),/to_datetime_utc/);
         assert.deepEqual(run(fans.replace('deny_none(ic::FAN','allow_none(ic::FAN')),
             [...hot,{dev_name:'D',fan_name:null,mem:90}]);
         assert.deepEqual(run(fans.replace('srv |> top_per','srv |> filter(is_some(k.server_memory_sample)) |> top_per')),
             [...hot,{dev_name:'B',fan_name:'F3',mem:99}]);
-        assert.throws(()=>run(fans.replace('ic::MemoryUtilization(80.0)','80.0')), /ic::MemoryUtilization and Float/);
+        assert.throws(()=>run(fans.replace('ic::MemoryUtilization(80.0)','80.0')), /ic::MemoryUtilization .*and Float/);
         assert.throws(()=>run(fans.replace('ic::MemoryUtilization','MemoryUtilization')), /ic::MemoryUtilization/);
-        assert.deepEqual(run(`let f=from(ic::SERVER_FAN);
+        assert.deepEqual(run(`let f=from(ic::ServerFan::SOURCE);
             let t=f |> truncate_per({s:f.unified_health_status},asc(f.server_fan_name),1);
             let p=t |> project({name:f.server_fan_name});
             p |> order_by(asc(p.name)) |> top(20)`),
             [{name:'F1',partition_total_count:4,partition_fetched_count:1}]);
-        assert.throws(()=>check('data x=a |> semi_join(b,a.id == b.id);',checker,options), /same query_remote! block/);
+        assert.throws(()=>check('data x=a |> connect(allow_none(b));',checker,options), /same query_remote! block/);
         const devices = `
-            let k=from(ic::NETWORK_DEVICE_KPI);
-            let d=from(ic::NETWORK_DEVICE);
+            let k=from(ic::NetworkDeviceKpi::SOURCE);
+            let d=from(ic::NetworkDevice::SOURCE);
             let rows=k |> connect(allow_none(ic::NETWORK_DEVICE_KPI_BELONGS_TO_NETWORK_DEVICE),k,d);
             let g=rows |> group_by(k);
             let dev=g |> project({id:g.device_kpi_res_id,name:d.device_name,cpu:avg(g.device_cpu_sample)});
@@ -140,49 +143,57 @@ try {
         assert.deepEqual(result.values.r,expected);
         assert.match(JSON.stringify(result.answer), /共 4 条，展示 2 条/);
         assert.throws(()=>run(ranked.replace('d.device_name','g.device_name')), /does not determine device_name/);
-        assert.throws(()=>run(ranked.replace('value:dev.cpu','value:count()')), /select or rename/);
+        assert.deepEqual(run(ranked.replace('label:dev.name','label:is_some(dev.name)')), [{label:false,value:80},{label:true,value:50}]);
+        assert.throws(()=>run(ranked.replace('value:dev.cpu','value:count()')), /group_by|aggregate/);
         assert.throws(()=>run(ranked.replace('value:dev.cpu','value:dev.missing')), /unknown column/);
-        assert.throws(()=>run(ranked+' |> filter(True)'), /Unsupported remote/);
+        const leaders = devices+'let leaders=dev'+rank+' |> top(2);';
+        assert.deepEqual(run(leaders+'leaders |> filter(is_some(leaders.name))').map(row=>row.name),['current']);
+        assert.deepEqual(run(leaders+'leaders |> group_by({}) |> project({n:count(),v:avg(leaders.cpu)})'),[{n:2,v:65}]);
+        assert.deepEqual(run(leaders+'leaders |> order_by(asc(leaders.cpu)) |> top(1)').map(row=>row.cpu),[50]);
+        assert.deepEqual(run(leaders.replace('top(2)','nth(2)')+'leaders |> filter(is_some(leaders.name))').map(row=>row.cpu),[50]);
+        assert.deepEqual(run(leaders+'let renamed=leaders |> project({label:leaders.name}); renamed |> filter(is_some(renamed.label))'),[{label:'current'}]);
         assert.throws(()=>run(ranked.replace('group_by(k)','group_by({owner:k})').replace('id:g.', 'id:g.owner.')), /unambiguous source/);
-        const subnet = `let o=from(ic::PON_DEVICE);
-let k=from(ic::PON_DEVICE_KPI);
+        const subnet = `let o=from(ic::PonDevice::SOURCE);
+let k=from(ic::PonDeviceKpi::SOURCE);
 k |> filter(exists(ic::PON_DEVICE_HAS_KPI, o, k, in_subnet(o.ip_address, "10.0.0.0/8") |> unwrap_or(False)))
 |> group_by({}) |> project({n:count()})`;
         assert.throws(() => run(subnet), /L4:60: in_subnet requires an IPv4 dimension.*ip_address \(String\).*ip_address_ipv4\s+表达式：o.ip_address/);
         assert.throws(() => run(subnet.replace('o.ip_address', 'o.pon_name')),
             /L4:60: in_subnet requires an IPv4 dimension.*pon_name \(String\)\s+表达式：o.pon_name/);
         assert.deepEqual(run(subnet.replace('o.ip_address', 'o.ip_address_ipv4')), [{n:1}]);
-        const disks = 'let d=from(ic::STORAGE_DISK);';
+        const disks = 'let d=from(ic::StorageDisk::SOURCE);';
         const capacity = disks + 'let rows=d |> project({id:d.storage_disk_id, capacity:d.total_capacity_mb}); rows |> order_by(asc(rows.id)) |> top(8)';
         assert.deepEqual(run(capacity).map(row => row.capacity), [42,null,null,null,null,null,0,null]);
         assert.deepEqual(run(disks + 'd |> filter((d.total_capacity_mb > ic::DiskCapacity(10)) |> unwrap_or(False)) |> group_by({}) |> project({n:count()})'), [{n:1}]);
         const extrema = (dataset, member) => run(`let k=from(ic::${dataset});
             k |> group_by({}) |> project({lo:min(k.${member}),hi:max(k.${member})})`);
-        assert.deepEqual(extrema('PON_DEVICE_KPI','ts'), [{lo:'2026-01-01T01:00:00.000Z',hi:'2026-01-02T01:00:00.000Z'}]);
-        assert.deepEqual(extrema('PON_DEVICE','manufacture_date'), [{lo:'2024-09-01',hi:'2025-03-01'}]);
-        assert.deepEqual(extrema('SITE','create_time'), [{lo:900,hi:1200}]);
-        assert.throws(() => extrema('SITE','site_id'), /min requires Min/);
+        assert.deepEqual(extrema('PonDeviceKpi::SOURCE','ts'), [{lo:'2026-01-01T01:00:00.000Z',hi:'2026-01-02T01:00:00.000Z'}]);
+        assert.deepEqual(extrema('PonDevice::SOURCE','manufacture_date'), [{lo:'2024-09-01',hi:'2025-03-01'}]);
+        assert.deepEqual(extrema('Site::SOURCE','create_time'), [{lo:900,hi:1200}]);
+        assert.throws(() => extrema('Site::SOURCE','site_id'), /min requires Min/);
 
-        const from = 'let d=from(ic::PON_DEVICE);';
-        const partition = `let a=from(ic::PON_DEVICE);
-let b=from(ic::PON_DEVICE);
+        const from = 'let d=from(ic::PonDevice::SOURCE);';
+        const partition = `let a=from(ic::PonDevice::SOURCE);
+let b=from(ic::PonDevice::SOURCE);
 let details=a |> project({device:a.id});
 let ranked0=b |> group_by(b) |> project({ranked_device:b.id,n:count()});
 let ranked=ranked0 |> order_by(asc(ranked0.ranked_device)) |> top(5);
-let joined=details |> left_join(ranked,details.device == ranked.ranked_device);
+let joined=details |> connect(allow_none(ranked));
 let matched=joined |> filter(is_some(joined.ranked_device));
 matched |> truncate_per({device:matched.device},asc(matched.device),4)
   |> order_by(asc(matched.device)) |> top(20)`;
         const unfiltered = partition.replace('joined |> filter(is_some(joined.ranked_device))','joined');
-        for (const query of [partition,unfiltered.replace('left_join','semi_join'),unfiltered.replace('left_join','inner_join')]) {
+        for (const query of [partition,unfiltered.replace('connect(allow_none(ranked))','filter(exists(ranked))'),unfiltered.replace('connect(allow_none(ranked))','connect(deny_none(ranked))')]) {
             assert.equal(run(query).length, 3);
-            assert.throws(() => run(query.replace('top(20)','top(19)')), /truncate_per requires a final limit.*20/);
+            // The matched key is unique on both sides, so five devices yield at most five rows.
+            assert.equal(run(query.replace('top(20)','top(5)')).length, 3);
+            assert.throws(() => run(query.replace('top(20)','top(4)')), /truncate_per requires a final limit.*5\)/);
         }
-        for (const query of [unfiltered, unfiltered.replace('left_join','anti_join'),
+        for (const query of [unfiltered, unfiltered.replace('connect(allow_none(ranked))','filter(!exists(ranked))'),
             partition.replace('is_some(joined.ranked_device)','is_some(joined.ranked_device) || is_none(joined.ranked_device)')]) {
             assert.throws(() => run(query), /truncate_per requires a proven partition count bound/);
         }
-        const leaf = `let d=from(ic::PON_DEVICE);
+        const leaf = `let d=from(ic::PonDevice::SOURCE);
 let rows=d |> project({id:d.id,kind:d.pon_class});
 rows |> truncate_per({kind:rows.kind},asc(rows.id),1)
  |> order_by(asc(rows.id)) |> top(4)`;

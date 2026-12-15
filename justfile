@@ -532,7 +532,7 @@ test-cloudops-live:
 cloudops-report output="cloudops.html":
     node scripts/cloudops-report.mjs {{quote(output)}}
 
-test-composition:
+test-composition: test-dataset
     node tests/remote-metrics.mjs vendors/lab-ontology/dist/ic-model.wasm
     node vendors/dari/tests/v4-integration.ts vendors/lab-ontology/dist/ic-model.wasm
     node tests/remote-composition-sqlite.mjs vendors/lab-ontology/dist/ic-model.wasm
@@ -635,3 +635,8 @@ test-baseline:
 # 从本机 Git 对象隔离检出。candidate 另复制尚未提交的源码，输出本地副本路径。
 baseline-copy mode="head":
     @node scripts/baseline-copy.mjs {{quote(mode)}}
+
+# Dataset 组合矩阵，可按用例编号过滤。
+[positional-arguments]
+test-dataset pattern="":
+    timeout 300 node tests/dataset-matrix.mjs vendors/lab-ontology/dist/ic-model.wasm "$1"

@@ -75,9 +75,9 @@
 | 一张分布图筛同范围的明细 | 自动推导 | 原始维度、查询范围与参数一致，目标可回查 |
 | 日均点看贡献设备 | 可推导 | 识别采样来源、日桶、分组和设备身份，保留原始口径 |
 | 图只影响指定表 | 显式 | `filter(target: alarm_rows.severity)` |
-| 只看站点 | 显式 | `drill_down(by: ic::SITE)` |
-| 先看站点，但还能切到整个类型的设备 | 显式 | `drill_down(by: ic::SITE, mode: prefer)` |
-| 点击某个站点再看该站设备 | 显式 | `drill_path(by: [ic::SITE, ic::NETWORK_DEVICE])` |
+| 只看站点 | 显式 | `drill_down(by: ic::Site::SOURCE)` |
+| 先看站点，但还能切到整个类型的设备 | 显式 | `drill_down(by: ic::Site::SOURCE, mode: prefer)` |
+| 点击某个站点再看该站设备 | 显式 | `drill_path(by: [ic::Site::SOURCE, ic::NetworkDevice::SOURCE])` |
 | 一图展开，另一图只看读数 | 显式 | 分别指定视图，在另一图用带目标的 `mode: off` |
 | 设备档案追加站点、租户或当前告警 | 显式 | 通过已登记的 `navigate`、`action` 选择内容 |
 
@@ -90,10 +90,10 @@
 ```dari
 interaction! {
     on daily.cpu in processor {
-        drill_down(by: ic::SITE);
+        drill_down(by: ic::Site::SOURCE);
     }
     on daily.memory in ram {
-        drill_down(by: ic::SITE, mode: off);
+        drill_down(by: ic::Site::SOURCE, mode: off);
     }
 }
 ```
@@ -103,7 +103,7 @@ interaction! {
 ```dari
 interaction! {
     on daily.memory {
-        drill_path(by: [ic::SITE, ic::NETWORK_DEVICE]);
+        drill_path(by: [ic::Site::SOURCE, ic::NetworkDevice::SOURCE]);
     }
 }
 ```
@@ -115,7 +115,7 @@ interaction! {
 ```dari
 data zone = TimeZone("Asia/Shanghai");
 data page = query_remote! {
-    let a = from(ic::CURRENT_ALARM);
+    let a = from(ic::CurrentAlarm::SOURCE);
     let rows = a |> project({
         alarm: a.alarm_name,
         severity: a.alarm_severity,
@@ -131,14 +131,14 @@ data page = query_remote! {
 data time_format = { time_zone: zone, date_style: DateStyle::DateTime };
 
 data categories=query_remote! {
- let a=from(ic::CURRENT_ALARM);
+ let a=from(ic::CurrentAlarm::SOURCE);
  let grouped=a |> group_by({level:a.alarm_severity});
  let g=grouped |> project({level:grouped.level,n:count()});
  g |> order_by(desc(g.n)) |> top(10)
 };
 
 data kinds=query_remote! {
- let a=from(ic::CURRENT_ALARM);
+ let a=from(ic::CurrentAlarm::SOURCE);
  let grouped=a |> group_by({kind:a.resource_kind});
  let g=grouped |> project({kind:grouped.kind,n:count()});
  g |> order_by(desc(g.n)) |> top(10)
@@ -166,7 +166,7 @@ answer tree! { Answer [
 interaction! {
     on devices.name in inventory {
         open_profile();
-        navigate(to: ic::SITE, via: ic::DEVICE_BELONGS_TO_SITE);
+        navigate(to: ic::Site::SOURCE, via: ic::DEVICE_BELONGS_TO_SITE);
         action(ic::current_alarms);
     }
 }
@@ -233,7 +233,7 @@ sequenceDiagram
 
 服务端根据原稿重建图点对应的查询。公司、日期区间、设备类型、采样指标和原始筛选条件都要保留。设备属于某公司与站点属于同一公司是两个独立条件。实测末日交换机在“有站点归属”范围内为 885 份样本，要求“自有站点”后为 864 份；这两组数据的均值分别为 45.57% 和 46.16%。
 
-整机 CPU 和内存选取 `ic::NETWORK_DEVICE_KPI` 的 `device_cpu_sample`、`device_memory_sample`。板卡采样对应另一种对象粒度。整机日均值按自然日拆解；每日峰值要追到原始设备、采样时刻和数值。现有日均明细无法证明峰值来源，峰值题保留趋势并另外列出采样证据。
+整机 CPU 和内存选取 `ic::NetworkDeviceKpi::SOURCE` 的 `device_cpu_sample`、`device_memory_sample`。板卡采样对应另一种对象粒度。整机日均值按自然日拆解；每日峰值要追到原始设备、采样时刻和数值。现有日均明细无法证明峰值来源，峰值题保留趋势并另外列出采样证据。
 
 ## 5. 本体、展示知识和入口配置
 

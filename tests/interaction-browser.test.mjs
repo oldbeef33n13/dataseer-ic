@@ -664,8 +664,8 @@ test('IC site count declarations affect only their bound chart or table action',
   skip: !process.env.IC_MODEL_FILE && !existsSync(model) && 'Build the IC model or supply IC_MODEL_FILE',
 }, async t => {
   const { interaction } = await deliverAlarms(t, model, Date.now(), `interaction! {
-    on chart_rows.n { drill_down(by: ic::CURRENT_ALARM, mode: off); }
-    on rank_rows.n { drill_down(by: ic::CURRENT_ALARM); }
+    on chart_rows.n { drill_down(by: ic::CurrentAlarm::SOURCE, mode: off); }
+    on rank_rows.n { drill_down(by: ic::CurrentAlarm::SOURCE); }
   }`);
   assert.equal(interaction.chart.breakdown, undefined);
   const { blocks } = interaction.manifest;

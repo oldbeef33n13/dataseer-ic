@@ -82,7 +82,7 @@ sequenceDiagram
 ```text
 interaction! {
     on daily.memory {
-        drill_down(by: ic::SITE);
+        drill_down(by: ic::Site::SOURCE);
     }
 }
 ```
@@ -90,8 +90,8 @@ interaction! {
 | 声明方式 | 设备分类图的点选行为 |
 |---|---|
 | 省略声明，原查询已关联站点 | 显示「按设备」「按站点」。选定目标后查询，切换目标时取消旧请求 |
-| 指定 `ic::SITE` | 查询该分类当天在各站点的均值和有效样本数 |
-| 指定 `ic::NETWORK_DEVICE` | 查询该分类当天各设备的均值和有效样本数 |
+| 指定 `ic::Site::SOURCE` | 查询该分类当天在各站点的均值和有效样本数 |
+| 指定 `ic::NetworkDevice::SOURCE` | 查询该分类当天各设备的均值和有效样本数 |
 | 同一指标优选不同目标、目标未经过或当前无法细分 | 工具回执标出声明位置，保留有效主图，停用该指标的下钻 |
 
 1. [语法与检查](../vendors/dari/docs/LANGUAGE.md#指定下钻目标)限定为引用既有绑定、指标和数据集。相同声明合并。语法错误阻止执行，语义问题以警告返回。`dari_check` 检查来源、字段、展示、目标和路径，`dari_submit` 还会核对当前宿主能否执行该细分

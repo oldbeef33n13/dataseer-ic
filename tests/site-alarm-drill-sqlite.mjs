@@ -36,9 +36,9 @@ try{
  assert.equal(chart.declarationAt,undefined);
  assert.equal(table.internalBreakdown.declarationAt,undefined);
 
- const allow='drill_down(by: ic::CURRENT_ALARM);';
- const deny='drill_down(by: ic::CURRENT_ALARM, mode: off);';
- const unsupported='drill_down(by: ic::TENANT);'; // present in both queries but not an alarm event
+ const allow='drill_down(by: ic::CurrentAlarm::SOURCE);';
+ const deny='drill_down(by: ic::CurrentAlarm::SOURCE, mode: off);';
+ const unsupported='drill_down(by: ic::Tenant::SOURCE);'; // present in both queries but not an alarm event
  const declare=rule=>source.replace('answer tree!',`interaction! {
   on chart_rows.n { ${rule} }
   on rank_rows.n { ${rule} }
@@ -133,9 +133,9 @@ try{
   for(const offset of [-25,1,250])assert.throws(()=>open({...address,offset}),/Invalid site alarm selection/);
  }
  const binding=check(source,backend.checker,backend.options).bindings.get(hq.binding);
- const {intent}=binding,[leaf]=intent.branches;
+ const {intent}=binding,[leaf]=intent.source.inputs;
  const fanout={...leaf,steps:leaf.steps.map(s=>s.kind==='connect'?{...s,relation:{...s.relation,toCardinality:'Many0'}}:s)};
- assert.equal(siteAlarmShape({...binding,intent:{...intent,branches:[fanout]}}),undefined);
+ assert.equal(siteAlarmShape({...binding,intent:{...intent,source:{kind:'regroup',inputs:[fanout]}}}),undefined);
  const steps=intent.steps.map(s=>s.kind==='project'?{...s,value:{...s.value,
   fields:{...s.value.fields,n:{kind:'call',name:'count_distinct',args:[]}}}}:s);
  assert.equal(siteAlarmShape({...binding,intent:{...intent,steps}}),undefined);

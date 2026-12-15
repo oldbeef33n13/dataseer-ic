@@ -11,7 +11,7 @@ const model = process.argv[2] || 'vendors/lab-ontology/dist/ic-model.wasm';
 const draft = `
 data zone = TimeZone("Asia/Shanghai");
 data page = query_remote! {
-    let a = from(ic::CURRENT_ALARM);
+    let a = from(ic::CurrentAlarm::SOURCE);
     let active = a |> filter((a.alarm_cleared == ic::AlarmCleared::Uncleared) |> unwrap_or(False));
     let rows = active |> project({ hidden: a.alarm_csn, alarm: a.alarm_name,
         firstSeen: to_datetime_utc(a.alarm_occur_utc_raw), cleared: a.alarm_cleared });

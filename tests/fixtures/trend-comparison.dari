@@ -3,7 +3,7 @@ data start = DateTimeUtc("2026-12-07T16:00:00.000Z");
 data end = DateTimeUtc("2026-12-14T16:00:00.000Z");
 
 data daily = query_remote! {
-    let samples = from(ic::NETWORK_DEVICE_KPI).as!(k);
+    let samples = from(ic::NetworkDeviceKpi::SOURCE).as!(k);
     let keyed = samples
         |> filter(k.device_kpi_ts_raw >= start && k.device_kpi_ts_raw < end)
         |> filter(k.device_kpi_tenant_id == ic::TenantId("T1"))

@@ -49,7 +49,7 @@ try {
   assert.ok(!other.fields.some(item => item.value === 'Acc-SW-01'));
   const english = profileQuery(replay, first, false, { ...display, locale: 'en-US' });
   assert.equal(english.fields.find(item => item.label === 'Severity').value, 'Major');
-  assert.throws(() => open('8613'), /No unique alarm/);
+  assert.throws(() => open('8613'), /Model result exceeds published row bound: lookup/);
   assert.throws(() => open('8614'), /No unique alarm/);
   for (const id of ['08611', '8611.0', '8611 || True', '9007199254740992', '', 8611])
     assert.throws(() => open(id), /Invalid alarm address/);

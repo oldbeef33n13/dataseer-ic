@@ -147,7 +147,7 @@ try {
   const hiddenGroup = storageDraft.replace('windows[29]', 'windows[28]')
     .replace('group_by({day:', 'group_by({tenant: k.tenant_id, day:');
   assert.equal(query(hiddenGroup).plan, undefined);
-  const singleDraft = storageDraft.replace('ic::STORAGE_DEVICE_KPI', 'ic::NETWORK_DEVICE_KPI')
+  const singleDraft = storageDraft.replace('ic::StorageDeviceKpi::SOURCE', 'ic::NetworkDeviceKpi::SOURCE')
     .replaceAll('k.memory_usage', 'k.device_memory_sample').replaceAll('k.ts', 'k.device_kpi_ts_raw')
     .replace('k.res_id', 'k.device_kpi_res_id')
     .replace('windowed |> group_by', 'windowed |> filter(k.device_kpi_tenant_id == ic::TenantId("T1")) |> group_by');
@@ -280,7 +280,7 @@ try {
   // Preferences narrow the choices without changing the original line or its filters.
   const automatic = query(multiDraft.replace(/interaction![\s\S]*?answer tree!/, 'answer tree!'));
   const sites = query(multiDraft);
-  const devices = query(multiDraft.replace('by: ic::SITE', 'by: ic::NETWORK_DEVICE'));
+  const devices = query(multiDraft.replace('by: ic::Site::SOURCE', 'by: ic::NetworkDevice::SOURCE'));
   assert.deepEqual(automatic.plan.targets, ['device', 'site']);
   assert.deepEqual(sites.plan.targets, ['site']);
   assert.deepEqual(devices.plan.targets, ['device']);
@@ -297,12 +297,12 @@ try {
   verifyPoints(devices, 'memory', classComparison('memUsage'), 12);
   assert.deepEqual(click(sites, switches).sites.map(s => [s.id, s.mean, s.samples]),
     [['S1', 75, 2], ['S2', 44, 1]]);
-  const preferSites = query(multiDraft.replace('by: ic::SITE', 'by: ic::SITE, mode: prefer'));
+  const preferSites = query(multiDraft.replace('by: ic::Site::SOURCE', 'by: ic::Site::SOURCE, mode: prefer'));
   assert.deepEqual(preferSites.plan.targets, ['site', 'device']);
   assert.equal(preferSites.plan.preferred, true);
   assert.deepEqual(click(preferSites, switches, 'device'), click(devices, switches));
-  assert.equal(query(multiDraft.replace('by: ic::SITE', 'by: ic::SITE, mode: off')).plan, undefined);
-  const pathDraft = multiDraft.replace('drill_down(by: ic::SITE)', 'drill_path(by: [ic::SITE, ic::NETWORK_DEVICE])');
+  assert.equal(query(multiDraft.replace('by: ic::Site::SOURCE', 'by: ic::Site::SOURCE, mode: off')).plan, undefined);
+  const pathDraft = multiDraft.replace('drill_down(by: ic::Site::SOURCE)', 'drill_path(by: [ic::Site::SOURCE, ic::NetworkDevice::SOURCE])');
   const path = query(pathDraft);
   assert.equal(path.plan.path, true);
   assert.deepEqual(path.plan.targets, ['site']);
@@ -324,7 +324,7 @@ try {
   for (const parentSite of [secondSite.parentSite, { ...firstSite.parentSite, tenant: 'T2' }]) {
     assert.throws(() => deviceQuery(integration, pathDraft, { ...firstSite, parentSite }, false), /match the selected aggregate/);
   }
-  assert.equal(query(pathDraft.replace('ic::SITE, ic::NETWORK_DEVICE', 'ic::NETWORK_DEVICE, ic::SITE')).plan, undefined);
+  assert.equal(query(pathDraft.replace('ic::Site::SOURCE, ic::NetworkDevice::SOURCE', 'ic::NetworkDevice::SOURCE, ic::Site::SOURCE')).plan, undefined);
   const cpuSites = query(multiDraft.replace('on daily.memory', 'on daily.cpu')
     .replace('value: $.memory', 'value: $.cpu'));
   verifyPoints(cpuSites, 'cpu', classComparison('cpuUsage', true), 12, 'site');
@@ -384,12 +384,12 @@ try {
     assert.deepEqual(receipt.lineAction.targets, plan.targets);
   }
   for (const [source, token, unrelated] of [
-    [multiDraft.replace('by: ic::SITE', 'by: ic::NETWORK_DEVICE_KPI'), 'ic::NETWORK_DEVICE_KPI'],
-    [multiDraft.replace('by: ic::SITE', 'by: ic::MISSING'), 'ic::MISSING'],
+    [multiDraft.replace('by: ic::Site::SOURCE', 'by: ic::NetworkDeviceKpi::SOURCE'), 'ic::NetworkDeviceKpi::SOURCE'],
+    [multiDraft.replace('by: ic::Site::SOURCE', 'by: ic::MISSING'), 'ic::MISSING'],
     [multiDraft.replace('on daily.memory', 'on daily.unknown'), 'unknown', true],
     [multiDraft.replace('on daily.memory', 'on daily.cpu'), 'cpu', true],
-    [multiDraft.replace('on daily.memory', 'on daily.memory { drill_down(by: ic::NETWORK_DEVICE); } on daily.memory'), 'ic::SITE'],
-    [multiDraft.replace(/\.as!\(d\)\s+\|> connect[^\n]+/, '.as!(d);'), 'ic::SITE'],
+    [multiDraft.replace('on daily.memory', 'on daily.memory { drill_down(by: ic::NetworkDevice::SOURCE); } on daily.memory'), 'ic::Site::SOURCE'],
+    [multiDraft.replace(/\.as!\(d\)\s+\|> connect[^\n]+/, '.as!(d);'), 'ic::Site::SOURCE'],
   ]) {
     const receipt = await submit(source);
     assert.equal(receipt.queries, 1);
@@ -448,7 +448,7 @@ try {
         |> filter((contains(t.tenant_name, "一号租户")) |> unwrap_or(False))`;
   const owns = '|> filter(exists(ic::NETWORK_DEVICE_BELONGS_TO_TENANT, d, dt, (dt.tenant_name == "一号租户") |> unwrap_or(False)))';
   const byClass = multiDraft.replace('2026-12-01T16', '2026-01-31T16').replace('2026-12-04T16', '2026-02-02T16')
-    .replace('let linked', 'let dt = from(ic::TENANT);\n    let linked')
+    .replace('let linked', 'let dt = from(ic::Tenant::SOURCE);\n    let linked')
     .replace('|> filter(k.device_kpi_tenant_id == ic::TenantId("T1"))', '|> filter(is_some(k.device_memory_sample))');
   const bothTenants = byClass.replace(siteJoin, siteTenant + '\n        ' + owns)
     .replace('on daily.memory', 'on daily.memory in trend').replace('LineChart(', 'LineChart(view="trend", ');
@@ -469,14 +469,14 @@ try {
   const parallel = noCompanySite.replace(owns, `|> connect(deny_none(ic::NETWORK_DEVICE_BELONGS_TO_TENANT), d, dt)
         |> filter((dt.tenant_name == "一号租户") |> unwrap_or(False))`)
     .replace(siteJoin, '|> connect(deny_none(ic::NETWORK_DEVICE_LOCATED_AT_SITE), d, s)')
-    .replace('let linked', 'let s = from(ic::SITE);\n    let linked')
-    .replace('drill_down(by: ic::SITE)', 'drill_down(by: ic::SITE, mode: prefer)');
+    .replace('let linked', 'let s = from(ic::Site::SOURCE);\n    let linked')
+    .replace('drill_down(by: ic::Site::SOURCE)', 'drill_down(by: ic::Site::SOURCE, mode: prefer)');
   const parallelResult = query(parallel);
   assert.equal(parallelResult.plan.preferred,true);
   assert.deepEqual(inspect(parallel), { targets:['site','device'] });
   assert.deepEqual(click(parallelResult, 1, 'site'), click(anySite, 1));
   assert.deepEqual(click(parallelResult, 1, 'device').devices.map(r=>r.id), ['A12','A11','A13']);
-  const scopedPath = noCompanySite.replace('drill_down(by: ic::SITE)', 'drill_path(by: [ic::SITE, ic::NETWORK_DEVICE])');
+  const scopedPath = noCompanySite.replace('drill_down(by: ic::Site::SOURCE)', 'drill_path(by: [ic::Site::SOURCE, ic::NetworkDevice::SOURCE])');
   const selectedSites = click(query(scopedPath), 1).internalSelections;
   assert.deepEqual((await replayClick(scopedPath, selectedSites[1])).devices.map(r=>r.id), ['A11']);
   assert.deepEqual((await replayClick(scopedPath, selectedSites[2])).devices.map(r=>r.id), ['A13']);
@@ -484,16 +484,16 @@ try {
   assert.match(inspect(noSite).reason, /站点/);
   assert.equal(query(noSite).plan, undefined);
   assert.match(inspect(noCompanySite.replace('avg(k.device_memory_sample)','max(k.device_memory_sample)')).reason,/峰值/);
-  assert.deepEqual(inspect(noCompanySite.replace('by: ic::SITE','by: ic::SITE, mode: off')), {targets:[]});
-  const boardSource = noCompanySite.replace('ic::NETWORK_DEVICE_KPI)', 'ic::NETWORK_BOARD_KPI)')
+  assert.deepEqual(inspect(noCompanySite.replace('by: ic::Site::SOURCE','by: ic::Site::SOURCE, mode: off')), {targets:[]});
+  const boardSource = noCompanySite.replace('ic::NetworkDeviceKpi::SOURCE)', 'ic::NetworkBoardKpi::SOURCE)')
     .replace('ic::NETWORK_DEVICE_KPI_BELONGS_TO_NETWORK_DEVICE', 'ic::NETWORK_SLOT_HAS_NETWORK_BOARD_KPI)).as!(slot)\n        |> connect(deny_none(ic::NETWORK_DEVICE_HAS_NETWORK_SLOT')
     .replaceAll('k.device_kpi_ts_raw','k.ts').replaceAll('k.device_cpu_sample','k.cpu_usage').replaceAll('k.device_memory_sample','k.mem_usage');
   assert.match(inspect(boardSource).reason,/板卡/);
   const mixed = noCompanySite.replace(/LineChart\([\s\S]*?\n    }\)/, line =>
     line.replace('LineChart(', 'LineChart(view="processor", ').replace('value: $.memory','value: $.cpu') +
       ',\n    ' + line.replace('LineChart(', 'LineChart(view="ram", '))
-    .replace('on daily.memory {','on daily.cpu in processor { drill_down(by: ic::SITE); }\n    on daily.memory in ram {')
-    .replace('by: ic::SITE);\n    }','by: ic::SITE, mode: off);\n    }');
+    .replace('on daily.memory {','on daily.cpu in processor { drill_down(by: ic::Site::SOURCE); }\n    on daily.memory in ram {')
+    .replace('by: ic::Site::SOURCE);\n    }','by: ic::Site::SOURCE, mode: off);\n    }');
   assert.deepEqual(inspect(mixed, {x:'day',series:'category',value:'cpu'}, 'processor'), { targets:['site'] });
   assert.deepEqual(inspect(mixed, undefined, 'ram'), { targets:[] });
   const checker = createServiceHandler(integration, undefined, undefined, undefined, preflightInteractions);
@@ -512,8 +512,8 @@ try {
   const dayOnly = bothTenants.replace('day: calendar_bucket(k.device_kpi_ts_raw, CalendarUnit::Day, zone),','day: calendar_bucket(k.device_kpi_ts_raw, CalendarUnit::Day, zone)')
     .replace('category: deny_none(d.device_class)','').replace('category: keyed.category,','')
     .replace('series: $.category,','').replace(/ *value_labels:.*\n/,'')
-    .replace('by: ic::SITE','by: ic::NETWORK_DEVICE').replace('value: $.memory','value: $.cpu')
-    .replace('on daily.memory','on daily.cpu').replace(owns,'').replace('let dt = from(ic::TENANT);','')
+    .replace('by: ic::Site::SOURCE','by: ic::NetworkDevice::SOURCE').replace('value: $.memory','value: $.cpu')
+    .replace('on daily.memory','on daily.cpu').replace(owns,'').replace('let dt = from(ic::Tenant::SOURCE);','')
     .replace('is_some(k.device_memory_sample)','(contains(s.site_name,"滨江")) |> unwrap_or(False)');
   const headquarters = query(dayOnly);
   assert.deepEqual(headquarters.plan.targets, ['device']);
@@ -679,7 +679,7 @@ try {
   assert.equal(innerMax[0].plan, undefined);
   assert.equal(innerMax[1].plan.metric, 'memory');
   const explicitStorage = await readLines(deviceMeansDraft.replace('answer tree!',
-    'interaction! { on storage_daily.mem { drill_down(by: ic::STORAGE_DEVICE); } }\nanswer tree!'));
+    'interaction! { on storage_daily.mem { drill_down(by: ic::StorageDevice::SOURCE); } }\nanswer tree!'));
   assert.equal(explicitStorage[0].plan.declarationAt, undefined);
   assert.ok(explicitStorage[1].plan.declarationAt > 0);
   assert.deepEqual(click(explicitStorage[1], 1), click(weighted[1], 1));
@@ -708,15 +708,15 @@ try {
     CREATE TABLE PonDeviceKPI AS SELECT * FROM ServerDeviceKPI;
   `);
   for (const [domain, deviceType, kpi, relation, stamp, cpu, mem, reverse] of [
-    ['server', 'SERVER_DEVICE', 'SERVER_KPI', 'SERVER_KPI_OF_SERVER','server_kpi_ts_raw', 'server_cpu_sample', 'server_memory_sample', false],
-    ['pon', 'PON_DEVICE', 'PON_DEVICE_KPI', 'PON_DEVICE_HAS_KPI', 'ts', 'cpu_usage', 'mem_usage', true],
-    ['pon', 'PON_ONU', 'PON_ONU_KPI', 'ONU_KPI_OF_ONU_ROLE', 'onu_kpi_ts', 'cpu_usage', 'mem_usage', false],
+    ['server', 'ServerDevice::SOURCE', 'ServerKpi::SOURCE', 'SERVER_KPI_OF_SERVER','server_kpi_ts_raw', 'server_cpu_sample', 'server_memory_sample', false],
+    ['pon', 'PonDevice::SOURCE', 'PonDeviceKpi::SOURCE', 'PON_DEVICE_HAS_KPI', 'ts', 'cpu_usage', 'mem_usage', true],
+    ['pon', 'PonDevice::ONU', 'PonOnuKpi::SOURCE', 'ONU_KPI_OF_ONU_ROLE', 'onu_kpi_ts', 'cpu_usage', 'mem_usage', false],
   ]) {
-    const draft = deviceMeansDraft.replace('STORAGE_DEVICE_KPI', kpi).replace('STORAGE_DEVICE_HAS_KPI', relation)
-      .replace('STORAGE_DEVICE', deviceType).replace('), d, k);', reverse ? '), d, k);' : '), k, d);')
+    const draft = deviceMeansDraft.replace('StorageDeviceKpi::SOURCE', kpi).replace('STORAGE_DEVICE_HAS_KPI', relation)
+      .replace('StorageDevice::SOURCE', deviceType).replace('), d, k);', reverse ? '), d, k);' : '), k, d);')
       .replaceAll('k.ts', 'k.' + stamp).replace('k.cpu_usage', 'k.' + cpu).replace('k.memory_usage', 'k.' + mem);
     const [processor, ram] = await readLines(draft);
-    const onu = deviceType === 'PON_ONU';
+    const onu = deviceType === 'PonDevice::ONU';
     assert.deepEqual([processor.plan.domain, ram.plan.domain], [domain, domain]);
     assert.deepEqual([processor.plan.metric, ram.plan.metric], ['cpu', 'memory']);
     assert.deepEqual([processor.chart.rows[0].value, ram.chart.rows[0].value], onu ? [50, 60] : [35, 30]);
@@ -738,7 +738,7 @@ try {
       类型:'PON 网元',设备编号:'A',状态:'正常',设备分类:'ONU','IP 地址':'192.0.2.12',所属租户:'一号租户',
       厂商:'光接入厂商',型号:'P1',版本:'V2',系统版本:'OS2',
     });
-    if(deviceType==='PON_DEVICE')assert.equal(fields(addresses.find(a=>a.id==='C')).设备分类,'OLT');
+    if(deviceType==='PonDevice::SOURCE')assert.equal(fields(addresses.find(a=>a.id==='C')).设备分类,'OLT');
     // Replay the exact profile lookup through the two DSH worker phases.
     integration.bridge.startProofs();
     let replay;

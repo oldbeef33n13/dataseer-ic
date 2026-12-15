@@ -45,14 +45,14 @@
 
 从 #8611「链路质量下降」打开 Acc-SW-01，依次选择「网络端口」→ GigabitEthernet0/0/1 → EnterprisePhysicalLink-151 → Core-SW-01。两端的端口同名，按各自的设备和端点身份定位。连接关系只能说明拓扑，判断故障原因还需要其他证据。
 
-此类下钻由 IC 自动推导。原查询从 `ic::CURRENT_ALARM` 经 `ic::ALARM_SITE_REFERENCE` 关联站点，可再关联所属租户。应用筛选后按站点身份分组，投影站点 ID、站点名和 `count()`，最后排序并限制站点数。用站点名和计数绘制单系列柱图，表格需显示计数列。下钻沿用原查询的筛选、关联和绑定时间，每一页都核对总行数、去重流水号数和原统计数。首次发生时间相同时按流水号倒序。仅按名称分组、聚合口径不符或关联可能增加行数时不自动提供入口。数据变化或校验失败时停止读取。
+此类下钻由 IC 自动推导。原查询从 `ic::CurrentAlarm::SOURCE` 经 `ic::ALARM_SITE_REFERENCE` 关联站点，可再关联所属租户。应用筛选后按站点身份分组，投影站点 ID、站点名和 `count()`，最后排序并限制站点数。用站点名和计数绘制单系列柱图，表格需显示计数列。下钻沿用原查询的筛选、关联和绑定时间，每一页都核对总行数、去重流水号数和原统计数。首次发生时间相同时按流水号倒序。仅按名称分组、聚合口径不符或关联可能增加行数时不自动提供入口。数据变化或校验失败时停止读取。
 
 如需保留表格下钻并关闭柱图下钻，可以在样例的 `answer` 前加入下面的声明。只限定某个视图时，在字段后加 `in 视图名`。有冲突或不支持的目标时，该范围不会恢复自动下钻。站点名仍由 `open_profile` 单独控制。
 
 ```dari
 interaction! {
-    on chart_rows.n { drill_down(by: ic::CURRENT_ALARM, mode: off); }
-    on rank_rows.n { drill_down(by: ic::CURRENT_ALARM); }
+    on chart_rows.n { drill_down(by: ic::CurrentAlarm::SOURCE, mode: off); }
+    on rank_rows.n { drill_down(by: ic::CurrentAlarm::SOURCE); }
 }
 ```
 
@@ -83,13 +83,13 @@ interaction! {
 interaction! {
     on devices.name in inventory {
         open_profile();
-        navigate(to: ic::SITE, via: ic::DEVICE_BELONGS_TO_SITE);
+        navigate(to: ic::Site::SOURCE, via: ic::DEVICE_BELONGS_TO_SITE);
         action(ic::current_alarms);
     }
 }
 ```
 
-当前 IC 动作目录提供 `ic::device_profile`、`ic::device_site`、`ic::device_tenant`、`ic::current_alarms`。租户路径可写 `navigate(to: ic::TENANT, via: ic::DEVICE_BELONGS_TO_TENANT);`。这些信息在同一档案中只读展示。不接收查询文本、自定义函数、URL 或写操作。关闭某个视图的档案可用 `open_profile(mode: off);`。
+当前 IC 动作目录提供 `ic::device_profile`、`ic::device_site`、`ic::device_tenant`、`ic::current_alarms`。租户路径可写 `navigate(to: ic::Tenant::SOURCE, via: ic::DEVICE_BELONGS_TO_TENANT);`。这些信息在同一档案中只读展示。不接收查询文本、自定义函数、URL 或写操作。关闭某个视图的档案可用 `open_profile(mode: off);`。
 
 ### 指定图表和明细表
 
@@ -128,10 +128,10 @@ interaction! {
 
 | 规则 | 效果 |
 |---|---|
-| `on daily.memory { drill_down(by: ic::SITE); }` | 仅按站点查看，省略 mode 等价于 only |
-| `on daily.memory in memory_trend { drill_down(by: ic::SITE, mode: prefer); }` | 默认查看站点，保留已核实的其他目标 |
-| `on daily.memory in memory_trend { drill_down(by: ic::SITE, mode: off); }` | 关闭指定图在该指标上的下钻，其他图照常推导 |
-| `on daily.memory { drill_path(by: [ic::SITE, ic::NETWORK_DEVICE]); }` | 展开站点，再查看该站点下的设备和档案，返回时恢复原站点页 |
+| `on daily.memory { drill_down(by: ic::Site::SOURCE); }` | 仅按站点查看，省略 mode 等价于 only |
+| `on daily.memory in memory_trend { drill_down(by: ic::Site::SOURCE, mode: prefer); }` | 默认查看站点，保留已核实的其他目标 |
+| `on daily.memory in memory_trend { drill_down(by: ic::Site::SOURCE, mode: off); }` | 关闭指定图在该指标上的下钻，其他图照常推导 |
+| `on daily.memory { drill_path(by: [ic::Site::SOURCE, ic::NetworkDevice::SOURCE]); }` | 展开站点，再查看该站点下的设备和档案，返回时恢复原站点页 |
 
 局部规则优先。同范围、同一指标的冲突目标会停用该下钻。分类联动中的 `prefer` 只调整明细入口顺序，`off` 排除该目标。语法错误由检查阶段报告。语义或宿主能力不匹配时保留主结果，可查看回执中的警告。
 

@@ -1,12 +1,12 @@
 # 两端同名时仍要区分设备与端口。原始 ID 留在服务端。
 data lines = query_remote! {
-    let l = from(ic::PHYSICAL_LINK);
+    let l = from(ic::PhysicalLink::SOURCE);
     let rows = l |> project({
         line: l.physical_link_name,
         a_device: l.physical_link_a_ne_name,
         a_port: l.a_port_name,
         z_device: l.physical_link_z_ne_name,
-        z_port: l.physical_link_z_port_name,
+        z_port: l.z_port_name,
         status: l.physical_link_status
     });
     rows |> order_by(asc(rows.line)) |> truncate(110)

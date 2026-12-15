@@ -25,7 +25,7 @@ data devices = query_remote! {
 interaction! {
     on devices.name in inventory {
         open_profile();
-        navigate(to: ic::SITE, via: ic::DEVICE_BELONGS_TO_SITE);
+        navigate(to: ic::Site::SOURCE, via: ic::DEVICE_BELONGS_TO_SITE);
         action(ic::current_alarms);
     }
 }

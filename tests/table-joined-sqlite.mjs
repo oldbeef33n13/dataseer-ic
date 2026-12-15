@@ -15,25 +15,25 @@ const model=process.argv[2]||'vendors/lab-ontology/dist/ic-model.wasm';
 const source=`
 data minimum=8;
 data levels=query_remote! {
- let a=from(ic::CURRENT_ALARM);
+ let a=from(ic::CurrentAlarm::SOURCE);
  let selected=a |> filter(a.alarm_csn > minimum);
  let g=selected |> group_by({severity:a.alarm_severity});
  let counts=g |> project({severity:g.severity,n:count()});
  counts |> order_by(asc(counts.severity))
 };
 data first=query_remote! {
- let a=from(ic::CURRENT_ALARM);
+ let a=from(ic::CurrentAlarm::SOURCE);
  let rows=a |> filter(a.alarm_csn > minimum)
    |> project({number:a.identifier,severity:a.alarm_severity,csn:a.alarm_csn});
  rows |> order_by(desc(rows.csn)) |> truncate(110)
 };
 data details=query_remote! {
- let a=from(ic::CURRENT_ALARM);
- let net=from(ic::NETWORK_DEVICE);
- let srv=from(ic::SERVER_DEVICE);
- let sto=from(ic::STORAGE_DEVICE);
- let fcs=from(ic::FC_SWITCH);
- let pon=from(ic::PON_DEVICE);
+ let a=from(ic::CurrentAlarm::SOURCE);
+ let net=from(ic::NetworkDevice::SOURCE);
+ let srv=from(ic::ServerDevice::SOURCE);
+ let sto=from(ic::StorageDevice::SOURCE);
+ let fcs=from(ic::FcSwitch::SOURCE);
+ let pon=from(ic::PonDevice::SOURCE);
  let joined=a |> filter(a.alarm_csn > minimum)
   |> connect(allow_none(ic::ALARM_MAIN_NETWORK_DEVICE),a,net)
   |> connect(allow_none(ic::ALARM_MAIN_SERVER_DEVICE),a,srv)
@@ -160,7 +160,7 @@ try{
  const tiedPlan=(await resolve(tied))[1].plan;
  const byTime=expected.slice().sort((a,b)=>b.time-a.time||a.i-b.i);
  assert.deepEqual(tableQuery(backend,tied,tiedPlan,5,false).rows,byTime.slice(125,150).map(e=>e.row));
- const duplicate=automatic.replace('let pon=from(ic::PON_DEVICE);','let pon=from(ic::COLLABORATION_DEVICE);')
+ const duplicate=automatic.replace('let pon=from(ic::PonDevice::SOURCE);','let pon=from(ic::CollaborationDevice::SOURCE);')
   .replace('ALARM_MAIN_PON_DEVICE','ALARM_MAIN_COLLABORATION_DEVICE').replace('pon.pon_name','pon.name');
  // v4 permits expanded detail projections. The two matches for SN-C add
  // one row per matching T1 alarm, so the original alarm key is no longer unique.
@@ -175,10 +175,10 @@ try{
  assert.equal(fanout.filters,undefined);
  // Verify the planner also refuses a fan-out on a direct projection.
  const binding=check(source,backend.checker,backend.options).bindings.get('details');
- const leaf=binding.intent.branches[0];
+ const leaf=binding.intent.source.inputs[0];
  const expanded={...leaf,steps:leaf.steps.map(step=>step.kind==='connect'?
    {...step,relation:{...step.relation,toCardinality:'Many0'}}:step)};
- assert.equal(canPage({...binding,intent:{...binding.intent,branches:[expanded]}}),false);
+ assert.equal(canPage({...binding,intent:{...binding.intent,source:{kind:'regroup',inputs:[expanded]}}}),false);
  for(const invalid of [tied.replace('a.occur_time,csn:a.alarm_csn','a.occur_time'),
    automatic.replaceAll('truncate(110)','top(110)')]){
   assert.equal(preflight(invalid)[0],false);

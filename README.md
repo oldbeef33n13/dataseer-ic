@@ -163,14 +163,14 @@ mise exec -- just run 10924
 | [站点内存](tests/fixtures/site-memory.dari) | 同时返回两组均值与计数，图表选择 `$.reading` 时使用内存采样，选择 `$.cpu` 时使用 CPU 采样 |
 | [存储内存单线趋势](tests/fixtures/storage-memory.dari) | 按自然日查看存储内存日均值、有效样本数和去重设备数，可回查存储设备与光纤交换机档案 |
 | [设备分类内存](tests/fixtures/class-memory.dari) | 按 `d.device_class` 分组，用中文标签显示。切换为 CPU 时将 `value` 改为 `$.cpu`，同步调整图题 |
-| [设备分类内存按站点展开](tests/fixtures/class-site-memory.dari) | 沿用设备关联站点的路径，按设备分类统计。在稿件中指定 `ic::SITE`，点开某天的交换机即可查看各站点的贡献 |
+| [设备分类内存按站点展开](tests/fixtures/class-site-memory.dari) | 沿用设备关联站点的路径，按设备分类统计。在稿件中指定 `ic::Site::SOURCE`，点开某天的交换机即可查看各站点的贡献 |
 
-最后一份示例中的主查询已从采样关联到设备和站点。删除下列声明，点选后可选「按设备」或「按站点」，选定后才查询明细。保留声明则直接按站点查询。把目标改成 `ic::NETWORK_DEVICE` 可直接查看设备。
+最后一份示例中的主查询已从采样关联到设备和站点。删除下列声明，点选后可选「按设备」或「按站点」，选定后才查询明细。保留声明则直接按站点查询。把目标改成 `ic::NetworkDevice::SOURCE` 可直接查看设备。
 
 ```text
 interaction! {
     on daily.memory {
-        drill_down(by: ic::SITE);
+        drill_down(by: ic::Site::SOURCE);
     }
 }
 ```

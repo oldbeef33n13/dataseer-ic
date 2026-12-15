@@ -855,7 +855,7 @@ try {
       for(const {subject,part} of discovery.inventory){
         const {payload,evidence}=await deliverIntent(current(subject,part));
         assert.deepEqual(evidence.checked,['site','device']);
-        assert.deepEqual(evidence.inputKeys.parts,['part','device']);
+        assert.deepEqual(evidence.inputKeys.parts,['part']);
         const [site,device,count]=expected.get(part);
         const index=payload.table.typedRows.findIndex(row=>row[0]===site&&row[1]===device);
         assert.deepEqual(payload.table.typedRows[index],[site,device,count],part);

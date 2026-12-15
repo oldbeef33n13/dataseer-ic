@@ -10,7 +10,7 @@ const model = process.argv[2] || 'vendors/lab-ontology/dist/ic-model.wasm';
 // 只交付名称与位置，显示列顺序与投影顺序不同。
 const draft = `
 data events = query_remote! {
- let a = from(ic::CURRENT_ALARM);
+ let a = from(ic::CurrentAlarm::SOURCE);
  let rows = a |> project({what:a.alarm_name, origin:a.alarm_source_name, place:a.location});
  rows |> order_by(asc(rows.place)) |> truncate(110)
 };
@@ -98,7 +98,7 @@ try {
   const top = draft.replace('truncate(110)', 'top(10)');
   const small = draft.replace('a |> project', 'a |> filter(a.alarm_csn <= 780010) |> project');
   const group = `data events=query_remote! {
-    let a=from(ic::CURRENT_ALARM);
+    let a=from(ic::CurrentAlarm::SOURCE);
     let g=a |> group_by({name:a.alarm_name});
     let rows=g |> project({name:g.name,n:count()});
     rows |> order_by(desc(rows.n)) |> top(2)

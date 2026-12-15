@@ -1,5 +1,5 @@
 data storage = query_remote! {
-    let d = from(ic::STORAGE_DEVICE);
+    let d = from(ic::StorageDevice::SOURCE);
     let rows = d |> project({
         device: d.name,
         status: d.unified_status,

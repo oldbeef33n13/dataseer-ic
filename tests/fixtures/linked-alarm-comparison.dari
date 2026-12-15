@@ -1,6 +1,6 @@
 data zone = TimeZone("Asia/Shanghai");
 data page = query_remote! {
-    let a = from(ic::CURRENT_ALARM);
+    let a = from(ic::CurrentAlarm::SOURCE);
     let rows = a |> project({
         alarm: a.alarm_name,
         severity: a.alarm_severity,
@@ -12,14 +12,14 @@ data page = query_remote! {
 data time_format = { time_zone: zone, date_style: DateStyle::DateTime };
 
 data categories=query_remote! {
- let a=from(ic::CURRENT_ALARM);
+ let a=from(ic::CurrentAlarm::SOURCE);
  let grouped=a |> group_by({level:a.alarm_severity});
  let g=grouped |> project({level:grouped.level,n:count()});
  g |> order_by(desc(g.n)) |> top(10)
 };
 
 data kinds=query_remote! {
- let a=from(ic::CURRENT_ALARM);
+ let a=from(ic::CurrentAlarm::SOURCE);
  let grouped=a |> group_by({kind:a.resource_kind});
  let g=grouped |> project({kind:grouped.kind,n:count()});
  g |> order_by(desc(g.n)) |> top(10)

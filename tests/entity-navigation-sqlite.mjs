@@ -14,12 +14,12 @@ const database=join(tmp,'links.sqlite');
 const db=new DatabaseSync(database);
 const source=readFileSync(new URL('fixtures/link-navigation.dari',import.meta.url),'utf8');
 const peers=`data peers=query_remote! {
- let l=from(ic::PHYSICAL_LINK);
+ let l=from(ic::PhysicalLink::SOURCE);
  let p=l |> project({
    wire:l.physical_link_name,
-   local:case_when((l.physical_link_a_ne_name=="核心") |> unwrap_or(False),l.a_port_name,l.physical_link_z_port_name),
+   local:case_when((l.physical_link_a_ne_name=="核心") |> unwrap_or(False),l.a_port_name,l.z_port_name),
    peer:case_when((l.physical_link_a_ne_name=="核心") |> unwrap_or(False),l.physical_link_z_ne_name,l.physical_link_a_ne_name),
-   remote:case_when((l.physical_link_a_ne_name=="核心") |> unwrap_or(False),l.physical_link_z_port_name,l.a_port_name)
+   remote:case_when((l.physical_link_a_ne_name=="核心") |> unwrap_or(False),l.z_port_name,l.a_port_name)
  });
  p |> order_by(asc(p.wire)) |> top(4)
 };

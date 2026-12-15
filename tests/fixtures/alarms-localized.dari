@@ -1,6 +1,6 @@
 data zone = TimeZone("Asia/Shanghai");
 data page = query_remote! {
-    let a = from(ic::CURRENT_ALARM);
+    let a = from(ic::CurrentAlarm::SOURCE);
     let rows = a |> project({
         alarm: a.alarm_name,
         severity: a.alarm_severity,
