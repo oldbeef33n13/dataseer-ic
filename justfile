@@ -620,7 +620,10 @@ test-exam-service:
 test-intent-integrity:
     @node tests/capability-agent.mjs --integrity
 
-test-capability-agent: test-intent-integrity
+test-intent-contracts:
+    @node tests/capability-agent.mjs --contracts
+
+test-capability-agent: test-intent-integrity test-intent-contracts
     @node tests/capability-agent.mjs
 
 # 显式调用 DeepSeek，仅使用合成数据，会产生模型费用。

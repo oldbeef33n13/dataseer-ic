@@ -32,6 +32,7 @@ try {
   for(const cwd of [join(plugin,'../../dari'),plugin])
     execFileSync(process.execPath,[bundler,'--out-dir',lib,'--no-clean'],{cwd,stdio:'inherit'});
   const {apply}=await import(pathToFileURL(join(lib,'index.mjs')));
+  const contracts=process.argv[2]==='--contracts'?await (await import('./intent-contracts.mjs')).prepare(root):undefined;
   apply({
     get(key){
       if(key==='approval')return {request:input=>approveDesign(input)};
@@ -45,7 +46,7 @@ try {
     };},
     logger:{info(){}},tools:{register(t){tools.set(t.name,t);}},
     effect(fn){const d=fn();if(typeof d==='function')disposers.push(d);},on(){return ()=>{};},
-  },{});
+  },contracts?.config??{});
   assert.equal(skill.name,'dari-work');
   assert.match(skill.content,/dari_capability[\s\S]+plan_ref/);
   const interaction=()=>JSON.parse([...files].filter(([name])=>name.endsWith('-interaction.json')).at(-1)[1]);
@@ -60,7 +61,7 @@ try {
     return response.json();
   };
   const cell=(payload,column,row)=>payload.table.entities.find(e=>e.column===column).ids[row];
-  const native=process.argv[2]==='--integrity'&&process.env.DSH_MODULES;
+  const native=(contracts||process.argv[2]==='--integrity')&&process.env.DSH_MODULES;
   if(native){
     const {Session}=await import(pathToFileURL(join(native,'@deepseek-ai/dsh-session/lib/index.js')));
     const log=Session.create('agent');
@@ -74,7 +75,9 @@ try {
     if(native)return session.append('user/message',events.at(-1).data,{surfaceOp:'append'});
     Object.assign(session,{seq:events.length,eventAt:i=>events[i],snapshotEvents:()=>events});
   };
-  if(process.argv[2]==='--integrity'){
+  if(contracts){
+    await contracts.run({user,call,interaction,click,cell,messages});
+  }else if(process.argv[2]==='--integrity'){
     const {runIntegrity}=await import('./intent-integrity.mjs');
     await runIntegrity({root,user,call,interaction,click,cell,messages});
   }else if(process.argv[2]==='--live'){

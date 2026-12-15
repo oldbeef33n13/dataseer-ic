@@ -340,6 +340,16 @@
     "limit": "首批仅覆盖 IC 中文站点当前台账双率，在线模型另行授权验证"
   },
   {
+    "id": "G13",
+    "layers": "1+N+X",
+    "title": "意图契约声明、补答与版本验证",
+    "source": "vendors/dari/packages/dari-model/src/request-contract.ts",
+    "doc": "doc/g13-intent-contracts.md",
+    "suite": "agent",
+    "test": "tests/capability-agent.mjs",
+    "limit": "已有 IC 双率绑定，字面词表和受控补答。热发布需部署配置 intentRelease"
+  },
+  {
     "id": "考官",
     "layers": "1+N",
     "title": "独立考官服务",

@@ -1,0 +1,65 @@
+{
+  "domain": "inventory",
+  "baseVersion": "1",
+  "version": "1",
+  "requestExtension": {
+    "aliases": {
+      "grain": [
+        "园区"
+      ],
+      "first": [
+        "在网率"
+      ],
+      "second": [
+        "异常占比"
+      ],
+      "all": [
+        "全量资产"
+      ],
+      "network": [
+        "网通资产"
+      ],
+      "normal_alarm": [
+        "黄灯也算在线"
+      ],
+      "normal": [
+        "仅绿灯在线"
+      ],
+      "numerator": [
+        "命中项"
+      ],
+      "denominator": [
+        "基数"
+      ]
+    },
+    "require": [
+      "policy"
+    ],
+    "questions": {
+      "policy": "请确认在网口径，黄灯也算在线，还是仅绿灯在线？"
+    }
+  },
+  "indicators": {
+    "alarm_rate": {
+      "label": "当前告警率",
+      "expression": {
+        "population": [
+          "assigned"
+        ],
+        "match": {
+          "all": [
+            {
+              "known": "state"
+            },
+            {
+              "field": "state",
+              "op": "eq",
+              "unit": "text",
+              "value": "Alarm"
+            }
+          ]
+        }
+      }
+    }
+  }
+}
