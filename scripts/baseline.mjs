@@ -46,7 +46,7 @@ const evidence = {
   temporal: /^tests\/time-metrics\.test\.mjs$/,
   expressions: /^tests\/expressions\.test\.mjs$/,
   semantic: /^tests\/semantic-plan\.test\.mjs$/,
-  domains: /^tests\/domain-runtime\.test\.mjs$/,
+  domains: /^tests\/(?:domain-runtime|evidence-binding)\.test\.mjs$/,
   cloudops: /^tests\/cloudops\.test\.mjs$/,
   self: /^tests\/baseline\.test\.mjs$/,
   engine: /^vendors\/dari\/tests\/[^/]+-test\.ts$/,
@@ -78,7 +78,7 @@ export function validate(rows, cwd) {
           !statSync(join(cwd,f),{throwIfNoEntry:false})?.isFile()) errors.push(r.id + ' 引用无效 ' + f);
     }
   }
-  for (const id of ['交互','语言','考官','导航','展示','G1-G9','G10','G11','G12','G13', ...Array.from({length:26},(_,i)=>'P'+i)])
+  for (const id of ['交互','语言','考官','导航','展示','G1-G9','G10','G11','G12','G13','G14', ...Array.from({length:26},(_,i)=>'P'+i)])
     if (!seen.has(id)) errors.push('缺少能力 ' + id);
   return errors;
 }

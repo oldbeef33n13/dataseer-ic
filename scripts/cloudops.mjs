@@ -1,3 +1,5 @@
+import {bindPopulation} from '../vendors/dari/packages/dari-model/src/evidence-binding.ts';
+import contract from '../vendors/lab-ontology/cloudops_model/intent.json' with {type:'json'};
 import {createHash} from 'node:crypto';
 import {relationProvider} from '../vendors/dari/packages/dari-model/src/relation-provider.ts';
 import {isDeepStrictEqual} from 'node:util';
@@ -9,8 +11,9 @@ import {temporal} from '../vendors/lab-ontology/cloudops_model/temporal.mjs';
 
 export const examplePolicy=Object.freeze({cpu:80,loss:0.01,low:10,cores:4,runningWeight:0.4,cpuWeight:0.3,netWeight:0.3});
 const digest=x=>createHash('sha256').update(JSON.stringify(x)).digest('hex');
-export function cloudPublication(data,until,policy=examplePolicy){
-  return {id:'cloudops',version:'1',open:tenant=>openCloud(data,tenant,until,policy).provider};
+export function cloudPublication(data,until,policy=examplePolicy,extension){
+  const request=bindPopulation(contract.requestContract,extension,contract.evidenceBinding);
+  return {id:'cloudops',version:'1',open:tenant=>({...openCloud(data,tenant,until,policy).provider,request})};
 }
 export function openCloud(data,tenant,until,policy=examplePolicy){
   const p={...policy};

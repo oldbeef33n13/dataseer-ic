@@ -520,7 +520,7 @@ semantic-report output="semantic-report.html":
     node scripts/semantic-report.mjs {{quote(output)}}
 
 test-domains:
-    node --test tests/domain-runtime.test.mjs
+    node --test tests/domain-runtime.test.mjs tests/evidence-binding.test.mjs
 
 test-cloudops:
     TELORA_BIN="$PWD/vendors/telora/target/release/telora" just --justfile vendors/lab-ontology/justfile build-cloudops
@@ -646,3 +646,13 @@ baseline-copy mode="head":
 [positional-arguments]
 test-dataset pattern="":
     timeout 300 node tests/dataset-matrix.mjs vendors/lab-ontology/dist/ic-model.wasm "$1"
+
+# G14 使用原生 DSH 会话和工具执行器，在线入口只对合成数据开放。
+test-evidence-host:
+    node tests/evidence-host.mjs
+
+test-evidence-live:
+    node tests/evidence-host.mjs --live
+
+benchmark-intent:
+    node scripts/benchmark-intent.mjs

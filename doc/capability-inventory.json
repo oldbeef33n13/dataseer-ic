@@ -350,6 +350,16 @@
     "limit": "已有 IC 双率绑定，字面词表和受控补答。热发布需部署配置 intentRelease"
   },
   {
+    "id": "G14",
+    "layers": "1+N+X",
+    "title": "跨业务占比契约与编译、明细证据绑定",
+    "source": "vendors/dari/packages/dari-model/src/evidence-binding.ts",
+    "doc": "doc/g14-evidence-binding.md",
+    "suite": "domains",
+    "test": "tests/evidence-binding.test.mjs",
+    "limit": "一个主体总体与一组可缺失的关联证据，限定已声明的时间窗和阈值。付费 DSH 验收独立执行"
+  },
+  {
     "id": "考官",
     "layers": "1+N",
     "title": "独立考官服务",
