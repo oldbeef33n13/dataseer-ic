@@ -330,6 +330,16 @@
     "limit": "发布库走常规基线，DSH 原生执行与审批需另运行 test-definition-host"
   },
   {
+    "id": "G12",
+    "layers": "1+N",
+    "title": "用户意图与交付证据一致性",
+    "source": "vendors/dari/packages/dari-model/src/intent-integrity.ts",
+    "doc": "doc/g12-intent-integrity.md",
+    "suite": "agent",
+    "test": "tests/capability-agent.mjs",
+    "limit": "首批仅覆盖 IC 中文站点当前台账双率，在线模型另行授权验证"
+  },
+  {
     "id": "考官",
     "layers": "1+N",
     "title": "独立考官服务",

@@ -60,11 +60,28 @@ try {
     return response.json();
   };
   const cell=(payload,column,row)=>payload.table.entities.find(e=>e.column===column).ids[row];
-  if(process.argv[2]==='--live'){
+  const native=process.argv[2]==='--integrity'&&process.env.DSH_MODULES;
+  if(native){
+    const {Session}=await import(pathToFileURL(join(native,'@deepseek-ai/dsh-session/lib/index.js')));
+    const log=Session.create('agent');
+    log.append('turn/start',{turn:1});
+    session={...session,get seq(){return log.seq;},eventAt:i=>log.eventAt(i),
+      snapshotEvents:()=>log.snapshotEvents(),append:(...args)=>log.append(...args)};
+  }
+  const events=[];
+  const user=(text,kind='user')=>{
+    events.push({type:'user/message',data:{source:{kind,rpcId:String(events.length)},content:[{type:'text',text}]}});
+    if(native)return session.append('user/message',events.at(-1).data,{surfaceOp:'append'});
+    Object.assign(session,{seq:events.length,eventAt:i=>events[i],snapshotEvents:()=>events});
+  };
+  if(process.argv[2]==='--integrity'){
+    const {runIntegrity}=await import('./intent-integrity.mjs');
+    await runIntegrity({root,user,call,interaction,click,cell,messages});
+  }else if(process.argv[2]==='--live'){
     const {runLive}=await import('./capability-live.mjs');
     const started=realNow();
     Date.now=()=>Date.parse('2026-12-15T05:00:00.000Z')+(realNow()-started);
-    await runLive({tools,call,db,files,interaction,click,cell,configure,
+    await runLive({user,tools,call,db,files,interaction,click,cell,configure,
       switchSession:id=>{session={...session,id};},
       onApproval:handler=>{approveDesign=handler;}});
   }else if(process.env.IC_AGENT_INTERACTIVE==='1'){

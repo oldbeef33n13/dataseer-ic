@@ -46,7 +46,7 @@ async function converse(host,opening,answer,approve){
     console.log('Host decision',decision);
     return decision;
   });
-  for(let turn=1;turn<=16;turn++){
+  for(let turn=1;turn<=(process.argv[3]==='integrity'?12:16);turn++){
     const response=ask({model:'deepseek-flash',max_tokens:1800,thinking:{type:'disabled'},system,tools:definitions,messages});
     assert.equal(response.model,'deepseek-flash');
     const calls=response.content.filter(b=>b.type==='tool_use');
@@ -114,6 +114,13 @@ async function converse(host,opening,answer,approve){
 
 export async function runLive(host){
   const {db,interaction,click,cell,files}=host;
+  if(process.argv[3]==='integrity'){
+    const {question,verifyTable}=await import('./intent-integrity.mjs');
+    host.user(question);
+    const result=await converse(host,question);
+    assert.ok(result.delivered);
+    return verifyTable(host);
+  }
   if(process.argv[3]==='refusal')return decline(host);
   assert.ok(!process.argv[3]||process.argv[3]==='all');
   db.exec(`CREATE TABLE NetworkDeviceKPI(resId TEXT,tenantId TEXT,ts TEXT,projectId TEXT,cpuUsage REAL,memUsage REAL);

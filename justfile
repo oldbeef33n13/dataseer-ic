@@ -617,7 +617,10 @@ test-exam-service:
     @node tests/exam-service.mjs
 
 # 用隔离的模型和合成台账验证大模型工具链。
-test-capability-agent:
+test-intent-integrity:
+    @node tests/capability-agent.mjs --integrity
+
+test-capability-agent: test-intent-integrity
     @node tests/capability-agent.mjs
 
 # 显式调用 DeepSeek，仅使用合成数据，会产生模型费用。
