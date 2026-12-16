@@ -22,17 +22,18 @@ async function web(t,name='original',options={}){
   const ctx={
     on(name,fn){assert.equal(name,'llm/stream');hook=fn},
     agents:{get:id=>id===session.id?agent:undefined},
-    get:()=>({request:async()=>{approvals++;return options.deny===approvals?'rejected':'allowed-once'}}),
-    tools:{register(d){tool=d},async execute({calls:[call],agent}){
-      const result=await tool.execute(JSON.parse(call.arguments),{agent});
+    get:()=>({request:async()=>{approvals++;await options.approve?.(approvals,ask);return options.deny===approvals?'rejected':'allowed-once'}}),
+    tools:{register(d){tool=d},async execute({calls:[call],agent,signal}){
+      const result=await tool.execute(JSON.parse(call.arguments),{agent,signal});
       if(result.next&&options.forgeNext)result.next={...result.next,ref:'forged',row:0};
       if(result.final)options.onFinal?.(result,ask);
       return {results:[{result:{content:[{text:JSON.stringify(result)}]}}]};
     }},
     llm:{async *stream(opts){
       assert.equal(opts.purpose,'dari-delivery');
+      await options.model?.(opts.signal,ask);
       rounds.push(structuredClone(opts.messages));
-      const args=rounds.length===1?{action:'answer'}:JSON.parse(opts.messages.at(-1).content[0].text).next;
+      const args=rounds.length===1?(options.args??{action:'answer'}):JSON.parse(opts.messages.at(-1).content[0].text).next;
       const block=args?{type:'tool-call',name:'dari_domain',id:String(rounds.length),arguments:JSON.stringify(args)}:
         {type:'text',text:'不可信的模型回答'};
       yield {type:'block-end',block};
@@ -41,7 +42,7 @@ async function web(t,name='original',options={}){
     }}
   };
   const host=installDomainTool(ctx,s=>s===session?connection:undefined);
-  installWebDelivery(ctx,host,id=>id===session.id?{scope,completion:options.completion}:undefined,options.observe);
+  installWebDelivery(ctx,host,id=>id===session.id?{scope,completion:options.completion,parallelApproval:options.parallel}:undefined,options.observe);
   const run=(extra={})=>Array.fromAsync(hook({sessionId:session.id,...extra},async function*(){yield 'legacy'}));
   const frames=()=>events.flatMap(e=>e.data?.source?.verified?.frame??[]);
   session.append('turn/start',{turn:1});
@@ -108,7 +109,7 @@ test('verified completion preserves approvals, visibility and usage despite obse
   assert.equal(s.calls,1);
   assert.equal(s.tokens,42);
   assert.deepEqual(Object.keys(s).sort(),['calls','elapsedMs','outcome','stages','tokens']);
-  assert.deepEqual(Object.keys(s.stages),['begin','answerModel','answerTool','drillTool','verify']);
+  for(const k of ['begin','answerModel','answerTool','drillTool','verify','tableApproval','detailApproval','read','prepare','detailRead','publish','tableAt'])assert.ok(Object.hasOwn(s.stages,k),k);
   assert.ok(Object.values(s.stages).every(x=>Number.isFinite(x)&&x>=0));
   assert.doesNotMatch(JSON.stringify(events),/cluster|session|ref|CPU|2026/);
 });
@@ -128,4 +129,53 @@ test('local completion cannot publish a stale turn or use a forged receipt',asyn
     assert.equal(h.approvals(),deny);
     assert.deepEqual(h.frames().map(f=>f.kind),deny===1?[]:['table','failed']);
   }
+});
+
+for(const first of ['model','approval'])test('parallel delivery waits for both gates, first '+first,async t=>{
+  const model=Promise.withResolvers(),approval=Promise.withResolvers(),started=Promise.withResolvers();
+  let entered=0;
+  const wait=gate=>{if(++entered===2)started.resolve();return gate.promise};
+  const traces=[];
+  const h=await web(t,'original',{parallel:true,completion:'verified',observe:s=>traces.push(s),
+    model:()=>wait(model),approve:n=>n===1?wait(approval):undefined});
+  const pending=h.run();
+  await started.promise;
+  (first==='model'?model:approval).resolve();
+  await new Promise(done=>setImmediate(done));
+  assert.deepEqual(h.frames(),[]);
+  model.resolve();approval.resolve();await pending;
+  assert.equal(h.approvals(),2);
+  assert.equal(h.rounds.length,1);
+  assert.equal(traces[0].outcome,'final');
+  assert.ok(traces[0].stages.gates>=0);
+});
+
+test('parallel confirmation fails closed for invalid calls, denial, changed intent and cancellation',async t=>{
+  for(const patch of [{args:{action:'answer',extra:1}},{args:{action:'drill'}},{deny:1},
+    {model:async()=>{throw Error('unavailable')}},{approve:(_,ask)=>ask('仅看甲组')}]){
+    const events=[];
+    const h=await web(t,'original',{parallel:true,completion:'verified',observe:s=>events.push(s),...patch});
+    await h.run();
+    assert.equal(h.frames().length,0);
+    assert.equal(events[0].outcome,'failed');
+    assert.ok(!Object.hasOwn(events[0].stages,'read'));
+  }
+  const stop=new AbortController();
+  const h=await web(t,'original',{parallel:true,completion:'verified',approve:()=>stop.abort()});
+  await assert.rejects(h.run({signal:stop.signal}),/abort/i);
+  assert.deepEqual(h.frames(),[]);
+  const q=await web(t,'clarify',{parallel:true,completion:'verified'});
+  await q.run();
+  assert.equal(q.approvals(),0);
+  assert.deepEqual(q.frames().map(f=>f.kind),['question']);
+});
+
+test('abort ends a parallel wait even if the approval provider never settles',async t=>{
+  const stop=new AbortController();
+  const events=[];
+  const h=await web(t,'original',{parallel:true,completion:'verified',observe:s=>events.push(s),
+    approve:()=>{stop.abort();return new Promise(()=>{})}});
+  await assert.rejects(h.run({signal:stop.signal}),/abort/i);
+  assert.deepEqual(h.frames(),[]);
+  assert.equal(events[0].outcome,'aborted');
 });

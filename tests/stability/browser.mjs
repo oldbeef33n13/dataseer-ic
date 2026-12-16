@@ -24,6 +24,8 @@ const trace=()=>readFileSync(join(home,'metrics.jsonl'),'utf8').trim().split('\n
 const stats=[];
 import {trialCases as webCases} from './coverage.mjs';
 import {distribution,checkTable} from './metrics.mjs';
+import {watchTurn} from './timeline.mjs';
+const timeline=process.env.IC_WEB_TIMELINE==='1';
 const fast=process.env.IC_WEB_VERIFIED==='1';
 const paid=process.env.IC_WEB_PAID==='1';
 const output=join(home,'stability.json');
@@ -51,6 +53,7 @@ async function run(q){
   let phase='send';
   try{
     await draft.fill(q.text);
+    if(timeline)await page.evaluate(watchTurn,old);
     const start=await clock();
     await draft.press('Enter');
     if(q.expected==='ask'){
@@ -61,6 +64,7 @@ async function run(q){
       assert.equal(await ok.count(),0);
     }else{
       phase='table approval';
+      if(timeline)await page.waitForFunction(()=>window.deliveryMarks.approvalDom!==undefined);
       await ok.click();
       phase='table';
       const card=cards.last();
@@ -73,6 +77,7 @@ async function run(q){
       const values=await rows.evaluateAll(all=>all.map(tr=>[...tr.cells].map(c=>c.innerText)));
       if(q.target){
         phase='detail approval';
+        if(timeline)await page.waitForFunction(()=>window.deliveryMarks.detailDom!==undefined);
         await ok.waitFor();
         assert.ok((await page.locator('body').innerText()).includes(JSON.stringify([q.target,'2026-12-14'])));
         await ok.click();
@@ -96,17 +101,33 @@ async function run(q){
       assert.equal(await drill.count(),q.target?1:0);
       if(q.target){
         phase='drill';
+        const opening=await clock();
         await drill.click();
         const back=card.getByText('返回统计');
         await back.waitFor();
+        if(timeline)item.openMs=await frames()-opening;
         const data=await rows.evaluateAll(all=>all.map(tr=>[...tr.cells].map(c=>c.innerText)));
         assert.ok(data.every(r=>r[0]===q.target&&r[1]==='2026-12-14'));
         assert.deepEqual(Object.fromEntries(data.map(r=>[r[2],r.at(-1)==='未知'?null:Number(r.at(-1))])),
           fixture(q.target==='A'?'original':'migration').members);
+        const returning=await clock();
         await back.click();
+        if(timeline){
+          await drill.waitFor();
+          item.returnMs=await frames()-returning;
+        }
       }
     }
     phase='scope';
+    if(timeline){
+      item.browser=await page.evaluate(()=>{window.stopTiming();return window.deliveryMarks});
+      const m=item.browser;
+      assert.equal(m.approvals??0,q.expected==='ask'?0:q.target?2:1);
+      if(q.expected==='answer'){
+        assert.ok(m.approvalDom<=m.click&&m.click<=m.tableDom&&m.tableDom<=m.tableFrame);
+        if(q.target)assert.ok(m.detailDom<=m.detailClick);
+      }
+    }
     if(fast){
       const samples=trace().slice(before).filter(r=>r.sample);
       assert.equal(samples.length,1);
@@ -125,6 +146,7 @@ async function run(q){
     console.error(q.id,phase,e.message.split('\n')[0].slice(0,100).replace(/token=\S+/g,'[redacted]'));
     process.exitCode=1;
   }finally{
+    if(timeline&&!item.ok)item.browser=await page.evaluate(()=>window.deliveryMarks).catch(()=>null);
     item.tokens=usage(trace().slice(before),'totalTokens');
     stats.push(item);
     writeFileSync(output,JSON.stringify(summary(),null,2)+'\n');

@@ -49,7 +49,7 @@ export function apply(ctx){
     yield {type:'finish',reason:{kind:tools.length?'tool-calls':'stop'}};
   },{prepend:true});
   const host=installDomainTool(ctx,s=>agent&&s===agent.session?connection:undefined);
-  installWebDelivery(ctx,host,id=>agent?.session.id===id?{scope,completion:fast?'verified':'model',labels:{
+  installWebDelivery(ctx,host,id=>agent?.session.id===id?{scope,parallelApproval:process.env.IC_WEB_PARALLEL==='1',completion:fast?'verified':'model',labels:{
     row:'行号',cluster_id:'集群',day:'日期',hits:'命中',total:'分母',unknown:'未知',misses:'未命中',share:'占比',vm_id:'虚机',hit:'命中',cpu:'CPU 日均 (%)',hot:'CPU 超限',samples:'采样数',peak:'最高丢包率 (比值)',bad:'丢包超限',observed:'观测数'
   }}:undefined,fast?sample=>log({sample}):undefined);
   async function start(){

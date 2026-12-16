@@ -78,7 +78,7 @@ export function validate(rows, cwd) {
           !statSync(join(cwd,f),{throwIfNoEntry:false})?.isFile()) errors.push(r.id + ' 引用无效 ' + f);
     }
   }
-  for (const id of ['交互','语言','考官','导航','展示','G1-G9','G10','G11','G12','G13','G14','G15','G16','G17','G18','G19','G20', ...Array.from({length:26},(_,i)=>'P'+i)])
+  for (const id of ['交互','语言','考官','导航','展示','G1-G9','G10','G11','G12','G13','G14','G15','G16','G17','G18','G19','G20','G21', ...Array.from({length:26},(_,i)=>'P'+i)])
     if (!seen.has(id)) errors.push('缺少能力 ' + id);
   return errors;
 }

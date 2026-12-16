@@ -700,3 +700,10 @@ check-query-performance:
 
 query-performance-report output: check-query-performance
     node tests/stability/performance-report.mjs {{quote(output)}}
+
+# 仅检查本地保存的同题记录，不请求模型
+check-first-table:
+    node tests/stability/first-table.mjs
+
+first-table-report output: check-first-table
+    node tests/stability/performance-report.mjs {{quote(output)}} --first-table

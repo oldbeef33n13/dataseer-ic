@@ -420,6 +420,16 @@
     "limit": "仅显式授权的核验交付可省去终稿复述。工具耗时含审批，线上使用合成快照"
   },
   {
+    "id": "G21",
+    "layers": "1+N+X",
+    "title": "首表响应优化与真实交互链路观测",
+    "source": "vendors/dari/packages/dsh/dsh-plugin-dari/src/domain-tool.ts",
+    "doc": "doc/g21-first-table.md",
+    "suite": "domains",
+    "test": "tests/web-delivery.test.mjs",
+    "limit": "并行仅用于明确契约的核验交付。浏览器双帧估计可见时间，自动审批不代表人工等待"
+  },
+  {
     "id": "考官",
     "layers": "1+N",
     "title": "独立考官服务",
