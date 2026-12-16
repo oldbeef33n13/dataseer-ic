@@ -520,7 +520,7 @@ semantic-report output="semantic-report.html":
     node scripts/semantic-report.mjs {{quote(output)}}
 
 test-domains:
-    node --test tests/domain-runtime.test.mjs tests/evidence-binding.test.mjs tests/verified-answer.test.mjs tests/web-delivery.test.mjs
+    node --test tests/domain-runtime.test.mjs tests/evidence-binding.test.mjs tests/verified-answer.test.mjs tests/web-delivery.test.mjs tests/stability.test.mjs
 
 test-cloudops:
     TELORA_BIN="$PWD/vendors/telora/target/release/telora" just --justfile vendors/lab-ontology/justfile build-cloudops
@@ -678,3 +678,18 @@ web-delivery-trial port:
 
 test-web-delivery port:
     node tests/web-delivery/browser.mjs {{quote(port)}}
+
+test-stability-web port:
+    node tests/stability/browser.mjs {{quote(port)}}
+
+test-stability-ic:
+    node tests/capability-agent.mjs --stability
+
+benchmark-stability:
+    node tests/stability/benchmark.mjs
+
+check-stability-constraints:
+    node tests/stability/benchmark.mjs --strict
+
+stability-report output:
+    node tests/stability/report.mjs {{quote(output)}}

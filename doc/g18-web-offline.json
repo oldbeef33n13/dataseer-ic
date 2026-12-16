@@ -1,0 +1,467 @@
+{
+  "result": {
+    "vm": {
+      "questions": 10,
+      "passed": 10,
+      "fallback": 10,
+      "tableMs": {
+        "count": 10,
+        "p50": 418,
+        "p95": 745
+      },
+      "completedMs": {
+        "count": 10,
+        "p50": 717,
+        "p95": 1229
+      }
+    },
+    "pod": {
+      "questions": 10,
+      "passed": 10,
+      "fallback": 10,
+      "tableMs": {
+        "count": 10,
+        "p50": 525,
+        "p95": 885
+      },
+      "completedMs": {
+        "count": 10,
+        "p50": 559,
+        "p95": 919
+      }
+    },
+    "combined": {
+      "questions": 20,
+      "passed": 20,
+      "fallback": 20,
+      "tableMs": {
+        "count": 20,
+        "p50": 520,
+        "p95": 786
+      },
+      "completedMs": {
+        "count": 20,
+        "p50": 657,
+        "p95": 1144
+      }
+    },
+    "ask": {
+      "questions": 4,
+      "passed": 4,
+      "fallback": 0,
+      "completedMs": {
+        "count": 4,
+        "p50": 620,
+        "p95": 624
+      }
+    }
+  },
+  "requests": 54,
+  "input": 0,
+  "cache": 0,
+  "output": 0,
+  "total": 0,
+  "cachedFraction": null,
+  "errors": [],
+  "stats": [
+    {
+      "id": "vm-01",
+      "domain": "vm",
+      "expected": "answer",
+      "ok": true,
+      "tableMs": 337,
+      "completedMs": 504,
+      "fallback": true,
+      "tokens": 0
+    },
+    {
+      "id": "pod-01",
+      "domain": "pod",
+      "expected": "answer",
+      "ok": true,
+      "tableMs": 296,
+      "completedMs": 329,
+      "fallback": true,
+      "tokens": 0
+    },
+    {
+      "id": "vm-02",
+      "domain": "vm",
+      "expected": "answer",
+      "ok": true,
+      "tableMs": 285,
+      "completedMs": 468,
+      "fallback": true,
+      "tokens": 0
+    },
+    {
+      "id": "pod-02",
+      "domain": "pod",
+      "expected": "answer",
+      "ok": true,
+      "tableMs": 338,
+      "completedMs": 371,
+      "fallback": true,
+      "tokens": 0
+    },
+    {
+      "id": "vm-03",
+      "domain": "vm",
+      "expected": "answer",
+      "ok": true,
+      "tableMs": 329,
+      "completedMs": 545,
+      "fallback": true,
+      "tokens": 0
+    },
+    {
+      "id": "pod-03",
+      "domain": "pod",
+      "expected": "answer",
+      "ok": true,
+      "tableMs": 437,
+      "completedMs": 470,
+      "fallback": true,
+      "tokens": 0
+    },
+    {
+      "id": "vm-04",
+      "domain": "vm",
+      "expected": "answer",
+      "ok": true,
+      "tableMs": 407,
+      "completedMs": 657,
+      "fallback": true,
+      "tokens": 0
+    },
+    {
+      "id": "pod-04",
+      "domain": "pod",
+      "expected": "answer",
+      "ok": true,
+      "tableMs": 478,
+      "completedMs": 512,
+      "fallback": true,
+      "tokens": 0
+    },
+    {
+      "id": "vm-05",
+      "domain": "vm",
+      "expected": "answer",
+      "ok": true,
+      "tableMs": 418,
+      "completedMs": 717,
+      "fallback": true,
+      "tokens": 0
+    },
+    {
+      "id": "pod-05",
+      "domain": "pod",
+      "expected": "answer",
+      "ok": true,
+      "tableMs": 525,
+      "completedMs": 559,
+      "fallback": true,
+      "tokens": 0
+    },
+    {
+      "id": "vm-06",
+      "domain": "vm",
+      "expected": "answer",
+      "ok": true,
+      "tableMs": 520,
+      "completedMs": 869,
+      "fallback": true,
+      "tokens": 0
+    },
+    {
+      "id": "pod-06",
+      "domain": "pod",
+      "expected": "answer",
+      "ok": true,
+      "tableMs": 587,
+      "completedMs": 620,
+      "fallback": true,
+      "tokens": 0
+    },
+    {
+      "id": "vm-07",
+      "domain": "vm",
+      "expected": "answer",
+      "ok": true,
+      "tableMs": 580,
+      "completedMs": 947,
+      "fallback": true,
+      "tokens": 0
+    },
+    {
+      "id": "pod-07",
+      "domain": "pod",
+      "expected": "answer",
+      "ok": true,
+      "tableMs": 723,
+      "completedMs": 756,
+      "fallback": true,
+      "tokens": 0
+    },
+    {
+      "id": "vm-08",
+      "domain": "vm",
+      "expected": "answer",
+      "ok": true,
+      "tableMs": 607,
+      "completedMs": 1007,
+      "fallback": true,
+      "tokens": 0
+    },
+    {
+      "id": "pod-08",
+      "domain": "pod",
+      "expected": "answer",
+      "ok": true,
+      "tableMs": 698,
+      "completedMs": 731,
+      "fallback": true,
+      "tokens": 0
+    },
+    {
+      "id": "vm-09",
+      "domain": "vm",
+      "expected": "answer",
+      "ok": true,
+      "tableMs": 728,
+      "completedMs": 1144,
+      "fallback": true,
+      "tokens": 0
+    },
+    {
+      "id": "pod-09",
+      "domain": "pod",
+      "expected": "answer",
+      "ok": true,
+      "tableMs": 786,
+      "completedMs": 819,
+      "fallback": true,
+      "tokens": 0
+    },
+    {
+      "id": "vm-10",
+      "domain": "vm",
+      "expected": "answer",
+      "ok": true,
+      "tableMs": 745,
+      "completedMs": 1229,
+      "fallback": true,
+      "tokens": 0
+    },
+    {
+      "id": "pod-10",
+      "domain": "pod",
+      "expected": "answer",
+      "ok": true,
+      "tableMs": 885,
+      "completedMs": 919,
+      "fallback": true,
+      "tokens": 0
+    },
+    {
+      "id": "vm-11",
+      "domain": "vm",
+      "expected": "ask",
+      "ok": true,
+      "completedMs": 598,
+      "tokens": 0
+    },
+    {
+      "id": "pod-11",
+      "domain": "pod",
+      "expected": "ask",
+      "ok": true,
+      "completedMs": 622,
+      "tokens": 0
+    },
+    {
+      "id": "vm-12",
+      "domain": "vm",
+      "expected": "ask",
+      "ok": true,
+      "completedMs": 620,
+      "tokens": 0
+    },
+    {
+      "id": "pod-12",
+      "domain": "pod",
+      "expected": "ask",
+      "ok": true,
+      "completedMs": 624,
+      "tokens": 0
+    }
+  ],
+  "calls": [
+    {
+      "ready": true
+    },
+    {
+      "action": "answer"
+    },
+    {
+      "action": "drill"
+    },
+    {
+      "action": "final"
+    },
+    {
+      "action": "answer"
+    },
+    {
+      "action": "final"
+    },
+    {
+      "action": "answer"
+    },
+    {
+      "action": "drill"
+    },
+    {
+      "action": "final"
+    },
+    {
+      "action": "answer"
+    },
+    {
+      "action": "final"
+    },
+    {
+      "action": "answer"
+    },
+    {
+      "action": "drill"
+    },
+    {
+      "action": "final"
+    },
+    {
+      "action": "answer"
+    },
+    {
+      "action": "final"
+    },
+    {
+      "action": "answer"
+    },
+    {
+      "action": "drill"
+    },
+    {
+      "action": "final"
+    },
+    {
+      "action": "answer"
+    },
+    {
+      "action": "final"
+    },
+    {
+      "action": "answer"
+    },
+    {
+      "action": "drill"
+    },
+    {
+      "action": "final"
+    },
+    {
+      "action": "answer"
+    },
+    {
+      "action": "final"
+    },
+    {
+      "action": "answer"
+    },
+    {
+      "action": "drill"
+    },
+    {
+      "action": "final"
+    },
+    {
+      "action": "answer"
+    },
+    {
+      "action": "final"
+    },
+    {
+      "action": "answer"
+    },
+    {
+      "action": "drill"
+    },
+    {
+      "action": "final"
+    },
+    {
+      "action": "answer"
+    },
+    {
+      "action": "final"
+    },
+    {
+      "action": "answer"
+    },
+    {
+      "action": "drill"
+    },
+    {
+      "action": "final"
+    },
+    {
+      "action": "answer"
+    },
+    {
+      "action": "final"
+    },
+    {
+      "action": "answer"
+    },
+    {
+      "action": "drill"
+    },
+    {
+      "action": "final"
+    },
+    {
+      "action": "answer"
+    },
+    {
+      "action": "final"
+    },
+    {
+      "action": "answer"
+    },
+    {
+      "action": "drill"
+    },
+    {
+      "action": "final"
+    },
+    {
+      "action": "answer"
+    },
+    {
+      "action": "final"
+    },
+    {
+      "action": "answer"
+    },
+    {
+      "action": "answer"
+    },
+    {
+      "action": "answer"
+    },
+    {
+      "action": "answer"
+    }
+  ]
+}

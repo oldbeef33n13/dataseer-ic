@@ -8,14 +8,17 @@ import {cloudPublication} from '../../scripts/cloudops.mjs';
 import {synthetic,end} from '../../vendors/lab-ontology/cloudops_model/snapshot.mjs';
 import scope from '../../examples/extensions/cloudops-delivery.json' with {type:'json'};
 import {fixture} from '../answer-pairs.mjs';
+import {webCases} from '../stability/corpus.mjs';
+import {register} from '../stability/domains.mjs';
 export const inject=['sessionController','agents','tools','workspaceRegistry','llm'];
 export function apply(ctx){
   const home=realpathSync(process.env.DSH_HOME);
   assert.equal(home,process.env.IC_WEB_TRIAL);
+  const scale=process.env.IC_WEB_SCALE==='1';
   const live=process.env.IC_WEB_PAID==='1';
   const log=item=>appendFileSync(join(home,'metrics.jsonl'),JSON.stringify(item)+'\n');
   const registry=createDomainRegistry();
-  registry.register(cloudPublication(synthetic(),end));
+  if(!scale)registry.register(cloudPublication(synthetic(),end));
   let agent,connection,adapter,count=0;
   const load=name=>import(join(process.env.DSH_MODULES,'@deepseek-ai',name,'lib/index.js'));
   // The isolated trial never forwards other DSH calls, history, or attachment data.
@@ -26,8 +29,9 @@ export function apply(ctx){
       yield {type:'finish',reason:{kind:'stop'}};return;
     }
     const text=messages[0].content[0].text;
-    assert.ok(['original','migration','clarify'].some(n=>fixture(n).question.replace(/\s/g,'')===text.replace(/\s/g,'')));
-    assert.ok(++count<=12);
+    const bank=scale?webCases.map(q=>q.text):['original','migration','clarify'].map(n=>fixture(n).question);
+    assert.ok(bank.some(q=>q.replace(/\s/g,'')===text.replace(/\s/g,'')));
+    assert.ok(++count<=(scale?60:12));
     const action=tools[0]?.parameters.properties.action.enum[0]??'final';
     log({action});
     if(live){
@@ -60,7 +64,7 @@ export function apply(ctx){
       adapter=new DeepSeekAdapter({options:()=>config,resolveUserId:()=>id,
         resolveAuth:async()=>({headers:{'x-api-key':key}}),prepareExtensions:async()=>({fields:{}})});
     }
-    connection=await registry.connect('demo',['cloudops']);
+    connection=scale?await register(registry):await registry.connect('demo',['cloudops']);
     const path=mkdtempSync(join(home,'vm-'));
     const workspace=await ctx.workspaceRegistry.create(path,'DataSeer · 虚机运维');
     const {sessionId}=await ctx.sessionController.create({workspaceId:workspace.id,agentPreset:'dari'});

@@ -1,0 +1,44 @@
+{
+  "id":"edge","version":"1",
+  "catalog":{"risk":"站点内存日均使用率超过 90% 且有掉线链路的边缘网关占比"},
+  "tables":{
+    "gateways":{"columns":{"tenant_id":"text","site":"text","gateway":"text"},"identity":["site","gateway"]},
+    "memory":{"columns":{"tenant_id":"text","site":"text","gateway":"text","ts":"integer","used":"real","capacity":"real"},"identity":["site","gateway","ts"]},
+    "lines":{"columns":{"tenant_id":"text","site":"text","gateway":"text","link":"text","ts":"integer","drops":"integer"},"identity":["site","gateway","link","ts"]}
+  },
+  "permissions":["edge_identity","line_delta"],
+  "semantics":{
+    "subject":"gateway","subjectKey":["site","gateway"],"group":["site","day"],
+    "relations":[
+      {"from":"memory","to":"gateways","on":{"site":"site","gateway":"gateway"},"kind":"one","permit":"edge_identity"},
+      {"from":"lines","to":"gateways","on":{"site":"site","gateway":"gateway"},"kind":"one","permit":"edge_identity"},
+      {"from":"gateways","to":"lines","on":{"site":"site","gateway":"gateway"},"kind":"many"}
+    ],
+    "streams":{"readings":{"source":"memory","clock":"ts"},"events":{"source":"lines","clock":"ts"}},
+    "measures":{
+      "load_day":{"stream":"readings","value":"used","divisor":"capacity","aggregate":"meanRatio","as":"load","count":"samples","above":"limit","flag":"busy"},
+      "link_day":{"stream":"events","child":"link","value":"drops","aggregate":"max","range":[0,9007199254740991],"as":"lost","above":0,"flag":"down","permit":"line_delta"}
+    },
+    "exists":{"lost_link":{"base":"link_day","peak":"worst","count":"observed"}},
+    "shares":{"risk":{"base":"load_day","witness":"lost_link","missing":"separate"}},"rollups":{}
+  },
+  "requestContract":{
+    "id":"edge_risk","version":"1","allOf":["subject","metric","evidence","ratio"],
+    "terms":{"subject":["边缘网关"],"metric":["内存"],"evidence":["掉线链路"],"ratio":["占比"],"group":["站点"],"period":["昨日"],"limit":["日均超过90%"],"members":["明细"]},
+    "slots":{
+      "group":{"choices":["group"],"required":true,"question":"按站点汇总吗？"},
+      "period":{"choices":["period"],"required":true,"question":"统计昨日吗？"},
+      "limit":{"choices":["limit"],"required":true,"question":"内存日均是否超过 90%？"}
+    },
+    "actions":["下钻"],"roles":["members"],"retry":["继续"],"prefixes":["改为"],
+    "skip":["历史趋势"],"block":["或者","低于"],"conflict":"请确认是否需要同时满足两个条件。","output":{"goals":["risk"]}
+  },
+  "evidenceBinding":{
+    "group":["site","day"],"subject":"gateway","members":"risk_members","base":"load_day","witness":"lost_link","seconds":86400,
+    "measureFields":["load","worst"],
+    "measures":[
+      {"port":"load_day","operator":"meanRatio","above":0.9,"stream":"readings","joins":[],"fields":["used","capacity"]},
+      {"port":"link_day","operator":"max","above":0,"stream":"events","joins":[],"fields":["drops"]}
+    ]
+  }
+}

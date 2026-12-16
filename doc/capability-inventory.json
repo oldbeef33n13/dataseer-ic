@@ -390,6 +390,16 @@
     "limit": "授权会话显式启用，明细与当前结果绑定，追问需用户确认，生产数据与部署未切换"
   },
   {
+    "id": "G18",
+    "layers": "1+N+X",
+    "title": "三域稳定性、约束遗漏检测与规模验收",
+    "source": "tests/stability/benchmark.mjs",
+    "doc": "doc/g18-stability.md",
+    "suite": "domains",
+    "test": "tests/stability.test.mjs",
+    "limit": "声明范围内通过。新增约束探针需单独运行 check-stability-constraints，目前未通过，不可据此扩大上线"
+  },
+  {
     "id": "考官",
     "layers": "1+N",
     "title": "独立考官服务",

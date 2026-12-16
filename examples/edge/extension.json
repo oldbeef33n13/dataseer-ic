@@ -1,0 +1,4 @@
+{
+  "domain":"edge","baseVersion":"1","version":"1",
+  "requestExtension":{"aliases":{"subject":["边缘盒子"],"group":["园区"],"evidence":["中断线路"]}}
+}

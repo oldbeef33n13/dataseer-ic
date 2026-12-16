@@ -61,7 +61,7 @@ try {
     return response.json();
   };
   const cell=(payload,column,row)=>payload.table.entities.find(e=>e.column===column).ids[row];
-  const native=(contracts||process.argv[2]==='--integrity')&&process.env.DSH_MODULES;
+  const native=(contracts||process.argv[2]==='--stability'||process.argv[2]==='--integrity')&&process.env.DSH_MODULES;
   if(native){
     const {Session}=await import(pathToFileURL(join(native,'@deepseek-ai/dsh-session/lib/index.js')));
     const log=Session.create('agent');
@@ -75,7 +75,9 @@ try {
     if(native)return session.append('user/message',events.at(-1).data,{surfaceOp:'append'});
     Object.assign(session,{seq:events.length,eventAt:i=>events[i],snapshotEvents:()=>events});
   };
-  if(contracts){
+  if(process.argv[2]==='--stability'){
+    await (await import('./stability/ic.mjs')).checkIC({user,call,interaction,click,cell,messages});
+  }else if(contracts){
     await contracts.run({user,call,interaction,click,cell,messages});
   }else if(process.argv[2]==='--integrity'){
     const {runIntegrity}=await import('./intent-integrity.mjs');
