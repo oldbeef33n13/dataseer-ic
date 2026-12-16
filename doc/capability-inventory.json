@@ -410,6 +410,16 @@
     "limit": "仅声明的契约与补答，未覆盖片段需用户重述，未启用生产灰度"
   },
   {
+    "id": "G20",
+    "layers": "1+N+X",
+    "title": "查数链路性能优化与可观测性",
+    "source": "vendors/dari/packages/dsh/dsh-plugin-dari/src/web-delivery.ts",
+    "doc": "doc/g20-performance.md",
+    "suite": "domains",
+    "test": "tests/web-delivery.test.mjs",
+    "limit": "仅显式授权的核验交付可省去终稿复述。工具耗时含审批，线上使用合成快照"
+  },
+  {
     "id": "考官",
     "layers": "1+N",
     "title": "独立考官服务",

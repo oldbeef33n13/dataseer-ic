@@ -89,3 +89,17 @@ test('publication rejects missing proofs, fabricated evidence, and X grammar ove
   delete n.coverage;
   assert.throws(()=>bind(n),/INVALID_REQUEST/);
 });
+
+test('reuse is isolated, immutable and invalidated by edits to earlier clarification turns',async t=>{
+  const {user,session,log,c}=await open(t);
+  user(base('vm'));
+  const a=c.inspectRequest(session);
+  assert.equal(a.coverage,c.inspectRequest(session).coverage);
+  assert.throws(()=>{a.coverage.spans[0].item='unverified'},TypeError);
+  const other={snapshotEvents:()=>structuredClone(log)};
+  assert.notEqual(a.coverage,c.inspectRequest(other).coverage);
+  user('继续');
+  assert.equal(c.prepareAnswer(session).status,'Ready');
+  log[0].data.content[0].text+='仅限生产';
+  assert.equal(c.prepareAnswer(session).status,'NeedsDecision');
+});

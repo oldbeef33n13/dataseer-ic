@@ -1,4 +1,3 @@
-import {isDeepStrictEqual as equal} from 'node:util';
 import {corpus,filters,probeText} from './corpus.mjs';
 import {verifyTable} from '../intent-integrity.mjs';
 import assert from 'node:assert/strict';
@@ -6,24 +5,29 @@ import {distribution} from './metrics.mjs';
 
 export async function checkIC(host){
   const {user,call,messages}=host;
-  const samples=[],probes=[];
-  let original;
+  const samples=[],probes=[],stages=[];
+  const timed=async (name,args)=>{
+    const start=performance.now();
+    try{return await call(name,args)}
+    finally{stages.at(-1)[args.action??name]=+(performance.now()-start).toFixed(2)}
+  };
   for(const q of corpus.filter(q=>q.domain==='ic')){
     user(q.text);
     const count=messages.length;
+    stages.push({});
     const start=performance.now();
-    const discovery=await call('dari_capability',{action:'discover'});
+    const discovery=await timed('dari_capability',{action:'discover'});
     if(q.expected==='answer'){
+      assert.equal(discovery.directoryScope,'choices');
       assert.equal(discovery.expectedIntent.online,'normal_alarm');
-      const p=await call('dari_capability',{action:'plan',tenant_name:'澄川科技有限公司',intent:discovery.expectedIntent});
+      const p=await timed('dari_capability',{action:'plan',tenant_name:'澄川科技有限公司',intent:discovery.expectedIntent});
       assert.equal(p.status,'Proven');
       const ref={plan_ref:p.plan_ref};
-      await call('dari_check',ref);
-      await call('dari_submit',ref);
+      await timed('dari_check',ref);
+      await timed('dari_submit',ref);
       assert.equal(messages.length,count+1);
       samples.push(+(performance.now()-start).toFixed(2));
       await verifyTable(host);
-      original??=structuredClone(host.interaction().table.typedRows);
     }else{
       assert.equal(discovery.expectedIntent,undefined);
       if(q.expected==='ask')assert.equal(discovery.code,'INTENT_DECISION');
@@ -31,14 +35,13 @@ export async function checkIC(host){
     }
   }
   for(const condition of filters.ic){
+    const count=messages.length;
     user(probeText('ic',condition));
     const d=await call('dari_capability',{action:'discover'});
-    if(!d.expectedIntent){probes.push({condition,result:d.code??'outside'});continue}
-    const p=await call('dari_capability',{action:'plan',tenant_name:'澄川科技有限公司',intent:d.expectedIntent});
-    const ref={plan_ref:p.plan_ref};
-    await call('dari_check',ref);
-    await call('dari_submit',ref);
-    probes.push({condition,sameRows:equal(host.interaction().table.typedRows,original)});
+    assert.equal(d.code,'INTENT_DECISION');
+    assert.equal(d.expectedIntent,undefined);
+    assert.equal(messages.length,count);
+    probes.push({condition,result:d.code});
   }
-  console.log(JSON.stringify({icSubmitMs:distribution(samples),afterFirst:distribution(samples.slice(1)),samples,probes}));
+  console.log(JSON.stringify({icSubmitMs:distribution(samples),afterFirst:distribution(samples.slice(1)),samples,probes,stages:stages.slice(0,samples.length)}));
 }

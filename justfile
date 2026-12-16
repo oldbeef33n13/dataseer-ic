@@ -693,3 +693,10 @@ check-stability-constraints:
 
 stability-report output:
     node tests/stability/report.mjs {{quote(output)}}
+
+# 无需付费即可复核 G20 两轮真实网页验收数据
+check-query-performance:
+    node tests/stability/performance.mjs
+
+query-performance-report output: check-query-performance
+    node tests/stability/performance-report.mjs {{quote(output)}}

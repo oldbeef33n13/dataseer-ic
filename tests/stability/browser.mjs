@@ -24,6 +24,7 @@ const trace=()=>readFileSync(join(home,'metrics.jsonl'),'utf8').trim().split('\n
 const stats=[];
 import {trialCases as webCases} from './coverage.mjs';
 import {distribution,checkTable} from './metrics.mjs';
+const fast=process.env.IC_WEB_VERIFIED==='1';
 const paid=process.env.IC_WEB_PAID==='1';
 const output=join(home,'stability.json');
 const usage=(calls,key)=>calls.reduce((s,e)=>s+(e.usage?.[key]??0),0);
@@ -106,8 +107,17 @@ async function run(q){
       }
     }
     phase='scope';
+    if(fast){
+      const samples=trace().slice(before).filter(r=>r.sample);
+      assert.equal(samples.length,1);
+      const sample=samples[0].sample;
+      assert.equal(sample.outcome,q.expected==='ask'?'question':'final');
+      assert.equal(sample.calls,1);
+      assert.equal(Object.hasOwn(sample.stages,'drillTool'),!!q.target);
+      assert.ok(sample.elapsedMs>=0);
+    }
     const actions=trace().slice(before).filter(r=>r.action).map(r=>r.action);
-    assert.deepEqual(actions,q.target?['answer','drill','final']:q.expected==='ask'?['answer']:['answer','final']);
+    assert.deepEqual(actions,fast?['answer']:q.target?['answer','drill','final']:q.expected==='ask'?['answer']:['answer','final']);
     if(paid)assert.equal(trace().slice(before).filter(r=>r.usage).length,actions.length);
     item.ok=true;
   }catch(e){

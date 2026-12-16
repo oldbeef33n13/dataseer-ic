@@ -1,0 +1,653 @@
+{
+  "result": {
+    "vm": {
+      "questions": 7,
+      "passed": 6,
+      "fallback": 0,
+      "tableMs": {
+        "count": 6,
+        "p50": 570,
+        "p95": 960
+      },
+      "completedMs": {
+        "count": 6,
+        "p50": 1620,
+        "p95": 1943
+      }
+    },
+    "pod": {
+      "questions": 6,
+      "passed": 6,
+      "fallback": 0,
+      "tableMs": {
+        "count": 6,
+        "p50": 1084,
+        "p95": 1330
+      },
+      "completedMs": {
+        "count": 6,
+        "p50": 1117,
+        "p95": 1363
+      }
+    },
+    "combined": {
+      "questions": 13,
+      "passed": 12,
+      "fallback": 0,
+      "tableMs": {
+        "count": 12,
+        "p50": 747,
+        "p95": 1330
+      },
+      "completedMs": {
+        "count": 12,
+        "p50": 1363,
+        "p95": 1943
+      }
+    },
+    "ask": {
+      "questions": 0,
+      "passed": 0,
+      "fallback": 0,
+      "completedMs": null
+    }
+  },
+  "requests": 20,
+  "input": 5001,
+  "cache": 3456,
+  "output": 1282,
+  "total": 9739,
+  "cachedFraction": 0.40865555161404754,
+  "errors": [],
+  "stats": [
+    {
+      "id": "vm-01",
+      "domain": "vm",
+      "expected": "answer",
+      "ok": true,
+      "tableMs": 960,
+      "completedMs": 1943,
+      "fallback": false,
+      "tokens": 1051
+    },
+    {
+      "id": "pod-01",
+      "domain": "pod",
+      "expected": "answer",
+      "ok": true,
+      "tableMs": 999,
+      "completedMs": 1032,
+      "fallback": false,
+      "tokens": 409
+    },
+    {
+      "id": "vm-02",
+      "domain": "vm",
+      "expected": "answer",
+      "ok": true,
+      "tableMs": 471,
+      "completedMs": 1454,
+      "fallback": false,
+      "tokens": 1035
+    },
+    {
+      "id": "pod-02",
+      "domain": "pod",
+      "expected": "answer",
+      "ok": true,
+      "tableMs": 1084,
+      "completedMs": 1117,
+      "fallback": false,
+      "tokens": 405
+    },
+    {
+      "id": "vm-03",
+      "domain": "vm",
+      "expected": "answer",
+      "ok": true,
+      "tableMs": 528,
+      "completedMs": 1561,
+      "fallback": false,
+      "tokens": 1043
+    },
+    {
+      "id": "pod-03",
+      "domain": "pod",
+      "expected": "answer",
+      "ok": true,
+      "tableMs": 1182,
+      "completedMs": 1215,
+      "fallback": false,
+      "tokens": 406
+    },
+    {
+      "id": "vm-04",
+      "domain": "vm",
+      "expected": "answer",
+      "ok": true,
+      "tableMs": 570,
+      "completedMs": 1620,
+      "fallback": false,
+      "tokens": 1039
+    },
+    {
+      "id": "pod-04",
+      "domain": "pod",
+      "expected": "answer",
+      "ok": true,
+      "tableMs": 1212,
+      "completedMs": 1245,
+      "fallback": false,
+      "tokens": 406
+    },
+    {
+      "id": "vm-05",
+      "domain": "vm",
+      "expected": "answer",
+      "ok": true,
+      "tableMs": 596,
+      "completedMs": 1679,
+      "fallback": false,
+      "tokens": 1043
+    },
+    {
+      "id": "pod-05",
+      "domain": "pod",
+      "expected": "answer",
+      "ok": true,
+      "tableMs": 747,
+      "completedMs": 780,
+      "fallback": false,
+      "tokens": 405
+    },
+    {
+      "id": "vm-06",
+      "domain": "vm",
+      "expected": "answer",
+      "ok": true,
+      "tableMs": 592,
+      "completedMs": 1758,
+      "fallback": false,
+      "tokens": 1045
+    },
+    {
+      "id": "pod-06",
+      "domain": "pod",
+      "expected": "answer",
+      "ok": true,
+      "tableMs": 1330,
+      "completedMs": 1363,
+      "fallback": false,
+      "tokens": 409
+    },
+    {
+      "id": "vm-07",
+      "domain": "vm",
+      "expected": "answer",
+      "ok": false,
+      "tableMs": 645,
+      "error": "detail approval TimeoutError",
+      "tokens": 1043
+    }
+  ],
+  "calls": [
+    {
+      "ready": true
+    },
+    {
+      "action": "answer"
+    },
+    {
+      "usage": {
+        "inputTokens": 253,
+        "outputTokens": 39,
+        "cacheReadTokens": 128,
+        "cacheWriteTokens": 0,
+        "totalTokens": 420
+      },
+      "ms": 297
+    },
+    {
+      "action": "drill"
+    },
+    {
+      "usage": {
+        "inputTokens": 266,
+        "outputTokens": 109,
+        "cacheReadTokens": 256,
+        "cacheWriteTokens": 0,
+        "totalTokens": 631
+      },
+      "ms": 460
+    },
+    {
+      "sample": {
+        "outcome": "final",
+        "elapsedMs": 1737.96,
+        "stages": {
+          "begin": 1.32,
+          "answerModel": 299.77,
+          "answerTool": 525.52,
+          "drillModel": 459.9,
+          "drillTool": 450.72,
+          "verify": 0.35
+        },
+        "calls": 2,
+        "tokens": 1051
+      }
+    },
+    {
+      "action": "answer"
+    },
+    {
+      "usage": {
+        "inputTokens": 242,
+        "outputTokens": 39,
+        "cacheReadTokens": 128,
+        "cacheWriteTokens": 0,
+        "totalTokens": 409
+      },
+      "ms": 451
+    },
+    {
+      "sample": {
+        "outcome": "final",
+        "elapsedMs": 845.4,
+        "stages": {
+          "begin": 0.44,
+          "answerModel": 451.85,
+          "answerTool": 392.58,
+          "verify": 0.24
+        },
+        "calls": 1,
+        "tokens": 409
+      }
+    },
+    {
+      "action": "answer"
+    },
+    {
+      "usage": {
+        "inputTokens": 244,
+        "outputTokens": 39,
+        "cacheReadTokens": 128,
+        "cacheWriteTokens": 0,
+        "totalTokens": 411
+      },
+      "ms": 294
+    },
+    {
+      "action": "drill"
+    },
+    {
+      "usage": {
+        "inputTokens": 258,
+        "outputTokens": 110,
+        "cacheReadTokens": 256,
+        "cacheWriteTokens": 0,
+        "totalTokens": 624
+      },
+      "ms": 561
+    },
+    {
+      "sample": {
+        "outcome": "final",
+        "elapsedMs": 1299.1,
+        "stages": {
+          "begin": 0.31,
+          "answerModel": 296.28,
+          "answerTool": 84.35,
+          "drillModel": 561.65,
+          "drillTool": 356.07,
+          "verify": 0.23
+        },
+        "calls": 2,
+        "tokens": 1035
+      }
+    },
+    {
+      "action": "answer"
+    },
+    {
+      "usage": {
+        "inputTokens": 238,
+        "outputTokens": 39,
+        "cacheReadTokens": 128,
+        "cacheWriteTokens": 0,
+        "totalTokens": 405
+      },
+      "ms": 341
+    },
+    {
+      "sample": {
+        "outcome": "final",
+        "elapsedMs": 899.86,
+        "stages": {
+          "begin": 0.18,
+          "answerModel": 341.49,
+          "answerTool": 557.81,
+          "verify": 0.27
+        },
+        "calls": 1,
+        "tokens": 405
+      }
+    },
+    {
+      "action": "answer"
+    },
+    {
+      "usage": {
+        "inputTokens": 246,
+        "outputTokens": 39,
+        "cacheReadTokens": 128,
+        "cacheWriteTokens": 0,
+        "totalTokens": 413
+      },
+      "ms": 300
+    },
+    {
+      "action": "drill"
+    },
+    {
+      "usage": {
+        "inputTokens": 262,
+        "outputTokens": 112,
+        "cacheReadTokens": 256,
+        "cacheWriteTokens": 0,
+        "totalTokens": 630
+      },
+      "ms": 519
+    },
+    {
+      "sample": {
+        "outcome": "final",
+        "elapsedMs": 1373.12,
+        "stages": {
+          "begin": 0.19,
+          "answerModel": 300.02,
+          "answerTool": 120.17,
+          "drillModel": 520.05,
+          "drillTool": 432.16,
+          "verify": 0.26
+        },
+        "calls": 2,
+        "tokens": 1043
+      }
+    },
+    {
+      "action": "answer"
+    },
+    {
+      "usage": {
+        "inputTokens": 239,
+        "outputTokens": 39,
+        "cacheReadTokens": 128,
+        "cacheWriteTokens": 0,
+        "totalTokens": 406
+      },
+      "ms": 504
+    },
+    {
+      "sample": {
+        "outcome": "final",
+        "elapsedMs": 960.68,
+        "stages": {
+          "begin": 0.21,
+          "answerModel": 504.97,
+          "answerTool": 455.16,
+          "verify": 0.24
+        },
+        "calls": 1,
+        "tokens": 406
+      }
+    },
+    {
+      "action": "answer"
+    },
+    {
+      "usage": {
+        "inputTokens": 248,
+        "outputTokens": 39,
+        "cacheReadTokens": 128,
+        "cacheWriteTokens": 0,
+        "totalTokens": 415
+      },
+      "ms": 316
+    },
+    {
+      "action": "drill"
+    },
+    {
+      "usage": {
+        "inputTokens": 260,
+        "outputTokens": 108,
+        "cacheReadTokens": 256,
+        "cacheWriteTokens": 0,
+        "totalTokens": 624
+      },
+      "ms": 470
+    },
+    {
+      "sample": {
+        "outcome": "final",
+        "elapsedMs": 1411.03,
+        "stages": {
+          "begin": 0.16,
+          "answerModel": 315.72,
+          "answerTool": 124.91,
+          "drillModel": 470.2,
+          "drillTool": 499.66,
+          "verify": 0.23
+        },
+        "calls": 2,
+        "tokens": 1039
+      }
+    },
+    {
+      "action": "answer"
+    },
+    {
+      "usage": {
+        "inputTokens": 239,
+        "outputTokens": 39,
+        "cacheReadTokens": 128,
+        "cacheWriteTokens": 0,
+        "totalTokens": 406
+      },
+      "ms": 402
+    },
+    {
+      "sample": {
+        "outcome": "final",
+        "elapsedMs": 963.25,
+        "stages": {
+          "begin": 0.14,
+          "answerModel": 402.18,
+          "answerTool": 560.51,
+          "verify": 0.34
+        },
+        "calls": 1,
+        "tokens": 406
+      }
+    },
+    {
+      "action": "answer"
+    },
+    {
+      "usage": {
+        "inputTokens": 248,
+        "outputTokens": 39,
+        "cacheReadTokens": 128,
+        "cacheWriteTokens": 0,
+        "totalTokens": 415
+      },
+      "ms": 325
+    },
+    {
+      "action": "drill"
+    },
+    {
+      "usage": {
+        "inputTokens": 262,
+        "outputTokens": 110,
+        "cacheReadTokens": 256,
+        "cacheWriteTokens": 0,
+        "totalTokens": 628
+      },
+      "ms": 449
+    },
+    {
+      "sample": {
+        "outcome": "final",
+        "elapsedMs": 1448.49,
+        "stages": {
+          "begin": 0.38,
+          "answerModel": 325.48,
+          "answerTool": 140.55,
+          "drillModel": 449.94,
+          "drillTool": 531.76,
+          "verify": 0.2
+        },
+        "calls": 2,
+        "tokens": 1043
+      }
+    },
+    {
+      "action": "answer"
+    },
+    {
+      "usage": {
+        "inputTokens": 238,
+        "outputTokens": 39,
+        "cacheReadTokens": 128,
+        "cacheWriteTokens": 0,
+        "totalTokens": 405
+      },
+      "ms": 329
+    },
+    {
+      "sample": {
+        "outcome": "final",
+        "elapsedMs": 484.13,
+        "stages": {
+          "begin": 0.16,
+          "answerModel": 329.39,
+          "answerTool": 154.31,
+          "verify": 0.2
+        },
+        "calls": 1,
+        "tokens": 405
+      }
+    },
+    {
+      "action": "answer"
+    },
+    {
+      "usage": {
+        "inputTokens": 248,
+        "outputTokens": 39,
+        "cacheReadTokens": 128,
+        "cacheWriteTokens": 0,
+        "totalTokens": 415
+      },
+      "ms": 306
+    },
+    {
+      "action": "drill"
+    },
+    {
+      "usage": {
+        "inputTokens": 263,
+        "outputTokens": 111,
+        "cacheReadTokens": 256,
+        "cacheWriteTokens": 0,
+        "totalTokens": 630
+      },
+      "ms": 476
+    },
+    {
+      "sample": {
+        "outcome": "final",
+        "elapsedMs": 1466.69,
+        "stages": {
+          "begin": 0.15,
+          "answerModel": 306.07,
+          "answerTool": 139.18,
+          "drillModel": 476.39,
+          "drillTool": 544.51,
+          "verify": 0.21
+        },
+        "calls": 2,
+        "tokens": 1045
+      }
+    },
+    {
+      "action": "answer"
+    },
+    {
+      "usage": {
+        "inputTokens": 238,
+        "outputTokens": 43,
+        "cacheReadTokens": 128,
+        "cacheWriteTokens": 0,
+        "totalTokens": 409
+      },
+      "ms": 478
+    },
+    {
+      "sample": {
+        "outcome": "final",
+        "elapsedMs": 1035.01,
+        "stages": {
+          "begin": 0.18,
+          "answerModel": 478.11,
+          "answerTool": 556.31,
+          "verify": 0.3
+        },
+        "calls": 1,
+        "tokens": 409
+      }
+    },
+    {
+      "action": "answer"
+    },
+    {
+      "usage": {
+        "inputTokens": 247,
+        "outputTokens": 39,
+        "cacheReadTokens": 128,
+        "cacheWriteTokens": 0,
+        "totalTokens": 414
+      },
+      "ms": 329
+    },
+    {
+      "action": "drill"
+    },
+    {
+      "usage": {
+        "inputTokens": 262,
+        "outputTokens": 111,
+        "cacheReadTokens": 256,
+        "cacheWriteTokens": 0,
+        "totalTokens": 629
+      },
+      "ms": 395
+    },
+    {
+      "sample": {
+        "outcome": "failed",
+        "elapsedMs": 880.78,
+        "stages": {
+          "begin": 0.18,
+          "answerModel": 330.02,
+          "answerTool": 154.09,
+          "drillModel": 395.36,
+          "drillTool": 0.68
+        },
+        "calls": 2,
+        "tokens": 1043
+      }
+    }
+  ]
+}

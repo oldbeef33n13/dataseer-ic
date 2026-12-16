@@ -1,0 +1,41 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>G20 同题验收</title><style>
+body{max-width:980px;margin:auto;padding:3vw;font:16px/1.65 system-ui,sans-serif;color:#14283a;background:#f5f7fa}
+header{font-weight:650;color:#096b64;letter-spacing:.12em}h1{font-size:28px;margin:.35em 0}p{color:#415467}
+select{font:inherit;padding:5px;border-radius:6px;margin-right:12px}table{width:100%;background:white;border-collapse:collapse;font-variant-numeric:tabular-nums}
+th,td{padding:6px;text-align:right;border-bottom:1px solid #e3e8ef}th{position:sticky;top:0;background:#ecf1f6}
+td:first-child,th:first-child{text-align:left}td:last-child{width:35%}i{display:block;height:7px;margin:3px 0;background:#8196ad}i+i{background:#05827a}
+.bad{color:#9f4512;font-weight:650}article{padding:12px 0;font-weight:600}
+@media(max-width:580px){body{font-size:13px}td:last-child{width:18%}select{margin-right:3px}}
+</style><header>DATASEER / G20</header><h1>同一组问题，优化前后各跑一次</h1>
+<p>DSH Web · DeepSeek Flash · 合成快照。两轮各通过 36 题，包含 10 次虚机下钻和 16 次追问。图中只比较两次完整运行。另有一轮在第 13 题明细审批前中断，详见<a href="g20-performance.md">验收说明</a>。</p>
+<label>指标 <select id="measure"><option>完成耗时 (ms)</option><option>首表耗时 (ms)</option><option>Token</option></select></label>
+<label>范围 <select id="group"><option>全部</option><option>虚机</option><option>Pod</option><option>追问</option></select></label>
+<label><input type="checkbox" id="slow">仅看增加项</label>
+<article aria-live="polite" id="note"></article>
+<table><thead><tr><th>题号</th><th>优化前</th><th>优化后</th><th>变化</th><th>上灰为前，下绿为后</th></tr></thead><tbody></tbody></table>
+<script>
+const rows=[["vm-01","虚机",[2706,1023,1447],[1205,1005,384]],["pod-01","Pod",[1799,983,639],[1070,1036,373]],["vm-02","虚机",[2685,985,1444],[1248,1032,383]],["pod-02","Pod",[1349,532,627],[1128,1095,369]],["vm-03","虚机",[2352,1069,1456],[1389,1091,383]],["pod-03","Pod",[838,554,627],[670,636,370]],["vm-04","虚机",[1834,568,1432],[946,648,379]],["pod-04","Pod",[1457,1107,627],[747,714,370]],["vm-05","虚机",[2412,1112,1432],[992,659,379]],["pod-05","Pod",[1467,1150,631],[761,727,369]],["vm-06","虚机",[2467,651,1444],[1123,756,379]],["pod-06","Pod",[954,620,629],[806,773,369]],["vm-07","虚机",[2029,613,1459],[1072,689,378]],["pod-07","Pod",[1090,656,629],[907,874,369]],["vm-08","虚机",[2700,1300,1480],[1365,898,380]],["pod-08","Pod",[1025,675,635],[1589,1556,373]],["vm-09","虚机",[2197,630,1468],[1408,958,379]],["pod-09","Pod",[1081,733,619],[1063,1030,367]],["vm-10","虚机",[1921,854,1444],[1322,839,377]],["pod-10","Pod",[1098,765,629],[1046,1012,368]],["vm-11","追问",[594,null,410],[635,null,374]],["pod-11","追问",[622,null,409],[651,null,373]],["vm-12","追问",[682,null,410],[701,null,374]],["pod-12","追问",[2150,null,408],[673,null,372]],["vm-constraint-1","追问",[1189,null,424],[673,null,388]],["vm-constraint-2","追问",[714,null,428],[656,null,392]],["vm-constraint-3","追问",[684,null,426],[769,null,390]],["vm-constraint-4","追问",[804,null,428],[751,null,392]],["vm-constraint-5","追问",[831,null,432],[731,null,388]],["vm-constraint-6","追问",[722,null,422],[633,null,386]],["pod-constraint-1","追问",[1171,null,414],[806,null,378]],["pod-constraint-2","追问",[1572,null,412],[652,null,376]],["pod-constraint-3","追问",[1080,null,414],[768,null,378]],["pod-constraint-4","追问",[1921,null,416],[794,null,380]],["pod-constraint-5","追问",[1533,null,413],[682,null,377]],["pod-constraint-6","追问",[1394,null,413],[668,null,377]]];
+const el=id=>document.getElementById(id);
+function render(){
+  const k=el('measure').selectedIndex,g=el('group').value;
+  const pairs=rows.filter(r=>(g==='全部'||g===r[1])&&r[2][k]!=null).map(r=>[r[0],r[2][k],r[3][k]]);
+  const list=pairs.filter(([,a,b])=>!el('slow').checked||b>a);
+  const max=Math.max(1,...pairs.flatMap(r=>r.slice(1)));
+  const stats=i=>{
+    const v=list.map(r=>r[i]).sort((a,b)=>a-b);
+    return k===2?v.reduce((a,b)=>a+b,0):v[Math.ceil(v.length*.5)-1]+' / '+v[Math.ceil(v.length*.95)-1];
+  };
+  el('note').textContent=list.length?list.length+' 题 · '+(k===2?'合计':'P50 / P95')+'　'+stats(1)+' → '+stats(2):'此范围内没有对应数据';
+  const body=document.querySelector('tbody');body.replaceChildren();
+  for(const [name,a,b] of list){
+    const row=body.insertRow();
+    for(const value of [name,a,b,(b>a?'+':'')+(b-a)])row.insertCell().textContent=value;
+    if(b>a)row.cells[3].className='bad';
+    const bar=row.insertCell();
+    for(const n of [a,b]){const line=document.createElement('i');line.style.width=(100*n/max)+'%';bar.append(line)}
+  }
+}
+document.addEventListener('change',render);render();
+</script></html>

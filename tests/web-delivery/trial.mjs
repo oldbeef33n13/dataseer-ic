@@ -15,6 +15,7 @@ export function apply(ctx){
   const home=realpathSync(process.env.DSH_HOME);
   assert.equal(home,process.env.IC_WEB_TRIAL);
   const scale=process.env.IC_WEB_SCALE==='1';
+  const fast=scale&&process.env.IC_WEB_VERIFIED==='1';
   const live=process.env.IC_WEB_PAID==='1';
   const log=item=>appendFileSync(join(home,'metrics.jsonl'),JSON.stringify(item)+'\n');
   const registry=createDomainRegistry();
@@ -48,9 +49,9 @@ export function apply(ctx){
     yield {type:'finish',reason:{kind:tools.length?'tool-calls':'stop'}};
   },{prepend:true});
   const host=installDomainTool(ctx,s=>agent&&s===agent.session?connection:undefined);
-  installWebDelivery(ctx,host,id=>agent?.session.id===id?{scope,labels:{
+  installWebDelivery(ctx,host,id=>agent?.session.id===id?{scope,completion:fast?'verified':'model',labels:{
     row:'行号',cluster_id:'集群',day:'日期',hits:'命中',total:'分母',unknown:'未知',misses:'未命中',share:'占比',vm_id:'虚机',hit:'命中',cpu:'CPU 日均 (%)',hot:'CPU 超限',samples:'采样数',peak:'最高丢包率 (比值)',bad:'丢包超限',observed:'观测数'
-  }}:undefined);
+  }}:undefined,fast?sample=>log({sample}):undefined);
   async function start(){
     if(live){
       const {DeepSeekAdapter,resolveAdapterOptions}=await load('dsh-llm-deepseek');
