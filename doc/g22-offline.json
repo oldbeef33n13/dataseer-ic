@@ -1,0 +1,154 @@
+{
+  "before": {
+    "requests": 100,
+    "result": {
+      "vm": {
+        "questions": 40,
+        "passed": 40,
+        "fallback": 0,
+        "tableMs": {
+          "count": 40,
+          "p50": 1580,
+          "p95": 3783
+        },
+        "completedMs": {
+          "count": 40,
+          "p50": 2546,
+          "p95": 5829
+        }
+      },
+      "pod": {
+        "questions": 40,
+        "passed": 40,
+        "fallback": 0,
+        "tableMs": {
+          "count": 40,
+          "p50": 1829,
+          "p95": 4020
+        },
+        "completedMs": {
+          "count": 40,
+          "p50": 1862,
+          "p95": 4084
+        }
+      },
+      "combined": {
+        "questions": 80,
+        "passed": 80,
+        "fallback": 0,
+        "tableMs": {
+          "count": 80,
+          "p50": 1747,
+          "p95": 3902
+        },
+        "completedMs": {
+          "count": 80,
+          "p50": 2170,
+          "p95": 5716
+        }
+      },
+      "ask": {
+        "questions": 20,
+        "passed": 20,
+        "fallback": 0,
+        "completedMs": {
+          "count": 20,
+          "p50": 1241,
+          "p95": 2731
+        }
+      }
+    },
+    "revisit": {
+      "ok": true,
+      "ms": 1889
+    },
+    "end": {
+      "elements": 23822,
+      "rows": 1400,
+      "cards": 80,
+      "retained": 64961572,
+      "heapUsed": 78218772
+    },
+    "host": {
+      "rss": 315359232,
+      "heapUsed": 95010632,
+      "external": 32270729
+    }
+  },
+  "after": {
+    "requests": 100,
+    "result": {
+      "vm": {
+        "questions": 40,
+        "passed": 40,
+        "fallback": 0,
+        "tableMs": {
+          "count": 40,
+          "p50": 628,
+          "p95": 1420
+        },
+        "completedMs": {
+          "count": 40,
+          "p50": 1028,
+          "p95": 2317
+        }
+      },
+      "pod": {
+        "questions": 40,
+        "passed": 40,
+        "fallback": 0,
+        "tableMs": {
+          "count": 40,
+          "p50": 749,
+          "p95": 1966
+        },
+        "completedMs": {
+          "count": 40,
+          "p50": 799,
+          "p95": 1999
+        }
+      },
+      "combined": {
+        "questions": 80,
+        "passed": 80,
+        "fallback": 0,
+        "tableMs": {
+          "count": 80,
+          "p50": 719,
+          "p95": 1785
+        },
+        "completedMs": {
+          "count": 80,
+          "p50": 946,
+          "p95": 2253
+        }
+      },
+      "ask": {
+        "questions": 20,
+        "passed": 20,
+        "fallback": 0,
+        "completedMs": {
+          "count": 20,
+          "p50": 498,
+          "p95": 990
+        }
+      }
+    },
+    "revisit": {
+      "ok": true,
+      "ms": 905
+    },
+    "end": {
+      "elements": 7989,
+      "rows": 21,
+      "cards": 80,
+      "retained": 61559416,
+      "heapUsed": 71973940
+    },
+    "host": {
+      "rss": 313663488,
+      "heapUsed": 92349768,
+      "external": 32267820
+    }
+  }
+}

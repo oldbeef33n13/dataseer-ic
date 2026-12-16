@@ -430,6 +430,16 @@
     "limit": "并行仅用于明确契约的核验交付。浏览器双帧估计可见时间，自动审批不代表人工等待"
   },
   {
+    "id": "G22",
+    "layers": "1+N+X",
+    "title": "长会话稳定性与交互性能",
+    "source": "vendors/dari/packages/dsh/dsh-plugin-dari-client/src/client.ts",
+    "doc": "doc/g22-long-session.md",
+    "suite": "domains",
+    "test": "tests/web-delivery.test.mjs",
+    "limit": "只回收离屏已核验表格节点，历史证据仍保留。单会话 100 轮不覆盖多用户并发"
+  },
+  {
     "id": "考官",
     "layers": "1+N",
     "title": "独立考官服务",

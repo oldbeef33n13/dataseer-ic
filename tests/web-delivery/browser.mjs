@@ -137,8 +137,14 @@ try{
   await question.waitFor();
   assert.equal(await cards.count(),2);
   assert.equal(await page.locator('[data-verified-summary]').count(),2);
-  assert.equal(await cards.first().locator('tr[data-point="6"]').getByText('查看明细').count(),1);
-  assert.equal(await cards.last().locator('tr[data-point="13"]').getByText('查看明细').count(),1);
+  // A restored history grid may be parked until its card approaches the viewport.
+  for(const [card,point] of [[cards.first(),6],[cards.last(),13]]){
+    await card.scrollIntoViewIfNeeded();
+    const drill=card.locator('tr[data-point="'+point+'"]').getByText('查看明细');
+    await drill.waitFor();
+    assert.equal(await drill.count(),1);
+    assert.doesNotMatch(await card.innerText(),/"status":"bad"|"ref":/);
+  }
   assert.doesNotMatch(await page.locator('body').innerText(),/"status":"bad"|"ref":/);
   assert.deepEqual(errors,[]);
   if(paid)assert.ok(stats.every(s=>s.requests>0&&s.tokens>0));

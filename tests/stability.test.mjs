@@ -1,3 +1,6 @@
+import {longCases} from './stability/coverage.mjs';
+import {analyze} from './stability/long-session.mjs';
+import {readFileSync} from 'node:fs';
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {createDomainRegistry} from '../vendors/dari/packages/dari-model/src/domain-runtime.ts';
@@ -100,5 +103,36 @@ test('new N and X reuse existing compiler, typed evidence and drill with no doma
     assert.deepEqual(r.table,[[0,'north','1970-01-01',1,3,1,1,1/3]]);
     const d=c.invoke({action:'drill',goal:r.goal,row:0,ref:r.ref},session);
     assert.deepEqual(Object.fromEntries(d.members.map(m=>[m.gateway,m.hit])),{one:1,two:0,three:null});
+  }
+});
+
+test('long conversation preserves question order across four comparable blocks',()=>{
+  assert.equal(longCases.length,100);
+  assert.equal(new Set(longCases.map(q=>q.id)).size,100);
+  assert.equal(new Set(longCases.filter(q=>q.expected==='ask').map(q=>q.text)).size,16);
+  for(let offset=0;offset<100;offset+=25){
+    const block=longCases.slice(offset,offset+25);
+    assert.deepEqual(block.filter(q=>q.expected==='answer').map(q=>q.text),
+      webCases.filter(q=>q.expected==='answer').map(q=>q.text));
+    assert.deepEqual(block.map(q=>q.expected==='ask'),block.map((_,i)=>i%5===4));
+  }
+});
+
+test('long session verification rejects missing evidence, reordering and cost drift',()=>{
+  const read=()=>JSON.parse(readFileSync(new URL('../doc/g22-before.json',import.meta.url)));
+  assert.equal(analyze(read()).requests,100);
+  for(const change of [
+    r=>r.stats.reverse(),
+    r=>delete r.stats[49].memory.retained,
+    r=>r.stats[74].memory.cards--,
+    r=>r.stats[4].browser.approvals=1,
+    r=>r.calls[3].sample.stages.detailRead=-1,
+    r=>r.calls[3].sample.calls++,
+    r=>r.total++,
+    r=>r.revisit.ok=false,
+  ]){
+    const run=read();
+    change(run);
+    assert.throws(()=>analyze(run),assert.AssertionError);
   }
 });

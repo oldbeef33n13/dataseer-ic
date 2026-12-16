@@ -7,16 +7,16 @@ import {challenges} from './coverage.mjs';
 
 const cases=[...webCases,...challenges];
 const round=n=>Math.round(100*n)/100;
-export function checkRun(r,parallel){
+export function checkRun(r,parallel,bank=cases){
   assert.deepEqual(r.errors,[]);
-  assert.equal(r.stats.length,cases.length);
-  assert.equal(r.requests,cases.length);
+  assert.equal(r.stats.length,bank.length);
+  assert.equal(r.requests,bank.length);
   const samples=r.calls.flatMap(c=>c.sample??[]);
   const costs=r.calls.flatMap(c=>c.usage??[]);
-  assert.equal(samples.length,cases.length);
-  assert.equal(costs.length,cases.length);
-  assert.deepEqual(r.calls.flatMap(c=>c.action??[]),cases.map(()=>'answer'));
-  const rows=cases.map(({id,target,expected,domain},i)=>{
+  assert.equal(samples.length,bank.length);
+  assert.equal(costs.length,bank.length);
+  assert.deepEqual(r.calls.flatMap(c=>c.action??[]),bank.map(()=>'answer'));
+  const rows=bank.map(({id,target,expected,domain},i)=>{
     const s=r.stats[i],m=s.browser,sample=samples[i],t=sample.stages;
     assert.deepEqual([s.id,s.domain,s.expected,s.ok],[id,domain,expected,true]);
     assert.equal(sample.calls,1);

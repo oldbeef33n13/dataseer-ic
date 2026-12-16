@@ -22,6 +22,23 @@ const frames=()=>page.evaluate(()=>new Promise(done=>requestAnimationFrame(()=>r
 const clock=()=>page.evaluate(()=>Math.round(performance.now()));
 const trace=()=>readFileSync(join(home,'metrics.jsonl'),'utf8').trim().split('\n').map(JSON.parse);
 const stats=[];
+const long=process.env.IC_WEB_LONG==='1';
+const probe=long?await page.context().newCDPSession(page):undefined;
+let initial,revisit,firstId;
+const delivered=new Set();
+async function memory(checkpoint){
+  const {usedSize}=await probe.send('Runtime.getHeapUsage');
+  const out=await page.evaluate(()=>({
+    elements:document.getElementsByTagName('*').length,
+    rows:document.querySelectorAll('[data-dari-delivery] tbody tr').length,
+    cards:document.querySelectorAll('[data-dari-delivery]').length,
+  }));
+  if(checkpoint){
+    await probe.send('HeapProfiler.collectGarbage');
+    out.retained=(await probe.send('Runtime.getHeapUsage')).usedSize;
+  }
+  return {...out,heapUsed:usedSize};
+}
 import {trialCases as webCases} from './coverage.mjs';
 import {distribution,checkTable} from './metrics.mjs';
 import {watchTurn} from './timeline.mjs';
@@ -41,7 +58,7 @@ const summary=()=>{
   }
   const calls=trace();
   const input=usage(calls,'inputTokens'),cache=usage(calls,'cacheReadTokens');
-  return {result,requests:calls.filter(e=>e.action).length,input,cache,output:usage(calls,'outputTokens'),
+  return {initial,revisit,result,requests:calls.filter(e=>e.action).length,input,cache,output:usage(calls,'outputTokens'),
     total:usage(calls,'totalTokens'),cachedFraction:cache+input?cache/(cache+input):null,errors,stats,calls};
 };
 async function run(q){
@@ -73,6 +90,12 @@ async function run(q){
         return one&&one.dataset.dariDelivery!==id&&one.querySelector('tbody tr');
       },old);
       item.tableMs=await frames()-start;
+      if(long){
+        const key=await card.getAttribute('data-dari-delivery');
+        assert.ok(key&&!delivered.has(key));
+        delivered.add(key);
+        firstId??=key;
+      }
       const rows=card.locator('tbody tr');
       const values=await rows.evaluateAll(all=>all.map(tr=>[...tr.cells].map(c=>c.innerText)));
       if(q.target){
@@ -140,6 +163,7 @@ async function run(q){
     const actions=trace().slice(before).filter(r=>r.action).map(r=>r.action);
     assert.deepEqual(actions,fast?['answer']:q.target?['answer','drill','final']:q.expected==='ask'?['answer']:['answer','final']);
     if(paid)assert.equal(trace().slice(before).filter(r=>r.usage).length,actions.length);
+    if(long)item.memory=await memory((stats.length+1)%25===0);
     item.ok=true;
   }catch(e){
     item.error=phase+' '+e.name;
@@ -164,8 +188,31 @@ try{
   await heading.click();
   await page.getByText('虚机运维 · 合成快照').waitFor();
   assert.equal(trace().length,1);
+  if(long)initial=await memory(true);
   for(const q of webCases)if(!await run(q))break;
   assert.equal(stats.length,webCases.length);
+  if(long){
+    assert.equal(delivered.size,80);
+    const prior=trace().length;
+    const card=cards.first();
+    const start=await clock();
+    await card.scrollIntoViewIfNeeded();
+    assert.equal(await card.getAttribute('data-dari-delivery'),firstId);
+    const drill=card.getByText('查看明细',{exact:true});
+    await drill.waitFor();
+    const rows=card.locator('tbody tr');
+    const values=await rows.evaluateAll(all=>all.map(tr=>[...tr.cells].map(c=>c.innerText)));
+    checkTable('vm',values.map(row=>[...row.slice(1,3),...row.slice(3,6).map(Number),parseFloat(row[7])]));
+    await drill.click();
+    const back=card.getByText('返回统计',{exact:true});
+    await back.waitFor();
+    const data=await rows.evaluateAll(all=>all.map(tr=>[...tr.cells].map(c=>c.innerText)));
+    assert.deepEqual(Object.fromEntries(data.map(r=>[r[2],r.at(-1)==='未知'?null:Number(r.at(-1))])),fixture('original').members);
+    await back.click();await drill.waitFor();
+    assert.equal(trace().length,prior);
+    revisit={ok:true,ms:await frames()-start};
+    writeFileSync(output,JSON.stringify(summary(),null,2)+'\n');
+  }
   assert.deepEqual(errors,[]);
   console.log(summary().result);
 }finally{await browser.close()}

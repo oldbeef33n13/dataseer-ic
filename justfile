@@ -707,3 +707,10 @@ check-first-table:
 
 first-table-report output: check-first-table
     node tests/stability/performance-report.mjs {{quote(output)}} --first-table
+
+# G22 两组连续 100 轮的本地复核与逐轮对照
+check-long-session:
+    node tests/stability/long-session.mjs
+
+long-session-report output: check-long-session
+    node tests/stability/long-report.mjs {{quote(output)}}

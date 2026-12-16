@@ -179,3 +179,18 @@ test('abort ends a parallel wait even if the approval provider never settles',as
   assert.deepEqual(h.frames(),[]);
   assert.equal(events[0].outcome,'aborted');
 });
+
+test('long session reads only the current user tail and never crosses turn/start',async t=>{
+  const h=await web(t,'original',{parallel:true,completion:'verified'});
+  const history=Array.from({length:10000},()=>({type:'user/message',data:{source:{kind:'push-to-user'}}}));
+  h.events.unshift(...history);
+  let reads=0;
+  Object.defineProperty(h.session,'seq',{get:()=>h.events.length});
+  h.session.eventAt=i=>{assert.ok(i>=history.length);reads++;return h.events[i]};
+  h.session.snapshotEvents=()=>{throw Error('unexpected history copy')};
+  await h.run();
+  assert.equal(h.frames().at(-1).kind,'final');
+  assert.ok(reads>0&&reads<250);
+  h.session.append('turn/start',{turn:2});
+  assert.deepEqual(await h.run(),['legacy']);
+});

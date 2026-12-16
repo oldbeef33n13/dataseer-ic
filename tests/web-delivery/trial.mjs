@@ -14,6 +14,11 @@ export const inject=['sessionController','agents','tools','workspaceRegistry','l
 export function apply(ctx){
   const home=realpathSync(process.env.DSH_HOME);
   assert.equal(home,process.env.IC_WEB_TRIAL);
+  const long=process.env.IC_WEB_LONG==='1';
+  function memory(){
+    const {rss,heapUsed,external}=process.memoryUsage();
+    return long?{hostMemory:{rss,heapUsed,external}}:{};
+  }
   const scale=process.env.IC_WEB_SCALE==='1';
   const fast=scale&&process.env.IC_WEB_VERIFIED==='1';
   const live=process.env.IC_WEB_PAID==='1';
@@ -32,7 +37,11 @@ export function apply(ctx){
     const text=messages[0].content[0].text;
     const bank=scale?webCases.map(q=>q.text):['original','migration','clarify'].map(n=>fixture(n).question);
     assert.ok(bank.some(q=>q.replace(/\s/g,'')===text.replace(/\s/g,'')));
-    assert.ok(++count<=(scale?60+webCases.length-24:12));
+    if(long){
+      assert.equal(opts.sessionId,agent.session.id);
+      assert.equal(text.replace(/\s/g,''),bank[count]?.replace(/\s/g,''));
+    }
+    assert.ok(++count<=(long?100:scale?60+webCases.length-24:12));
     const action=tools[0]?.parameters.properties.action.enum[0]??'final';
     log({action});
     if(live){
@@ -51,7 +60,7 @@ export function apply(ctx){
   const host=installDomainTool(ctx,s=>agent&&s===agent.session?connection:undefined);
   installWebDelivery(ctx,host,id=>agent?.session.id===id?{scope,parallelApproval:process.env.IC_WEB_PARALLEL==='1',completion:fast?'verified':'model',labels:{
     row:'行号',cluster_id:'集群',day:'日期',hits:'命中',total:'分母',unknown:'未知',misses:'未命中',share:'占比',vm_id:'虚机',hit:'命中',cpu:'CPU 日均 (%)',hot:'CPU 超限',samples:'采样数',peak:'最高丢包率 (比值)',bad:'丢包超限',observed:'观测数'
-  }}:undefined,fast?sample=>log({sample}):undefined);
+  }}:undefined,fast?sample=>log({sample,...memory()}):undefined);
   async function start(){
     if(live){
       const {DeepSeekAdapter,resolveAdapterOptions}=await load('dsh-llm-deepseek');
@@ -72,7 +81,7 @@ export function apply(ctx){
     agent=ctx.agents.get(sessionId);
     agent.session.append("user/message",{role:"user",id:randomUUID(),source:{kind:"push-to-user",label:"DataSeer"},content:[{type:"text",text:"虚机运维 · 合成快照"}]},{surfaceOp:"append"});
     await ctx.sessionController.rename({sessionId,title:'虚机运维验收'});
-    log({ready:true});
+    log({ready:true,...memory()});
   }
   ctx.effect(()=>{
     const stop=ctx.get('appReady').onReady(()=>{void start().catch(e=>log({failed:e.code??e.name}))});
