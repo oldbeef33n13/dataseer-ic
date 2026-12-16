@@ -520,7 +520,7 @@ semantic-report output="semantic-report.html":
     node scripts/semantic-report.mjs {{quote(output)}}
 
 test-domains:
-    node --test tests/domain-runtime.test.mjs tests/evidence-binding.test.mjs tests/verified-answer.test.mjs
+    node --test tests/domain-runtime.test.mjs tests/evidence-binding.test.mjs tests/verified-answer.test.mjs tests/web-delivery.test.mjs
 
 test-cloudops:
     TELORA_BIN="$PWD/vendors/telora/target/release/telora" just --justfile vendors/lab-ontology/justfile build-cloudops
@@ -672,3 +672,9 @@ test-delivery-pairs-live:
 
 test-delivery-browser output:
     IC_DELIVERY_DEMO={{quote(output)}} node tests/answer-dsh.mjs --delivery
+
+web-delivery-trial port:
+    bash tests/web-delivery/serve.sh {{quote(port)}}
+
+test-web-delivery port:
+    node tests/web-delivery/browser.mjs {{quote(port)}}

@@ -1,0 +1,3 @@
+- insert:
+    - id: ic-delivery-trial
+      name: ./trial.mjs

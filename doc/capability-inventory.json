@@ -380,6 +380,16 @@
     "limit": "需宿主接入。模型下钻限扩展定义的最新日唯一目标，未启用时沿用 G15"
   },
   {
+    "id": "G17",
+    "layers": "1+N+X",
+    "title": "DSH 正式网页核验表、明细、证据定位和追问",
+    "source": "vendors/dari/packages/dsh/dsh-plugin-dari/src/web-delivery.ts",
+    "doc": "doc/g17-web.md",
+    "suite": "domains",
+    "test": "tests/web-delivery.test.mjs",
+    "limit": "授权会话显式启用，明细与当前结果绑定，追问需用户确认，生产数据与部署未切换"
+  },
+  {
     "id": "考官",
     "layers": "1+N",
     "title": "独立考官服务",

@@ -1,0 +1,140 @@
+{
+  "stats": [
+    {
+      "name": "original",
+      "askTable": 880,
+      "allowTable": 974,
+      "table": 998,
+      "askDetail": 1821,
+      "allowDetail": 1886,
+      "detail": 1915,
+      "summary": 2249,
+      "fallback": false,
+      "openMs": 78,
+      "returnMs": 95,
+      "locateMs": 99,
+      "draftMs": 82,
+      "requests": 3,
+      "tokens": 1633
+    },
+    {
+      "name": "migration",
+      "askTable": 344,
+      "allowTable": 407,
+      "table": 446,
+      "askDetail": 1247,
+      "allowDetail": 1325,
+      "detail": 1345,
+      "summary": 1662,
+      "fallback": false,
+      "openMs": 80,
+      "returnMs": 76,
+      "locateMs": 82,
+      "requests": 3,
+      "tokens": 1570
+    },
+    {
+      "name": "clarify",
+      "question": 907,
+      "requests": 1,
+      "tokens": 458
+    }
+  ],
+  "history": true,
+  "trace": [
+    {
+      "ready": true
+    },
+    {
+      "action": "answer"
+    },
+    {
+      "usage": {
+        "inputTokens": 166,
+        "outputTokens": 50,
+        "cacheReadTokens": 256,
+        "cacheWriteTokens": 0,
+        "totalTokens": 472
+      },
+      "ms": 330
+    },
+    {
+      "action": "drill"
+    },
+    {
+      "usage": {
+        "inputTokens": 322,
+        "outputTokens": 113,
+        "cacheReadTokens": 256,
+        "cacheWriteTokens": 0,
+        "totalTokens": 691
+      },
+      "ms": 486
+    },
+    {
+      "action": "final"
+    },
+    {
+      "usage": {
+        "inputTokens": 434,
+        "outputTokens": 36,
+        "cacheReadTokens": 0,
+        "cacheWriteTokens": 0,
+        "totalTokens": 470
+      },
+      "ms": 283
+    },
+    {
+      "action": "answer"
+    },
+    {
+      "usage": {
+        "inputTokens": 286,
+        "outputTokens": 39,
+        "cacheReadTokens": 128,
+        "cacheWriteTokens": 0,
+        "totalTokens": 453
+      },
+      "ms": 283
+    },
+    {
+      "action": "drill"
+    },
+    {
+      "usage": {
+        "inputTokens": 302,
+        "outputTokens": 112,
+        "cacheReadTokens": 256,
+        "cacheWriteTokens": 0,
+        "totalTokens": 670
+      },
+      "ms": 418
+    },
+    {
+      "action": "final"
+    },
+    {
+      "usage": {
+        "inputTokens": 412,
+        "outputTokens": 35,
+        "cacheReadTokens": 0,
+        "cacheWriteTokens": 0,
+        "totalTokens": 447
+      },
+      "ms": 263
+    },
+    {
+      "action": "answer"
+    },
+    {
+      "usage": {
+        "inputTokens": 163,
+        "outputTokens": 39,
+        "cacheReadTokens": 256,
+        "cacheWriteTokens": 0,
+        "totalTokens": 458
+      },
+      "ms": 607
+    }
+  ]
+}
