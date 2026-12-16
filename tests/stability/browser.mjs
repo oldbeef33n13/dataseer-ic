@@ -22,7 +22,7 @@ const frames=()=>page.evaluate(()=>new Promise(done=>requestAnimationFrame(()=>r
 const clock=()=>page.evaluate(()=>Math.round(performance.now()));
 const trace=()=>readFileSync(join(home,'metrics.jsonl'),'utf8').trim().split('\n').map(JSON.parse);
 const stats=[];
-import {webCases} from './corpus.mjs';
+import {trialCases as webCases} from './coverage.mjs';
 import {distribution,checkTable} from './metrics.mjs';
 const paid=process.env.IC_WEB_PAID==='1';
 const output=join(home,'stability.json');
@@ -133,7 +133,7 @@ try{
   await page.getByText('虚机运维 · 合成快照').waitFor();
   assert.equal(trace().length,1);
   for(const q of webCases)if(!await run(q))break;
-  assert.equal(stats.length,24);
+  assert.equal(stats.length,webCases.length);
   assert.deepEqual(errors,[]);
   console.log(summary().result);
 }finally{await browser.close()}

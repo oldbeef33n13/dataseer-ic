@@ -397,7 +397,17 @@
     "doc": "doc/g18-stability.md",
     "suite": "domains",
     "test": "tests/stability.test.mjs",
-    "limit": "声明范围内通过。新增约束探针需单独运行 check-stability-constraints，目前未通过，不可据此扩大上线"
+    "limit": "声明范围内通过。新增约束探针需单独运行 check-stability-constraints，G19 已纳入严格检查"
+  },
+  {
+    "id": "G19",
+    "layers": "1+N+X",
+    "title": "用户意图完整性与约束覆盖验证",
+    "source": "vendors/dari/packages/dari-model/src/request-coverage.ts",
+    "doc": "doc/g19-coverage.md",
+    "suite": "domains",
+    "test": "tests/request-coverage.test.mjs",
+    "limit": "仅声明的契约与补答，未覆盖片段需用户重述，未启用生产灰度"
   },
   {
     "id": "考官",

@@ -71,4 +71,4 @@ for(const factor of [1,10,100]){
 }
 console.log(JSON.stringify({vm:distribution(timings.vm),pod:distribution(timings.pod),scale,probes},null,2));
 
-if(process.argv.includes('--strict')&&probes.some(p=>!['ask','outside'].includes(p.result)))process.exitCode=1;
+if(process.argv.includes('--strict')&&probes.some(p=>p.result!=='ask'))process.exitCode=1;

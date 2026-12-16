@@ -8,7 +8,7 @@ import {cloudPublication} from '../../scripts/cloudops.mjs';
 import {synthetic,end} from '../../vendors/lab-ontology/cloudops_model/snapshot.mjs';
 import scope from '../../examples/extensions/cloudops-delivery.json' with {type:'json'};
 import {fixture} from '../answer-pairs.mjs';
-import {webCases} from '../stability/corpus.mjs';
+import {trialCases as webCases} from '../stability/coverage.mjs';
 import {register} from '../stability/domains.mjs';
 export const inject=['sessionController','agents','tools','workspaceRegistry','llm'];
 export function apply(ctx){
@@ -31,7 +31,7 @@ export function apply(ctx){
     const text=messages[0].content[0].text;
     const bank=scale?webCases.map(q=>q.text):['original','migration','clarify'].map(n=>fixture(n).question);
     assert.ok(bank.some(q=>q.replace(/\s/g,'')===text.replace(/\s/g,'')));
-    assert.ok(++count<=(scale?60:12));
+    assert.ok(++count<=(scale?60+webCases.length-24:12));
     const action=tools[0]?.parameters.properties.action.enum[0]??'final';
     log({action});
     if(live){

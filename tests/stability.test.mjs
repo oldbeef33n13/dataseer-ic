@@ -65,7 +65,7 @@ test('clarification, correction, domain switching and stale references in one se
   user('改成仅正常算在线');assert.equal(resolve().expectedIntent.online,'normal');
   ask('pod-12');assert.match(resolve().question,/80%/);
   user('改为超过80%');assert.equal(c.prepareAnswer(session).finish().domain,'kubernetes');
-  user('换成上个月');assert.equal(resolve(),undefined);
+  user('换成上个月');assert.match(resolve().question,/无法确认/);
   ask('vm-02');assert.equal(resolve().expectedPlan.domain,'cloudops');
 });
 test('X aliases affect only the granted session, independently of the base publication',async t=>{

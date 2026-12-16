@@ -108,6 +108,7 @@ export async function prepare(root){
     assert.equal((await plan(omitted)).code,'INTENT_MISMATCH');
     // No IC terms or fixed choice names in the generic interpreter.
     const demo=compileRequest({id:'travel',version:'1',terms:{topic:['距离'],unit:['公里'],detail:['路段']},
+      coverage:{syntax:['的'],follow:['仅看'],links:{topic:'distance',unit:'unit',detail:'detail'}},
       allOf:['topic'],slots:{units:{choices:['unit'],required:true,question:'单位？'}},actions:['展开'],
       roles:['detail'],skip:['历史'],block:['预计'],conflict:'范围？',retry:['继续'],prefixes:['改为']});
     const log=['距离，展开路段','公里'].map(text=>({type:'user/message',data:{source:{kind:'user',rpcId:text},content:[{type:'text',text}]}}));

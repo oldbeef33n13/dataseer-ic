@@ -31,7 +31,40 @@
       "limit":{"choices":["limit"],"required":true,"question":"内存日均是否超过 90%？"}
     },
     "actions":["下钻"],"roles":["members"],"retry":["继续"],"prefixes":["改为"],
-    "skip":["历史趋势"],"block":["或者","低于"],"conflict":"请确认是否需要同时满足两个条件。","output":{"goals":["risk"]}
+    "skip":["历史趋势"],"block":["或者","低于"],"conflict":"请确认是否需要同时满足两个条件。","output":{"goals":["risk"]},
+    "coverage": {
+      "follow": [
+        "改为",
+        "改成",
+        "换成",
+        "只统计",
+        "仅统计",
+        "排除",
+        "只包含",
+        "忽略",
+        "另外",
+        "还要",
+        "只看",
+        "按",
+        "不要",
+        "仅看"
+      ],
+      "syntax": [
+        "各",
+        "且有",
+        "的"
+      ],
+      "links": {
+        "subject": "subject:gateway",
+        "metric": "measure:load_day",
+        "evidence": "measure:link_day",
+        "ratio": "goal:risk",
+        "group": "group:site",
+        "period": "window:86400",
+        "limit": "measure:load_day",
+        "members": "members:risk_members"
+      }
+    }
   },
   "evidenceBinding":{
     "group":["site","day"],"subject":"gateway","members":"risk_members","base":"load_day","witness":"lost_link","seconds":86400,

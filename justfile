@@ -520,7 +520,7 @@ semantic-report output="semantic-report.html":
     node scripts/semantic-report.mjs {{quote(output)}}
 
 test-domains:
-    node --test tests/domain-runtime.test.mjs tests/evidence-binding.test.mjs tests/verified-answer.test.mjs tests/web-delivery.test.mjs tests/stability.test.mjs
+    node --test tests/domain-runtime.test.mjs tests/evidence-binding.test.mjs tests/verified-answer.test.mjs tests/web-delivery.test.mjs tests/stability.test.mjs tests/request-coverage.test.mjs
 
 test-cloudops:
     TELORA_BIN="$PWD/vendors/telora/target/release/telora" just --justfile vendors/lab-ontology/justfile build-cloudops
