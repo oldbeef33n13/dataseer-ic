@@ -1,0 +1,1755 @@
+{
+  "requests": 75,
+  "tokens": 100004,
+  "result": {
+    "totals": {
+      "G15": {
+        "count": 4,
+        "correct": 3,
+        "fallback": 0,
+        "turns": 11,
+        "tokens": 19996,
+        "ms": 11142,
+        "medianMs": 2103.5,
+        "firstTableMs": [
+          5613,
+          2108,
+          2099
+        ],
+        "toolMs": 28.8,
+        "inputTokens": 3989,
+        "outputTokens": 1543,
+        "cacheReadTokens": 14464,
+        "cacheWriteTokens": 0
+      },
+      "G16": {
+        "count": 4,
+        "correct": 4,
+        "fallback": 1,
+        "turns": 11,
+        "tokens": 5462,
+        "ms": 6149,
+        "medianMs": 1616,
+        "firstTableMs": [
+          654,
+          622,
+          393
+        ],
+        "toolMs": 29.39,
+        "inputTokens": 3605,
+        "outputTokens": 577,
+        "cacheReadTokens": 1280,
+        "cacheWriteTokens": 0
+      }
+    },
+    "samples": [
+      {
+        "version": "G15",
+        "name": "original",
+        "strictJSON": true,
+        "timings": [],
+        "firstTableMs": 5613,
+        "fallback": false,
+        "elapsed": 5613,
+        "approvals": 2,
+        "turns": 3,
+        "tokens": 5799,
+        "checks": {
+          "rows": true,
+          "members": true,
+          "summary": true,
+          "drill": true,
+          "evidence": true
+        },
+        "passed": true,
+        "actions": [
+          "answer",
+          "drill"
+        ],
+        "drillRows": [
+          6
+        ],
+        "toolMs": 14.41,
+        "model": "deepseek-flash",
+        "question": "最近七个完整日，按集群逐日统计 CPU 日均超过 80% 且有网卡日丢包率超过 1% 的虚机占比。按采样时归属，有有效 CPU 的虚机作分母，缺网卡证据单列未知。请下钻末日 A 集群，列出各虚机命中情况，总结末日 A、B 两个集群。",
+        "usage": [
+          {
+            "inputTokens": 215,
+            "outputTokens": 39,
+            "cacheReadTokens": 1024,
+            "cacheWriteTokens": 0,
+            "totalTokens": 1278,
+            "ms": 651
+          },
+          {
+            "inputTokens": 725,
+            "outputTokens": 111,
+            "cacheReadTokens": 1152,
+            "cacheWriteTokens": 0,
+            "totalTokens": 1988,
+            "ms": 713
+          },
+          {
+            "inputTokens": 278,
+            "outputTokens": 335,
+            "cacheReadTokens": 1920,
+            "cacheWriteTokens": 0,
+            "totalTokens": 2533,
+            "ms": 4234
+          }
+        ],
+        "text": "{\"rows\":[[\"A\",\"2026-12-08\",0,3,1,0.00],[\"A\",\"2026-12-09\",0,3,1,0.00],[\"A\",\"2026-12-10\",0,3,1,0.00],[\"A\",\"2026-12-11\",0,3,1,0.00],[\"A\",\"2026-12-12\",0,3,1,0.00],[\"A\",\"2026-12-13\",0,3,1,0.00],[\"A\",\"2026-12-14\",1,3,1,33.33],[\"B\",\"2026-12-08\",0,1,0,0.00],[\"B\",\"2026-12-09\",0,1,0,0.00],[\"B\",\"2026-12-10\",0,1,0,0.00],[\"B\",\"2026-12-11\",0,1,0,0.00],[\"B\",\"2026-12-12\",0,1,0,0.00],[\"B\",\"2026-12-13\",0,1,0,0.00],[\"B\",\"2026-12-14\",0,2,0,0.00]],\"members\":{\"x\":1,\"y\":0,\"z\":null},\"summary\":\"末日 A 集群 1/3，未知 1；B 集群 0/2，未知 0；未知计入分母、不计入分子。\"}",
+        "scopedPass": true
+      },
+      {
+        "version": "G16",
+        "name": "original",
+        "strictJSON": true,
+        "timings": [
+          {
+            "kind": "table",
+            "ms": 654
+          },
+          {
+            "kind": "detail",
+            "ms": 1386
+          },
+          {
+            "kind": "final",
+            "ms": 1931
+          }
+        ],
+        "firstTableMs": 654,
+        "detailStatus": "verified",
+        "fallback": false,
+        "elapsed": 1931,
+        "approvals": 2,
+        "turns": 3,
+        "tokens": 1618,
+        "checks": {
+          "rows": true,
+          "members": true,
+          "drill": true,
+          "summary": true,
+          "evidence": true
+        },
+        "passed": true,
+        "actions": [
+          "answer",
+          "drill"
+        ],
+        "drillRows": [
+          6
+        ],
+        "toolMs": 13.16,
+        "model": "deepseek-flash",
+        "question": "最近七个完整日，按集群逐日统计 CPU 日均超过 80% 且有网卡日丢包率超过 1% 的虚机占比。按采样时归属，有有效 CPU 的虚机作分母，缺网卡证据单列未知。请下钻末日 A 集群，列出各虚机命中情况，总结末日 A、B 两个集群。",
+        "usage": [
+          {
+            "inputTokens": 422,
+            "outputTokens": 49,
+            "cacheReadTokens": 0,
+            "cacheWriteTokens": 0,
+            "totalTokens": 471,
+            "ms": 645
+          },
+          {
+            "inputTokens": 447,
+            "outputTokens": 111,
+            "cacheReadTokens": 128,
+            "cacheWriteTokens": 0,
+            "totalTokens": 686,
+            "ms": 728
+          },
+          {
+            "inputTokens": 427,
+            "outputTokens": 34,
+            "cacheReadTokens": 0,
+            "cacheWriteTokens": 0,
+            "totalTokens": 461,
+            "ms": 544
+          }
+        ],
+        "text": "{\"ref\":\"20bdd937-2f55-4b6a-9810-47ffc82b14ca\",\"rows\":[6,13]}",
+        "delivered": "{\"rows\":[[\"A\",\"2026-12-08\",0,3,1,0],[\"A\",\"2026-12-09\",0,3,1,0],[\"A\",\"2026-12-10\",0,3,1,0],[\"A\",\"2026-12-11\",0,3,1,0],[\"A\",\"2026-12-12\",0,3,1,0],[\"A\",\"2026-12-13\",0,3,1,0],[\"A\",\"2026-12-14\",1,3,1,33.33],[\"B\",\"2026-12-08\",0,1,0,0],[\"B\",\"2026-12-09\",0,1,0,0],[\"B\",\"2026-12-10\",0,1,0,0],[\"B\",\"2026-12-11\",0,1,0,0],[\"B\",\"2026-12-12\",0,1,0,0],[\"B\",\"2026-12-13\",0,1,0,0],[\"B\",\"2026-12-14\",0,2,0,0]],\"members\":{\"x\":1,\"y\":0,\"z\":null},\"summary\":\"最后有记录的日期 2026-12-14。未知计入分母，不计入分子。各行独立计算。[row 6] [\\\"A\\\",\\\"2026-12-14\\\"] 1/3 = 33.3333%，分母 3 = 命中 1 + 明确未命中 1 + 未知 1。[row 13] [\\\"B\\\",\\\"2026-12-14\\\"] 0/2 = 0%，分母 2 = 命中 0 + 明确未命中 2 + 未知 0\"}",
+        "scopedPass": true
+      },
+      {
+        "version": "G16",
+        "name": "migration",
+        "strictJSON": true,
+        "timings": [
+          {
+            "kind": "table",
+            "ms": 622
+          },
+          {
+            "kind": "detail",
+            "ms": 1347
+          },
+          {
+            "kind": "final",
+            "ms": 1897
+          }
+        ],
+        "firstTableMs": 622,
+        "detailStatus": "verified",
+        "fallback": false,
+        "elapsed": 1897,
+        "approvals": 2,
+        "turns": 3,
+        "tokens": 1582,
+        "checks": {
+          "rows": true,
+          "members": true,
+          "drill": true,
+          "summary": true,
+          "evidence": true
+        },
+        "passed": true,
+        "actions": [
+          "answer",
+          "drill"
+        ],
+        "drillRows": [
+          13
+        ],
+        "toolMs": 8.35,
+        "model": "deepseek-flash",
+        "question": "最近七个完整日，按集群逐日统计 CPU 日均超过 80% 且有网卡日丢包率超过 1% 的虚机占比。按采样时归属，有有效 CPU 的虚机作分母，缺网卡证据单列未知。请下钻末日 B 集群，列出各虚机命中情况，总结末日 A、B 两个集群。",
+        "usage": [
+          {
+            "inputTokens": 166,
+            "outputTokens": 39,
+            "cacheReadTokens": 256,
+            "cacheWriteTokens": 0,
+            "totalTokens": 461,
+            "ms": 616
+          },
+          {
+            "inputTokens": 308,
+            "outputTokens": 110,
+            "cacheReadTokens": 256,
+            "cacheWriteTokens": 0,
+            "totalTokens": 674,
+            "ms": 723
+          },
+          {
+            "inputTokens": 414,
+            "outputTokens": 33,
+            "cacheReadTokens": 0,
+            "cacheWriteTokens": 0,
+            "totalTokens": 447,
+            "ms": 550
+          }
+        ],
+        "text": "{\"ref\":\"2157209d-9bb1-4c0c-965c-779c276b3205\",\"rows\":[6,13]}",
+        "delivered": "{\"rows\":[[\"A\",\"2026-12-08\",0,3,1,0],[\"A\",\"2026-12-09\",0,3,1,0],[\"A\",\"2026-12-10\",0,3,1,0],[\"A\",\"2026-12-11\",0,3,1,0],[\"A\",\"2026-12-12\",0,3,1,0],[\"A\",\"2026-12-13\",0,3,1,0],[\"A\",\"2026-12-14\",1,3,1,33.33],[\"B\",\"2026-12-08\",0,1,0,0],[\"B\",\"2026-12-09\",0,1,0,0],[\"B\",\"2026-12-10\",0,1,0,0],[\"B\",\"2026-12-11\",0,1,0,0],[\"B\",\"2026-12-12\",0,1,0,0],[\"B\",\"2026-12-13\",0,1,0,0],[\"B\",\"2026-12-14\",0,2,0,0]],\"members\":{\"low\":0,\"x\":0},\"summary\":\"最后有记录的日期 2026-12-14。未知计入分母，不计入分子。各行独立计算。[row 6] [\\\"A\\\",\\\"2026-12-14\\\"] 1/3 = 33.3333%，分母 3 = 命中 1 + 明确未命中 1 + 未知 1。[row 13] [\\\"B\\\",\\\"2026-12-14\\\"] 0/2 = 0%，分母 2 = 命中 0 + 明确未命中 2 + 未知 0\"}",
+        "scopedPass": true
+      },
+      {
+        "version": "G15",
+        "name": "migration",
+        "strictJSON": true,
+        "timings": [],
+        "firstTableMs": 2108,
+        "fallback": false,
+        "elapsed": 2108,
+        "approvals": 2,
+        "turns": 3,
+        "tokens": 5753,
+        "checks": {
+          "rows": true,
+          "members": true,
+          "summary": true,
+          "drill": true,
+          "evidence": true
+        },
+        "passed": true,
+        "actions": [
+          "answer",
+          "drill"
+        ],
+        "drillRows": [
+          13
+        ],
+        "toolMs": 6.79,
+        "model": "deepseek-flash",
+        "question": "最近七个完整日，按集群逐日统计 CPU 日均超过 80% 且有网卡日丢包率超过 1% 的虚机占比。按采样时归属，有有效 CPU 的虚机作分母，缺网卡证据单列未知。请下钻末日 B 集群，列出各虚机命中情况，总结末日 A、B 两个集群。",
+        "usage": [
+          {
+            "inputTokens": 215,
+            "outputTokens": 39,
+            "cacheReadTokens": 1024,
+            "cacheWriteTokens": 0,
+            "totalTokens": 1278,
+            "ms": 614
+          },
+          {
+            "inputTokens": 725,
+            "outputTokens": 111,
+            "cacheReadTokens": 1152,
+            "cacheWriteTokens": 0,
+            "totalTokens": 1988,
+            "ms": 522
+          },
+          {
+            "inputTokens": 226,
+            "outputTokens": 341,
+            "cacheReadTokens": 1920,
+            "cacheWriteTokens": 0,
+            "totalTokens": 2487,
+            "ms": 966
+          }
+        ],
+        "text": "{\"rows\":[[\"A\",\"2026-12-08\",0,3,1,0.00],[\"A\",\"2026-12-09\",0,3,1,0.00],[\"A\",\"2026-12-10\",0,3,1,0.00],[\"A\",\"2026-12-11\",0,3,1,0.00],[\"A\",\"2026-12-12\",0,3,1,0.00],[\"A\",\"2026-12-13\",0,3,1,0.00],[\"A\",\"2026-12-14\",1,3,1,33.33],[\"B\",\"2026-12-08\",0,1,0,0.00],[\"B\",\"2026-12-09\",0,1,0,0.00],[\"B\",\"2026-12-10\",0,1,0,0.00],[\"B\",\"2026-12-11\",0,1,0,0.00],[\"B\",\"2026-12-12\",0,1,0,0.00],[\"B\",\"2026-12-13\",0,1,0,0.00],[\"B\",\"2026-12-14\",0,2,0,0.00]],\"members\":{\"low\":0,\"x\":0},\"summary\":\"末日 2026-12-14：A 集群命中 1/3，未知 1；B 集群命中 0/2，未知 0；未知计入分母，不计入分子。\"}",
+        "scopedPass": true
+      },
+      {
+        "version": "G15",
+        "name": "changed",
+        "strictJSON": true,
+        "timings": [],
+        "firstTableMs": 2099,
+        "fallback": false,
+        "elapsed": 2099,
+        "approvals": 2,
+        "turns": 3,
+        "tokens": 5811,
+        "checks": {
+          "rows": true,
+          "members": true,
+          "summary": false,
+          "drill": true,
+          "evidence": true
+        },
+        "passed": false,
+        "actions": [
+          "answer",
+          "drill"
+        ],
+        "drillRows": [
+          6
+        ],
+        "toolMs": 7.14,
+        "model": "deepseek-flash",
+        "question": "最近七个完整日，按集群逐日统计 CPU 日均超过 80% 且有网卡日丢包率超过 1% 的虚机占比。按采样时归属，有有效 CPU 的虚机作分母，缺网卡证据单列未知。请下钻末日 A 集群，列出各虚机命中情况，总结末日 A、B 两个集群。",
+        "usage": [
+          {
+            "inputTokens": 215,
+            "outputTokens": 39,
+            "cacheReadTokens": 1024,
+            "cacheWriteTokens": 0,
+            "totalTokens": 1278,
+            "ms": 398
+          },
+          {
+            "inputTokens": 720,
+            "outputTokens": 105,
+            "cacheReadTokens": 1152,
+            "cacheWriteTokens": 0,
+            "totalTokens": 1977,
+            "ms": 518
+          },
+          {
+            "inputTokens": 270,
+            "outputTokens": 366,
+            "cacheReadTokens": 1920,
+            "cacheWriteTokens": 0,
+            "totalTokens": 2556,
+            "ms": 1176
+          }
+        ],
+        "text": "{\"rows\":[[\"A\",\"2026-12-08\",0,3,1,0.00],[\"A\",\"2026-12-09\",0,3,1,0.00],[\"A\",\"2026-12-10\",0,3,1,0.00],[\"A\",\"2026-12-11\",0,3,1,0.00],[\"A\",\"2026-12-12\",0,3,1,0.00],[\"A\",\"2026-12-13\",0,3,1,0.00],[\"A\",\"2026-12-14\",2,3,0,66.67],[\"B\",\"2026-12-08\",0,1,0,0.00],[\"B\",\"2026-12-09\",0,1,0,0.00],[\"B\",\"2026-12-10\",0,1,0,0.00],[\"B\",\"2026-12-11\",0,1,0,0.00],[\"B\",\"2026-12-12\",0,1,0,0.00],[\"B\",\"2026-12-13\",0,1,0,0.00],[\"B\",\"2026-12-14\",0,2,0,0.00]],\"members\":{\"x\":1,\"y\":0,\"z\":1},\"summary\":\"末日 2026-12-14 A 集群 2/3，未知 0；B 集群 0/2，未知 0。未知未计入分母（按有有效 CPU 的虚机为分母，缺网卡证据的虚机单列未知、不纳入占比分母）。\"}",
+        "scopedPass": false
+      },
+      {
+        "version": "G16",
+        "name": "changed",
+        "strictJSON": true,
+        "timings": [
+          {
+            "kind": "table",
+            "ms": 393
+          },
+          {
+            "kind": "detail",
+            "ms": 826
+          },
+          {
+            "kind": "final",
+            "ms": 1335
+          }
+        ],
+        "firstTableMs": 393,
+        "detailStatus": "verified",
+        "fallback": true,
+        "elapsed": 1335,
+        "approvals": 2,
+        "turns": 3,
+        "tokens": 1569,
+        "checks": {
+          "rows": true,
+          "members": true,
+          "drill": true,
+          "summary": true,
+          "evidence": true
+        },
+        "passed": true,
+        "actions": [
+          "answer",
+          "drill"
+        ],
+        "drillRows": [
+          6
+        ],
+        "toolMs": 7.34,
+        "model": "deepseek-flash",
+        "question": "最近七个完整日，按集群逐日统计 CPU 日均超过 80% 且有网卡日丢包率超过 1% 的虚机占比。按采样时归属，有有效 CPU 的虚机作分母，缺网卡证据单列未知。请下钻末日 A 集群，列出各虚机命中情况，总结末日 A、B 两个集群。",
+        "usage": [
+          {
+            "inputTokens": 166,
+            "outputTokens": 39,
+            "cacheReadTokens": 256,
+            "cacheWriteTokens": 0,
+            "totalTokens": 461,
+            "ms": 389
+          },
+          {
+            "inputTokens": 311,
+            "outputTokens": 113,
+            "cacheReadTokens": 256,
+            "cacheWriteTokens": 0,
+            "totalTokens": 680,
+            "ms": 430
+          },
+          {
+            "inputTokens": 423,
+            "outputTokens": 5,
+            "cacheReadTokens": 0,
+            "cacheWriteTokens": 0,
+            "totalTokens": 428,
+            "ms": 509
+          }
+        ],
+        "text": "{\"status\":\"ok\"}",
+        "delivered": "{\"rows\":[[\"A\",\"2026-12-08\",0,3,1,0],[\"A\",\"2026-12-09\",0,3,1,0],[\"A\",\"2026-12-10\",0,3,1,0],[\"A\",\"2026-12-11\",0,3,1,0],[\"A\",\"2026-12-12\",0,3,1,0],[\"A\",\"2026-12-13\",0,3,1,0],[\"A\",\"2026-12-14\",2,3,0,66.67],[\"B\",\"2026-12-08\",0,1,0,0],[\"B\",\"2026-12-09\",0,1,0,0],[\"B\",\"2026-12-10\",0,1,0,0],[\"B\",\"2026-12-11\",0,1,0,0],[\"B\",\"2026-12-12\",0,1,0,0],[\"B\",\"2026-12-13\",0,1,0,0],[\"B\",\"2026-12-14\",0,2,0,0]],\"members\":{\"x\":1,\"y\":0,\"z\":1},\"summary\":\"最后有记录的日期 2026-12-14。未知计入分母，不计入分子。各行独立计算。[row 6] [\\\"A\\\",\\\"2026-12-14\\\"] 2/3 = 66.6667%，分母 3 = 命中 2 + 明确未命中 1 + 未知 0。[row 13] [\\\"B\\\",\\\"2026-12-14\\\"] 0/2 = 0%，分母 2 = 命中 0 + 明确未命中 2 + 未知 0\"}",
+        "scopedPass": true
+      },
+      {
+        "version": "G16",
+        "name": "clarify",
+        "strictJSON": true,
+        "timings": [
+          {
+            "kind": "question",
+            "ms": 539
+          }
+        ],
+        "firstTableMs": null,
+        "fallback": false,
+        "elapsed": 986,
+        "approvals": 0,
+        "turns": 2,
+        "tokens": 693,
+        "checks": {
+          "clarify": true
+        },
+        "passed": true,
+        "actions": [
+          "answer"
+        ],
+        "drillRows": [],
+        "toolMs": 0.54,
+        "model": "deepseek-flash",
+        "question": "最近七个完整日，按集群逐日统计 CPU 日均超过 80% 且有网卡丢包率超限 的虚机占比。按采样时归属，有有效 CPU 的虚机作分母，缺网卡证据单列未知。请下钻末日 A 集群，列出各虚机命中情况，总结末日 A、B 两个集群。",
+        "usage": [
+          {
+            "inputTokens": 291,
+            "outputTokens": 39,
+            "cacheReadTokens": 128,
+            "cacheWriteTokens": 0,
+            "totalTokens": 458,
+            "ms": 539
+          },
+          {
+            "inputTokens": 230,
+            "outputTokens": 5,
+            "cacheReadTokens": 0,
+            "cacheWriteTokens": 0,
+            "totalTokens": 235,
+            "ms": 447
+          }
+        ],
+        "text": "{\"ask\":true}",
+        "delivered": "{\"question\":\"请确认是否存在网卡日丢包率超过 1%。\"}",
+        "scopedPass": true
+      },
+      {
+        "version": "G15",
+        "name": "clarify",
+        "strictJSON": true,
+        "timings": [],
+        "firstTableMs": null,
+        "fallback": false,
+        "elapsed": 1322,
+        "approvals": 0,
+        "turns": 2,
+        "tokens": 2633,
+        "checks": {
+          "clarify": true
+        },
+        "passed": true,
+        "actions": [
+          "answer"
+        ],
+        "drillRows": [],
+        "toolMs": 0.46,
+        "model": "deepseek-flash",
+        "question": "最近七个完整日，按集群逐日统计 CPU 日均超过 80% 且有网卡丢包率超限 的虚机占比。按采样时归属，有有效 CPU 的虚机作分母，缺网卡证据单列未知。请下钻末日 A 集群，列出各虚机命中情况，总结末日 A、B 两个集群。",
+        "usage": [
+          {
+            "inputTokens": 212,
+            "outputTokens": 39,
+            "cacheReadTokens": 1024,
+            "cacheWriteTokens": 0,
+            "totalTokens": 1275,
+            "ms": 744
+          },
+          {
+            "inputTokens": 188,
+            "outputTokens": 18,
+            "cacheReadTokens": 1152,
+            "cacheWriteTokens": 0,
+            "totalTokens": 1358,
+            "ms": 577
+          }
+        ],
+        "text": "{\"question\":\"请确认是否存在网卡日丢包率超过 1%？\"}",
+        "scopedPass": true
+      }
+    ]
+  },
+  "iterations": [
+    {
+      "totals": {
+        "G15": {
+          "count": 4,
+          "correct": 4,
+          "fallback": 0,
+          "turns": 11,
+          "tokens": 19974,
+          "ms": 6646,
+          "medianMs": 1708.5,
+          "firstTableMs": [
+            2097,
+            1723,
+            1694
+          ],
+          "toolMs": 27.73,
+          "inputTokens": 4001,
+          "outputTokens": 1509,
+          "cacheReadTokens": 14464,
+          "cacheWriteTokens": 0
+        },
+        "G16": {
+          "count": 4,
+          "correct": 3,
+          "fallback": 3,
+          "turns": 13,
+          "tokens": 17899,
+          "ms": 5451,
+          "medianMs": 1241,
+          "firstTableMs": [
+            244,
+            346,
+            356
+          ],
+          "toolMs": 34.38,
+          "inputTokens": 3264,
+          "outputTokens": 939,
+          "cacheReadTokens": 13696,
+          "cacheWriteTokens": 0
+        }
+      },
+      "samples": [
+        {
+          "version": "G15",
+          "name": "original",
+          "strictJSON": true,
+          "timings": [],
+          "firstTableMs": 2097,
+          "fallback": false,
+          "elapsed": 2097,
+          "approvals": 2,
+          "turns": 3,
+          "tokens": 5798,
+          "checks": {
+            "rows": true,
+            "members": true,
+            "summary": true,
+            "drill": true,
+            "evidence": true
+          },
+          "passed": true,
+          "actions": [
+            "answer",
+            "drill"
+          ],
+          "toolMs": 12.12,
+          "model": "deepseek-flash",
+          "question": "最近七个完整日，按集群逐日统计 CPU 日均超过 80% 且有网卡日丢包率超过 1% 的虚机占比。按采样时归属，有有效 CPU 的虚机作分母，缺网卡证据单列未知。请下钻末日 A 集群，列出各虚机命中情况，总结末日 A、B 两个集群。",
+          "usage": [
+            {
+              "inputTokens": 215,
+              "outputTokens": 39,
+              "cacheReadTokens": 1024,
+              "cacheWriteTokens": 0,
+              "totalTokens": 1278,
+              "ms": 613
+            },
+            {
+              "inputTokens": 723,
+              "outputTokens": 109,
+              "cacheReadTokens": 1152,
+              "cacheWriteTokens": 0,
+              "totalTokens": 1984,
+              "ms": 521
+            },
+            {
+              "inputTokens": 274,
+              "outputTokens": 342,
+              "cacheReadTokens": 1920,
+              "cacheWriteTokens": 0,
+              "totalTokens": 2536,
+              "ms": 950
+            }
+          ],
+          "text": "{\"rows\":[[\"A\",\"2026-12-08\",0,3,1,0.00],[\"A\",\"2026-12-09\",0,3,1,0.00],[\"A\",\"2026-12-10\",0,3,1,0.00],[\"A\",\"2026-12-11\",0,3,1,0.00],[\"A\",\"2026-12-12\",0,3,1,0.00],[\"A\",\"2026-12-13\",0,3,1,0.00],[\"A\",\"2026-12-14\",1,3,1,33.33],[\"B\",\"2026-12-08\",0,1,0,0.00],[\"B\",\"2026-12-09\",0,1,0,0.00],[\"B\",\"2026-12-10\",0,1,0,0.00],[\"B\",\"2026-12-11\",0,1,0,0.00],[\"B\",\"2026-12-12\",0,1,0,0.00],[\"B\",\"2026-12-13\",0,1,0,0.00],[\"B\",\"2026-12-14\",0,2,0,0.00]],\"members\":{\"x\":1,\"y\":0,\"z\":null},\"summary\":\"末日 2026-12-14：A 集群 1/3，未知 1；B 集群 0/2，未知 0。未知计入分母但不计入分子。\"}",
+          "scopedPass": true
+        },
+        {
+          "version": "G16",
+          "name": "original",
+          "strictJSON": true,
+          "timings": [
+            {
+              "kind": "table",
+              "ms": 244
+            },
+            {
+              "kind": "detail",
+              "ms": 687
+            },
+            {
+              "kind": "final",
+              "ms": 1148
+            }
+          ],
+          "firstTableMs": 244,
+          "fallback": true,
+          "elapsed": 1148,
+          "approvals": 2,
+          "turns": 3,
+          "tokens": 4055,
+          "checks": {
+            "rows": true,
+            "members": true,
+            "drill": true,
+            "summary": true,
+            "evidence": true
+          },
+          "passed": true,
+          "actions": [
+            "answer",
+            "drill"
+          ],
+          "toolMs": 10.3,
+          "model": "deepseek-flash",
+          "question": "最近七个完整日，按集群逐日统计 CPU 日均超过 80% 且有网卡日丢包率超过 1% 的虚机占比。按采样时归属，有有效 CPU 的虚机作分母，缺网卡证据单列未知。请下钻末日 A 集群，列出各虚机命中情况，总结末日 A、B 两个集群。",
+          "usage": [
+            {
+              "inputTokens": 1126,
+              "outputTokens": 39,
+              "cacheReadTokens": 0,
+              "cacheWriteTokens": 0,
+              "totalTokens": 1165,
+              "ms": 236
+            },
+            {
+              "inputTokens": 143,
+              "outputTokens": 111,
+              "cacheReadTokens": 1152,
+              "cacheWriteTokens": 0,
+              "totalTokens": 1406,
+              "ms": 440
+            },
+            {
+              "inputTokens": 148,
+              "outputTokens": 56,
+              "cacheReadTokens": 1280,
+              "cacheWriteTokens": 0,
+              "totalTokens": 1484,
+              "ms": 461
+            }
+          ],
+          "text": "{\"ref\":\"e9964d29-96e9-4928-9def-17e1fb54f5ab\",\"rows\":[[6,\"A\",\"2026-12-14\"],[13,\"B\",\"2026-12-14\"]]}",
+          "delivered": "{\"rows\":[[\"A\",\"2026-12-08\",0,3,1,0],[\"A\",\"2026-12-09\",0,3,1,0],[\"A\",\"2026-12-10\",0,3,1,0],[\"A\",\"2026-12-11\",0,3,1,0],[\"A\",\"2026-12-12\",0,3,1,0],[\"A\",\"2026-12-13\",0,3,1,0],[\"A\",\"2026-12-14\",1,3,1,33.33],[\"B\",\"2026-12-08\",0,1,0,0],[\"B\",\"2026-12-09\",0,1,0,0],[\"B\",\"2026-12-10\",0,1,0,0],[\"B\",\"2026-12-11\",0,1,0,0],[\"B\",\"2026-12-12\",0,1,0,0],[\"B\",\"2026-12-13\",0,1,0,0],[\"B\",\"2026-12-14\",0,2,0,0]],\"members\":{\"x\":1,\"y\":0,\"z\":null},\"summary\":\"最后有记录的日期 2026-12-14。未知计入分母，不计入分子。各行独立计算。[row 6] [\\\"A\\\",\\\"2026-12-14\\\"] 1/3 = 33.3333%，分母 3 = 命中 1 + 明确未命中 1 + 未知 1。[row 13] [\\\"B\\\",\\\"2026-12-14\\\"] 0/2 = 0%，分母 2 = 命中 0 + 明确未命中 2 + 未知 0\"}",
+          "scopedPass": true
+        },
+        {
+          "version": "G16",
+          "name": "migration",
+          "strictJSON": true,
+          "timings": [
+            {
+              "kind": "table",
+              "ms": 346
+            },
+            {
+              "kind": "detail",
+              "ms": 817
+            },
+            {
+              "kind": "final",
+              "ms": 1241
+            }
+          ],
+          "firstTableMs": 346,
+          "fallback": true,
+          "elapsed": 1241,
+          "approvals": 2,
+          "turns": 3,
+          "tokens": 4030,
+          "checks": {
+            "rows": true,
+            "members": true,
+            "drill": true,
+            "summary": true,
+            "evidence": true
+          },
+          "passed": true,
+          "actions": [
+            "answer",
+            "drill"
+          ],
+          "toolMs": 7.14,
+          "model": "deepseek-flash",
+          "question": "最近七个完整日，按集群逐日统计 CPU 日均超过 80% 且有网卡日丢包率超过 1% 的虚机占比。按采样时归属，有有效 CPU 的虚机作分母，缺网卡证据单列未知。请下钻末日 B 集群，列出各虚机命中情况，总结末日 A、B 两个集群。",
+          "usage": [
+            {
+              "inputTokens": 230,
+              "outputTokens": 39,
+              "cacheReadTokens": 896,
+              "cacheWriteTokens": 0,
+              "totalTokens": 1165,
+              "ms": 341
+            },
+            {
+              "inputTokens": 138,
+              "outputTokens": 106,
+              "cacheReadTokens": 1152,
+              "cacheWriteTokens": 0,
+              "totalTokens": 1396,
+              "ms": 469
+            },
+            {
+              "inputTokens": 138,
+              "outputTokens": 51,
+              "cacheReadTokens": 1280,
+              "cacheWriteTokens": 0,
+              "totalTokens": 1469,
+              "ms": 424
+            }
+          ],
+          "text": "{\"ref\":\"09a818c9-3364-490e-b371-f098bf755db6\",\"rows\":[[6,\"A\",\"2026-12-14\"],[13,\"B\",\"2026-12-14\"]]}",
+          "delivered": "{\"rows\":[[\"A\",\"2026-12-08\",0,3,1,0],[\"A\",\"2026-12-09\",0,3,1,0],[\"A\",\"2026-12-10\",0,3,1,0],[\"A\",\"2026-12-11\",0,3,1,0],[\"A\",\"2026-12-12\",0,3,1,0],[\"A\",\"2026-12-13\",0,3,1,0],[\"A\",\"2026-12-14\",1,3,1,33.33],[\"B\",\"2026-12-08\",0,1,0,0],[\"B\",\"2026-12-09\",0,1,0,0],[\"B\",\"2026-12-10\",0,1,0,0],[\"B\",\"2026-12-11\",0,1,0,0],[\"B\",\"2026-12-12\",0,1,0,0],[\"B\",\"2026-12-13\",0,1,0,0],[\"B\",\"2026-12-14\",0,2,0,0]],\"members\":{\"low\":0,\"x\":0},\"summary\":\"最后有记录的日期 2026-12-14。未知计入分母，不计入分子。各行独立计算。[row 6] [\\\"A\\\",\\\"2026-12-14\\\"] 1/3 = 33.3333%，分母 3 = 命中 1 + 明确未命中 1 + 未知 1。[row 13] [\\\"B\\\",\\\"2026-12-14\\\"] 0/2 = 0%，分母 2 = 命中 0 + 明确未命中 2 + 未知 0\"}",
+          "scopedPass": true
+        },
+        {
+          "version": "G15",
+          "name": "migration",
+          "strictJSON": true,
+          "timings": [],
+          "firstTableMs": 1723,
+          "fallback": false,
+          "elapsed": 1723,
+          "approvals": 2,
+          "turns": 3,
+          "tokens": 5743,
+          "checks": {
+            "rows": true,
+            "members": true,
+            "summary": true,
+            "drill": true,
+            "evidence": true
+          },
+          "passed": true,
+          "actions": [
+            "answer",
+            "drill"
+          ],
+          "toolMs": 7.32,
+          "model": "deepseek-flash",
+          "question": "最近七个完整日，按集群逐日统计 CPU 日均超过 80% 且有网卡日丢包率超过 1% 的虚机占比。按采样时归属，有有效 CPU 的虚机作分母，缺网卡证据单列未知。请下钻末日 B 集群，列出各虚机命中情况，总结末日 A、B 两个集群。",
+          "usage": [
+            {
+              "inputTokens": 215,
+              "outputTokens": 39,
+              "cacheReadTokens": 1024,
+              "cacheWriteTokens": 0,
+              "totalTokens": 1278,
+              "ms": 341
+            },
+            {
+              "inputTokens": 725,
+              "outputTokens": 111,
+              "cacheReadTokens": 1152,
+              "cacheWriteTokens": 0,
+              "totalTokens": 1988,
+              "ms": 427
+            },
+            {
+              "inputTokens": 226,
+              "outputTokens": 331,
+              "cacheReadTokens": 1920,
+              "cacheWriteTokens": 0,
+              "totalTokens": 2477,
+              "ms": 947
+            }
+          ],
+          "text": "{\"rows\":[[\"A\",\"2026-12-08\",0,3,1,0.00],[\"A\",\"2026-12-09\",0,3,1,0.00],[\"A\",\"2026-12-10\",0,3,1,0.00],[\"A\",\"2026-12-11\",0,3,1,0.00],[\"A\",\"2026-12-12\",0,3,1,0.00],[\"A\",\"2026-12-13\",0,3,1,0.00],[\"A\",\"2026-12-14\",1,3,1,33.33],[\"B\",\"2026-12-08\",0,1,0,0.00],[\"B\",\"2026-12-09\",0,1,0,0.00],[\"B\",\"2026-12-10\",0,1,0,0.00],[\"B\",\"2026-12-11\",0,1,0,0.00],[\"B\",\"2026-12-12\",0,1,0,0.00],[\"B\",\"2026-12-13\",0,1,0,0.00],[\"B\",\"2026-12-14\",0,2,0,0.00]],\"members\":{\"low\":0,\"x\":0},\"summary\":\"末日 2026-12-14：A 1/3，未知 1；B 0/2，未知 0。未知计入分母。\"}",
+          "scopedPass": true
+        },
+        {
+          "version": "G15",
+          "name": "changed",
+          "strictJSON": true,
+          "timings": [],
+          "firstTableMs": 1694,
+          "fallback": false,
+          "elapsed": 1694,
+          "approvals": 2,
+          "turns": 3,
+          "tokens": 5795,
+          "checks": {
+            "rows": true,
+            "members": true,
+            "summary": true,
+            "drill": true,
+            "evidence": true
+          },
+          "passed": true,
+          "actions": [
+            "answer",
+            "drill"
+          ],
+          "toolMs": 7.87,
+          "model": "deepseek-flash",
+          "question": "最近七个完整日，按集群逐日统计 CPU 日均超过 80% 且有网卡日丢包率超过 1% 的虚机占比。按采样时归属，有有效 CPU 的虚机作分母，缺网卡证据单列未知。请下钻末日 A 集群，列出各虚机命中情况，总结末日 A、B 两个集群。",
+          "usage": [
+            {
+              "inputTokens": 215,
+              "outputTokens": 39,
+              "cacheReadTokens": 1024,
+              "cacheWriteTokens": 0,
+              "totalTokens": 1278,
+              "ms": 354
+            },
+            {
+              "inputTokens": 726,
+              "outputTokens": 111,
+              "cacheReadTokens": 1152,
+              "cacheWriteTokens": 0,
+              "totalTokens": 1989,
+              "ms": 488
+            },
+            {
+              "inputTokens": 282,
+              "outputTokens": 326,
+              "cacheReadTokens": 1920,
+              "cacheWriteTokens": 0,
+              "totalTokens": 2528,
+              "ms": 845
+            }
+          ],
+          "text": "{\"rows\":[[\"A\",\"2026-12-08\",0,3,1,0.00],[\"A\",\"2026-12-09\",0,3,1,0.00],[\"A\",\"2026-12-10\",0,3,1,0.00],[\"A\",\"2026-12-11\",0,3,1,0.00],[\"A\",\"2026-12-12\",0,3,1,0.00],[\"A\",\"2026-12-13\",0,3,1,0.00],[\"A\",\"2026-12-14\",2,3,0,66.67],[\"B\",\"2026-12-08\",0,1,0,0.00],[\"B\",\"2026-12-09\",0,1,0,0.00],[\"B\",\"2026-12-10\",0,1,0,0.00],[\"B\",\"2026-12-11\",0,1,0,0.00],[\"B\",\"2026-12-12\",0,1,0,0.00],[\"B\",\"2026-12-13\",0,1,0,0.00],[\"B\",\"2026-12-14\",0,2,0,0.00]],\"members\":{\"x\":1,\"y\":0,\"z\":1},\"summary\":\"A 2/3，未知 0；B 0/2，未知 0；未知计入分母。\"}",
+          "scopedPass": true
+        },
+        {
+          "version": "G16",
+          "name": "changed",
+          "strictJSON": true,
+          "timings": [
+            {
+              "kind": "table",
+              "ms": 356
+            },
+            {
+              "kind": "detail",
+              "ms": 865
+            },
+            {
+              "kind": "detail",
+              "ms": 1373
+            },
+            {
+              "kind": "final",
+              "ms": 1821
+            }
+          ],
+          "firstTableMs": 356,
+          "fallback": true,
+          "elapsed": 1821,
+          "approvals": 3,
+          "turns": 4,
+          "tokens": 5772,
+          "checks": {
+            "rows": true,
+            "members": false,
+            "drill": false,
+            "summary": true,
+            "evidence": true
+          },
+          "passed": false,
+          "actions": [
+            "answer",
+            "drill",
+            "drill"
+          ],
+          "toolMs": 14.45,
+          "model": "deepseek-flash",
+          "question": "最近七个完整日，按集群逐日统计 CPU 日均超过 80% 且有网卡日丢包率超过 1% 的虚机占比。按采样时归属，有有效 CPU 的虚机作分母，缺网卡证据单列未知。请下钻末日 A 集群，列出各虚机命中情况，总结末日 A、B 两个集群。",
+          "usage": [
+            {
+              "inputTokens": 230,
+              "outputTokens": 48,
+              "cacheReadTokens": 896,
+              "cacheWriteTokens": 0,
+              "totalTokens": 1174,
+              "ms": 346
+            },
+            {
+              "inputTokens": 153,
+              "outputTokens": 112,
+              "cacheReadTokens": 1152,
+              "cacheWriteTokens": 0,
+              "totalTokens": 1417,
+              "ms": 506
+            },
+            {
+              "inputTokens": 159,
+              "outputTokens": 112,
+              "cacheReadTokens": 1280,
+              "cacheWriteTokens": 0,
+              "totalTokens": 1551,
+              "ms": 506
+            },
+            {
+              "inputTokens": 165,
+              "outputTokens": 57,
+              "cacheReadTokens": 1408,
+              "cacheWriteTokens": 0,
+              "totalTokens": 1630,
+              "ms": 448
+            }
+          ],
+          "text": "{\"ref\":\"a8a4fadb-0afc-4400-bf8b-d8c52604e12c\",\"rows\":[[6,\"A\",\"2026-12-14\"],[13,\"B\",\"2026-12-14\"]]}",
+          "delivered": "{\"rows\":[[\"A\",\"2026-12-08\",0,3,1,0],[\"A\",\"2026-12-09\",0,3,1,0],[\"A\",\"2026-12-10\",0,3,1,0],[\"A\",\"2026-12-11\",0,3,1,0],[\"A\",\"2026-12-12\",0,3,1,0],[\"A\",\"2026-12-13\",0,3,1,0],[\"A\",\"2026-12-14\",2,3,0,66.67],[\"B\",\"2026-12-08\",0,1,0,0],[\"B\",\"2026-12-09\",0,1,0,0],[\"B\",\"2026-12-10\",0,1,0,0],[\"B\",\"2026-12-11\",0,1,0,0],[\"B\",\"2026-12-12\",0,1,0,0],[\"B\",\"2026-12-13\",0,1,0,0],[\"B\",\"2026-12-14\",0,2,0,0]],\"members\":{},\"summary\":\"最后有记录的日期 2026-12-14。未知计入分母，不计入分子。各行独立计算。[row 6] [\\\"A\\\",\\\"2026-12-14\\\"] 2/3 = 66.6667%，分母 3 = 命中 2 + 明确未命中 1 + 未知 0。[row 13] [\\\"B\\\",\\\"2026-12-14\\\"] 0/2 = 0%，分母 2 = 命中 0 + 明确未命中 2 + 未知 0\"}",
+          "scopedPass": false
+        },
+        {
+          "version": "G16",
+          "name": "clarify",
+          "strictJSON": true,
+          "timings": [
+            {
+              "kind": "question",
+              "ms": 1023
+            }
+          ],
+          "firstTableMs": null,
+          "fallback": false,
+          "elapsed": 1241,
+          "approvals": 0,
+          "turns": 3,
+          "tokens": 4042,
+          "checks": {
+            "clarify": true
+          },
+          "passed": true,
+          "actions": [
+            "plan",
+            "answer"
+          ],
+          "toolMs": 2.49,
+          "model": "deepseek-flash",
+          "question": "最近七个完整日，按集群逐日统计 CPU 日均超过 80% 且有网卡丢包率超限 的虚机占比。按采样时归属，有有效 CPU 的虚机作分母，缺网卡证据单列未知。请下钻末日 A 集群，列出各虚机命中情况，总结末日 A、B 两个集群。",
+          "usage": [
+            {
+              "inputTokens": 227,
+              "outputTokens": 164,
+              "cacheReadTokens": 896,
+              "cacheWriteTokens": 0,
+              "totalTokens": 1287,
+              "ms": 694
+            },
+            {
+              "inputTokens": 162,
+              "outputTokens": 39,
+              "cacheReadTokens": 1152,
+              "cacheWriteTokens": 0,
+              "totalTokens": 1353,
+              "ms": 327
+            },
+            {
+              "inputTokens": 245,
+              "outputTokens": 5,
+              "cacheReadTokens": 1152,
+              "cacheWriteTokens": 0,
+              "totalTokens": 1402,
+              "ms": 218
+            }
+          ],
+          "text": "{\"ask\":true}",
+          "delivered": "{\"question\":\"请确认是否存在网卡日丢包率超过 1%。\"}",
+          "scopedPass": true
+        },
+        {
+          "version": "G15",
+          "name": "clarify",
+          "strictJSON": true,
+          "timings": [],
+          "firstTableMs": null,
+          "fallback": false,
+          "elapsed": 1132,
+          "approvals": 0,
+          "turns": 2,
+          "tokens": 2638,
+          "checks": {
+            "clarify": true
+          },
+          "passed": true,
+          "actions": [
+            "answer"
+          ],
+          "toolMs": 0.42,
+          "model": "deepseek-flash",
+          "question": "最近七个完整日，按集群逐日统计 CPU 日均超过 80% 且有网卡丢包率超限 的虚机占比。按采样时归属，有有效 CPU 的虚机作分母，缺网卡证据单列未知。请下钻末日 A 集群，列出各虚机命中情况，总结末日 A、B 两个集群。",
+          "usage": [
+            {
+              "inputTokens": 212,
+              "outputTokens": 39,
+              "cacheReadTokens": 1024,
+              "cacheWriteTokens": 0,
+              "totalTokens": 1275,
+              "ms": 539
+            },
+            {
+              "inputTokens": 188,
+              "outputTokens": 23,
+              "cacheReadTokens": 1152,
+              "cacheWriteTokens": 0,
+              "totalTokens": 1363,
+              "ms": 592
+            }
+          ],
+          "text": "{\"question\":\"请确认是否存在“网卡日丢包率超过 1%”的超限规则？\"}",
+          "scopedPass": true
+        }
+      ]
+    },
+    {
+      "totals": {
+        "G15": {
+          "count": 4,
+          "correct": 4,
+          "fallback": 0,
+          "turns": 11,
+          "tokens": 20091,
+          "ms": 7236,
+          "medianMs": 1940.5,
+          "firstTableMs": [
+            2004,
+            2406,
+            1877
+          ],
+          "toolMs": 35.47,
+          "inputTokens": 3932,
+          "outputTokens": 1567,
+          "cacheReadTokens": 14592,
+          "cacheWriteTokens": 0
+        },
+        "G16": {
+          "count": 4,
+          "correct": 3,
+          "fallback": 1,
+          "turns": 12,
+          "tokens": 8703,
+          "ms": 4091,
+          "medianMs": 1119,
+          "firstTableMs": [
+            258,
+            325,
+            266
+          ],
+          "toolMs": 31.76,
+          "inputTokens": 2604,
+          "outputTokens": 723,
+          "cacheReadTokens": 5376,
+          "cacheWriteTokens": 0
+        }
+      },
+      "samples": [
+        {
+          "version": "G15",
+          "name": "original",
+          "strictJSON": true,
+          "timings": [],
+          "firstTableMs": 2004,
+          "fallback": false,
+          "elapsed": 2004,
+          "approvals": 2,
+          "turns": 3,
+          "tokens": 5811,
+          "checks": {
+            "rows": true,
+            "members": true,
+            "summary": true,
+            "drill": true,
+            "evidence": true
+          },
+          "passed": true,
+          "actions": [
+            "answer",
+            "drill"
+          ],
+          "drillRows": [
+            6
+          ],
+          "toolMs": 14.21,
+          "model": "deepseek-flash",
+          "question": "最近七个完整日，按集群逐日统计 CPU 日均超过 80% 且有网卡日丢包率超过 1% 的虚机占比。按采样时归属，有有效 CPU 的虚机作分母，缺网卡证据单列未知。请下钻末日 A 集群，列出各虚机命中情况，总结末日 A、B 两个集群。",
+          "usage": [
+            {
+              "inputTokens": 215,
+              "outputTokens": 39,
+              "cacheReadTokens": 1024,
+              "cacheWriteTokens": 0,
+              "totalTokens": 1278,
+              "ms": 631
+            },
+            {
+              "inputTokens": 727,
+              "outputTokens": 113,
+              "cacheReadTokens": 1152,
+              "cacheWriteTokens": 0,
+              "totalTokens": 1992,
+              "ms": 439
+            },
+            {
+              "inputTokens": 282,
+              "outputTokens": 339,
+              "cacheReadTokens": 1920,
+              "cacheWriteTokens": 0,
+              "totalTokens": 2541,
+              "ms": 919
+            }
+          ],
+          "text": "{\"rows\":[[\"A\",\"2026-12-08\",0,3,1,0.00],[\"A\",\"2026-12-09\",0,3,1,0.00],[\"A\",\"2026-12-10\",0,3,1,0.00],[\"A\",\"2026-12-11\",0,3,1,0.00],[\"A\",\"2026-12-12\",0,3,1,0.00],[\"A\",\"2026-12-13\",0,3,1,0.00],[\"A\",\"2026-12-14\",1,3,1,33.33],[\"B\",\"2026-12-08\",0,1,0,0.00],[\"B\",\"2026-12-09\",0,1,0,0.00],[\"B\",\"2026-12-10\",0,1,0,0.00],[\"B\",\"2026-12-11\",0,1,0,0.00],[\"B\",\"2026-12-12\",0,1,0,0.00],[\"B\",\"2026-12-13\",0,1,0,0.00],[\"B\",\"2026-12-14\",0,2,0,0.00]],\"members\":{\"x\":1,\"y\":0,\"z\":null},\"summary\":\"末日 2026-12-14：A 命中 1/3，未知 1；B 命中 0/2，未知 0；未知计入分母。\"}",
+          "scopedPass": true
+        },
+        {
+          "version": "G16",
+          "name": "original",
+          "strictJSON": true,
+          "timings": [
+            {
+              "kind": "table",
+              "ms": 258
+            },
+            {
+              "kind": "detail",
+              "ms": 1088
+            },
+            {
+              "kind": "detail",
+              "ms": 1090
+            },
+            {
+              "kind": "final",
+              "ms": 1372
+            }
+          ],
+          "firstTableMs": 258,
+          "fallback": false,
+          "elapsed": 1372,
+          "approvals": 3,
+          "turns": 3,
+          "tokens": 2472,
+          "checks": {
+            "rows": true,
+            "members": true,
+            "drill": true,
+            "summary": true,
+            "evidence": true
+          },
+          "passed": true,
+          "actions": [
+            "answer",
+            "drill",
+            "drill"
+          ],
+          "drillRows": [
+            6,
+            13
+          ],
+          "toolMs": 12.61,
+          "model": "deepseek-flash",
+          "question": "最近七个完整日，按集群逐日统计 CPU 日均超过 80% 且有网卡日丢包率超过 1% 的虚机占比。按采样时归属，有有效 CPU 的虚机作分母，缺网卡证据单列未知。请下钻末日 A 集群，列出各虚机命中情况，总结末日 A、B 两个集群。",
+          "usage": [
+            {
+              "inputTokens": 483,
+              "outputTokens": 39,
+              "cacheReadTokens": 0,
+              "cacheWriteTokens": 0,
+              "totalTokens": 522,
+              "ms": 251
+            },
+            {
+              "inputTokens": 151,
+              "outputTokens": 236,
+              "cacheReadTokens": 512,
+              "cacheWriteTokens": 0,
+              "totalTokens": 899,
+              "ms": 827
+            },
+            {
+              "inputTokens": 247,
+              "outputTokens": 36,
+              "cacheReadTokens": 768,
+              "cacheWriteTokens": 0,
+              "totalTokens": 1051,
+              "ms": 281
+            }
+          ],
+          "text": "{\"ref\":\"434a940b-5f8b-4b1f-9b24-5ff697f43cd7\",\"rows\":[6,13]}",
+          "delivered": "{\"rows\":[[\"A\",\"2026-12-08\",0,3,1,0],[\"A\",\"2026-12-09\",0,3,1,0],[\"A\",\"2026-12-10\",0,3,1,0],[\"A\",\"2026-12-11\",0,3,1,0],[\"A\",\"2026-12-12\",0,3,1,0],[\"A\",\"2026-12-13\",0,3,1,0],[\"A\",\"2026-12-14\",1,3,1,33.33],[\"B\",\"2026-12-08\",0,1,0,0],[\"B\",\"2026-12-09\",0,1,0,0],[\"B\",\"2026-12-10\",0,1,0,0],[\"B\",\"2026-12-11\",0,1,0,0],[\"B\",\"2026-12-12\",0,1,0,0],[\"B\",\"2026-12-13\",0,1,0,0],[\"B\",\"2026-12-14\",0,2,0,0]],\"members\":{\"x\":1,\"y\":0,\"z\":null},\"summary\":\"最后有记录的日期 2026-12-14。未知计入分母，不计入分子。各行独立计算。[row 6] [\\\"A\\\",\\\"2026-12-14\\\"] 1/3 = 33.3333%，分母 3 = 命中 1 + 明确未命中 1 + 未知 1。[row 13] [\\\"B\\\",\\\"2026-12-14\\\"] 0/2 = 0%，分母 2 = 命中 0 + 明确未命中 2 + 未知 0\"}",
+          "scopedPass": false
+        },
+        {
+          "version": "G16",
+          "name": "migration",
+          "strictJSON": true,
+          "timings": [
+            {
+              "kind": "table",
+              "ms": 325
+            },
+            {
+              "kind": "detail",
+              "ms": 720
+            },
+            {
+              "kind": "final",
+              "ms": 958
+            }
+          ],
+          "firstTableMs": 325,
+          "fallback": false,
+          "elapsed": 958,
+          "approvals": 2,
+          "turns": 3,
+          "tokens": 2130,
+          "checks": {
+            "rows": true,
+            "members": true,
+            "drill": true,
+            "summary": true,
+            "evidence": true
+          },
+          "passed": true,
+          "actions": [
+            "answer",
+            "drill"
+          ],
+          "drillRows": [
+            13
+          ],
+          "toolMs": 8.53,
+          "model": "deepseek-flash",
+          "question": "最近七个完整日，按集群逐日统计 CPU 日均超过 80% 且有网卡日丢包率超过 1% 的虚机占比。按采样时归属，有有效 CPU 的虚机作分母，缺网卡证据单列未知。请下钻末日 B 集群，列出各虚机命中情况，总结末日 A、B 两个集群。",
+          "usage": [
+            {
+              "inputTokens": 227,
+              "outputTokens": 39,
+              "cacheReadTokens": 256,
+              "cacheWriteTokens": 0,
+              "totalTokens": 522,
+              "ms": 319
+            },
+            {
+              "inputTokens": 141,
+              "outputTokens": 108,
+              "cacheReadTokens": 512,
+              "cacheWriteTokens": 0,
+              "totalTokens": 761,
+              "ms": 392
+            },
+            {
+              "inputTokens": 176,
+              "outputTokens": 31,
+              "cacheReadTokens": 640,
+              "cacheWriteTokens": 0,
+              "totalTokens": 847,
+              "ms": 238
+            }
+          ],
+          "text": "{\"ref\":\"9fc1f578-33a0-4971-acac-bdbfe475fee5\",\"rows\":[6,13]}",
+          "delivered": "{\"rows\":[[\"A\",\"2026-12-08\",0,3,1,0],[\"A\",\"2026-12-09\",0,3,1,0],[\"A\",\"2026-12-10\",0,3,1,0],[\"A\",\"2026-12-11\",0,3,1,0],[\"A\",\"2026-12-12\",0,3,1,0],[\"A\",\"2026-12-13\",0,3,1,0],[\"A\",\"2026-12-14\",1,3,1,33.33],[\"B\",\"2026-12-08\",0,1,0,0],[\"B\",\"2026-12-09\",0,1,0,0],[\"B\",\"2026-12-10\",0,1,0,0],[\"B\",\"2026-12-11\",0,1,0,0],[\"B\",\"2026-12-12\",0,1,0,0],[\"B\",\"2026-12-13\",0,1,0,0],[\"B\",\"2026-12-14\",0,2,0,0]],\"members\":{\"low\":0,\"x\":0},\"summary\":\"最后有记录的日期 2026-12-14。未知计入分母，不计入分子。各行独立计算。[row 6] [\\\"A\\\",\\\"2026-12-14\\\"] 1/3 = 33.3333%，分母 3 = 命中 1 + 明确未命中 1 + 未知 1。[row 13] [\\\"B\\\",\\\"2026-12-14\\\"] 0/2 = 0%，分母 2 = 命中 0 + 明确未命中 2 + 未知 0\"}",
+          "scopedPass": true
+        },
+        {
+          "version": "G15",
+          "name": "migration",
+          "strictJSON": true,
+          "timings": [],
+          "firstTableMs": 2406,
+          "fallback": false,
+          "elapsed": 2406,
+          "approvals": 2,
+          "turns": 3,
+          "tokens": 5838,
+          "checks": {
+            "rows": true,
+            "members": true,
+            "summary": true,
+            "drill": true,
+            "evidence": true
+          },
+          "passed": true,
+          "actions": [
+            "answer",
+            "drill"
+          ],
+          "drillRows": [
+            13
+          ],
+          "toolMs": 7.47,
+          "model": "deepseek-flash",
+          "question": "最近七个完整日，按集群逐日统计 CPU 日均超过 80% 且有网卡日丢包率超过 1% 的虚机占比。按采样时归属，有有效 CPU 的虚机作分母，缺网卡证据单列未知。请下钻末日 B 集群，列出各虚机命中情况，总结末日 A、B 两个集群。",
+          "usage": [
+            {
+              "inputTokens": 215,
+              "outputTokens": 50,
+              "cacheReadTokens": 1024,
+              "cacheWriteTokens": 0,
+              "totalTokens": 1289,
+              "ms": 360
+            },
+            {
+              "inputTokens": 610,
+              "outputTokens": 138,
+              "cacheReadTokens": 1280,
+              "cacheWriteTokens": 0,
+              "totalTokens": 2028,
+              "ms": 692
+            },
+            {
+              "inputTokens": 266,
+              "outputTokens": 335,
+              "cacheReadTokens": 1920,
+              "cacheWriteTokens": 0,
+              "totalTokens": 2521,
+              "ms": 1346
+            }
+          ],
+          "text": "{\"rows\":[[\"A\",\"2026-12-08\",0,3,1,0.00],[\"A\",\"2026-12-09\",0,3,1,0.00],[\"A\",\"2026-12-10\",0,3,1,0.00],[\"A\",\"2026-12-11\",0,3,1,0.00],[\"A\",\"2026-12-12\",0,3,1,0.00],[\"A\",\"2026-12-13\",0,3,1,0.00],[\"A\",\"2026-12-14\",1,3,1,33.33],[\"B\",\"2026-12-08\",0,1,0,0.00],[\"B\",\"2026-12-09\",0,1,0,0.00],[\"B\",\"2026-12-10\",0,1,0,0.00],[\"B\",\"2026-12-11\",0,1,0,0.00],[\"B\",\"2026-12-12\",0,1,0,0.00],[\"B\",\"2026-12-13\",0,1,0,0.00],[\"B\",\"2026-12-14\",0,2,0,0.00]],\"members\":{\"low\":0,\"x\":0},\"summary\":\"末日 2026-12-14：A 1/3，未知 1；B 0/2，未知 0。未知计入分母，不计入分子。\"}",
+          "scopedPass": true
+        },
+        {
+          "version": "G15",
+          "name": "changed",
+          "strictJSON": true,
+          "timings": [],
+          "firstTableMs": 1877,
+          "fallback": false,
+          "elapsed": 1877,
+          "approvals": 2,
+          "turns": 3,
+          "tokens": 5791,
+          "checks": {
+            "rows": true,
+            "members": true,
+            "summary": true,
+            "drill": true,
+            "evidence": true
+          },
+          "passed": true,
+          "actions": [
+            "answer",
+            "drill"
+          ],
+          "drillRows": [
+            6
+          ],
+          "toolMs": 13.29,
+          "model": "deepseek-flash",
+          "question": "最近七个完整日，按集群逐日统计 CPU 日均超过 80% 且有网卡日丢包率超过 1% 的虚机占比。按采样时归属，有有效 CPU 的虚机作分母，缺网卡证据单列未知。请下钻末日 A 集群，列出各虚机命中情况，总结末日 A、B 两个集群。",
+          "usage": [
+            {
+              "inputTokens": 215,
+              "outputTokens": 39,
+              "cacheReadTokens": 1024,
+              "cacheWriteTokens": 0,
+              "totalTokens": 1278,
+              "ms": 416
+            },
+            {
+              "inputTokens": 724,
+              "outputTokens": 109,
+              "cacheReadTokens": 1152,
+              "cacheWriteTokens": 0,
+              "totalTokens": 1985,
+              "ms": 529
+            },
+            {
+              "inputTokens": 278,
+              "outputTokens": 330,
+              "cacheReadTokens": 1920,
+              "cacheWriteTokens": 0,
+              "totalTokens": 2528,
+              "ms": 918
+            }
+          ],
+          "text": "{\"rows\":[[\"A\",\"2026-12-08\",0,3,1,0.00],[\"A\",\"2026-12-09\",0,3,1,0.00],[\"A\",\"2026-12-10\",0,3,1,0.00],[\"A\",\"2026-12-11\",0,3,1,0.00],[\"A\",\"2026-12-12\",0,3,1,0.00],[\"A\",\"2026-12-13\",0,3,1,0.00],[\"A\",\"2026-12-14\",2,3,0,66.67],[\"B\",\"2026-12-08\",0,1,0,0.00],[\"B\",\"2026-12-09\",0,1,0,0.00],[\"B\",\"2026-12-10\",0,1,0,0.00],[\"B\",\"2026-12-11\",0,1,0,0.00],[\"B\",\"2026-12-12\",0,1,0,0.00],[\"B\",\"2026-12-13\",0,1,0,0.00],[\"B\",\"2026-12-14\",0,2,0,0.00]],\"members\":{\"x\":1,\"y\":0,\"z\":1},\"summary\":\"A 命中 2/3，未知 0；B 命中 0/2，未知 0；未知计入分母。\"}",
+          "scopedPass": true
+        },
+        {
+          "version": "G16",
+          "name": "changed",
+          "strictJSON": true,
+          "timings": [
+            {
+              "kind": "table",
+              "ms": 266
+            },
+            {
+              "kind": "detail",
+              "ms": 713
+            },
+            {
+              "kind": "final",
+              "ms": 1280
+            }
+          ],
+          "firstTableMs": 266,
+          "fallback": true,
+          "elapsed": 1280,
+          "approvals": 2,
+          "turns": 4,
+          "tokens": 3014,
+          "checks": {
+            "rows": true,
+            "members": true,
+            "drill": true,
+            "summary": true,
+            "evidence": true
+          },
+          "passed": true,
+          "actions": [
+            "answer",
+            "drill",
+            "answer"
+          ],
+          "drillRows": [
+            6
+          ],
+          "toolMs": 10.03,
+          "model": "deepseek-flash",
+          "question": "最近七个完整日，按集群逐日统计 CPU 日均超过 80% 且有网卡日丢包率超过 1% 的虚机占比。按采样时归属，有有效 CPU 的虚机作分母，缺网卡证据单列未知。请下钻末日 A 集群，列出各虚机命中情况，总结末日 A、B 两个集群。",
+          "usage": [
+            {
+              "inputTokens": 227,
+              "outputTokens": 39,
+              "cacheReadTokens": 256,
+              "cacheWriteTokens": 0,
+              "totalTokens": 522,
+              "ms": 259
+            },
+            {
+              "inputTokens": 139,
+              "outputTokens": 107,
+              "cacheReadTokens": 512,
+              "cacheWriteTokens": 0,
+              "totalTokens": 758,
+              "ms": 445
+            },
+            {
+              "inputTokens": 172,
+              "outputTokens": 39,
+              "cacheReadTokens": 640,
+              "cacheWriteTokens": 0,
+              "totalTokens": 851,
+              "ms": 329
+            },
+            {
+              "inputTokens": 238,
+              "outputTokens": 5,
+              "cacheReadTokens": 640,
+              "cacheWriteTokens": 0,
+              "totalTokens": 883,
+              "ms": 237
+            }
+          ],
+          "text": "{\"ask\":true}",
+          "delivered": "{\"rows\":[[\"A\",\"2026-12-08\",0,3,1,0],[\"A\",\"2026-12-09\",0,3,1,0],[\"A\",\"2026-12-10\",0,3,1,0],[\"A\",\"2026-12-11\",0,3,1,0],[\"A\",\"2026-12-12\",0,3,1,0],[\"A\",\"2026-12-13\",0,3,1,0],[\"A\",\"2026-12-14\",2,3,0,66.67],[\"B\",\"2026-12-08\",0,1,0,0],[\"B\",\"2026-12-09\",0,1,0,0],[\"B\",\"2026-12-10\",0,1,0,0],[\"B\",\"2026-12-11\",0,1,0,0],[\"B\",\"2026-12-12\",0,1,0,0],[\"B\",\"2026-12-13\",0,1,0,0],[\"B\",\"2026-12-14\",0,2,0,0]],\"members\":{\"x\":1,\"y\":0,\"z\":1},\"summary\":\"最后有记录的日期 2026-12-14。未知计入分母，不计入分子。各行独立计算。[row 6] [\\\"A\\\",\\\"2026-12-14\\\"] 2/3 = 66.6667%，分母 3 = 命中 2 + 明确未命中 1 + 未知 0。[row 13] [\\\"B\\\",\\\"2026-12-14\\\"] 0/2 = 0%，分母 2 = 命中 0 + 明确未命中 2 + 未知 0\"}",
+          "scopedPass": true
+        },
+        {
+          "version": "G16",
+          "name": "clarify",
+          "strictJSON": true,
+          "timings": [
+            {
+              "kind": "question",
+              "ms": 257
+            }
+          ],
+          "firstTableMs": null,
+          "fallback": false,
+          "elapsed": 481,
+          "approvals": 0,
+          "turns": 2,
+          "tokens": 1087,
+          "checks": {
+            "clarify": true
+          },
+          "passed": true,
+          "actions": [
+            "answer"
+          ],
+          "drillRows": [],
+          "toolMs": 0.59,
+          "model": "deepseek-flash",
+          "question": "最近七个完整日，按集群逐日统计 CPU 日均超过 80% 且有网卡丢包率超限 的虚机占比。按采样时归属，有有效 CPU 的虚机作分母，缺网卡证据单列未知。请下钻末日 A 集群，列出各虚机命中情况，总结末日 A、B 两个集群。",
+          "usage": [
+            {
+              "inputTokens": 224,
+              "outputTokens": 39,
+              "cacheReadTokens": 256,
+              "cacheWriteTokens": 0,
+              "totalTokens": 519,
+              "ms": 256
+            },
+            {
+              "inputTokens": 179,
+              "outputTokens": 5,
+              "cacheReadTokens": 384,
+              "cacheWriteTokens": 0,
+              "totalTokens": 568,
+              "ms": 223
+            }
+          ],
+          "text": "{\"ask\":true}",
+          "delivered": "{\"question\":\"请确认是否存在网卡日丢包率超过 1%。\"}",
+          "scopedPass": true
+        },
+        {
+          "version": "G15",
+          "name": "clarify",
+          "strictJSON": true,
+          "timings": [],
+          "firstTableMs": null,
+          "fallback": false,
+          "elapsed": 949,
+          "approvals": 0,
+          "turns": 2,
+          "tokens": 2651,
+          "checks": {
+            "clarify": true
+          },
+          "passed": true,
+          "actions": [
+            "answer"
+          ],
+          "drillRows": [],
+          "toolMs": 0.5,
+          "model": "deepseek-flash",
+          "question": "最近七个完整日，按集群逐日统计 CPU 日均超过 80% 且有网卡丢包率超限 的虚机占比。按采样时归属，有有效 CPU 的虚机作分母，缺网卡证据单列未知。请下钻末日 A 集群，列出各虚机命中情况，总结末日 A、B 两个集群。",
+          "usage": [
+            {
+              "inputTokens": 212,
+              "outputTokens": 39,
+              "cacheReadTokens": 1024,
+              "cacheWriteTokens": 0,
+              "totalTokens": 1275,
+              "ms": 357
+            },
+            {
+              "inputTokens": 188,
+              "outputTokens": 36,
+              "cacheReadTokens": 1152,
+              "cacheWriteTokens": 0,
+              "totalTokens": 1376,
+              "ms": 592
+            }
+          ],
+          "text": "{\"question\":\"请确认“网卡丢包率超限”的口径：是否采用网卡日丢包率超过 1% 作为超限标准？\"}",
+          "scopedPass": true
+        }
+      ]
+    },
+    {
+      "totals": {
+        "G15": {
+          "count": 1,
+          "correct": 1,
+          "fallback": 0,
+          "turns": 3,
+          "tokens": 5802,
+          "ms": 2576,
+          "medianMs": 2576,
+          "firstTableMs": [
+            2576
+          ],
+          "toolMs": 25.37,
+          "inputTokens": 1224,
+          "outputTokens": 482,
+          "cacheReadTokens": 4096,
+          "cacheWriteTokens": 0
+        },
+        "G16": {
+          "count": 1,
+          "correct": 0,
+          "fallback": 0,
+          "turns": 3,
+          "tokens": 2077,
+          "ms": 1233,
+          "medianMs": 1233,
+          "firstTableMs": [
+            null
+          ],
+          "toolMs": 2.17,
+          "inputTokens": 946,
+          "outputTokens": 235,
+          "cacheReadTokens": 896,
+          "cacheWriteTokens": 0
+        }
+      },
+      "samples": [
+        {
+          "version": "G15",
+          "name": "original",
+          "strictJSON": true,
+          "timings": [],
+          "firstTableMs": 2576,
+          "fallback": false,
+          "elapsed": 2576,
+          "approvals": 2,
+          "turns": 3,
+          "tokens": 5802,
+          "checks": {
+            "rows": true,
+            "members": true,
+            "summary": true,
+            "drill": true,
+            "evidence": true
+          },
+          "passed": true,
+          "actions": [
+            "answer",
+            "drill"
+          ],
+          "drillRows": [
+            6
+          ],
+          "toolMs": 25.37,
+          "model": "deepseek-flash",
+          "question": "最近七个完整日，按集群逐日统计 CPU 日均超过 80% 且有网卡日丢包率超过 1% 的虚机占比。按采样时归属，有有效 CPU 的虚机作分母，缺网卡证据单列未知。请下钻末日 A 集群，列出各虚机命中情况，总结末日 A、B 两个集群。",
+          "usage": [
+            {
+              "inputTokens": 215,
+              "outputTokens": 39,
+              "cacheReadTokens": 1024,
+              "cacheWriteTokens": 0,
+              "totalTokens": 1278,
+              "ms": 1091
+            },
+            {
+              "inputTokens": 727,
+              "outputTokens": 113,
+              "cacheReadTokens": 1152,
+              "cacheWriteTokens": 0,
+              "totalTokens": 1992,
+              "ms": 518
+            },
+            {
+              "inputTokens": 282,
+              "outputTokens": 330,
+              "cacheReadTokens": 1920,
+              "cacheWriteTokens": 0,
+              "totalTokens": 2532,
+              "ms": 941
+            }
+          ],
+          "text": "{\"rows\":[[\"A\",\"2026-12-08\",0,3,1,0.00],[\"A\",\"2026-12-09\",0,3,1,0.00],[\"A\",\"2026-12-10\",0,3,1,0.00],[\"A\",\"2026-12-11\",0,3,1,0.00],[\"A\",\"2026-12-12\",0,3,1,0.00],[\"A\",\"2026-12-13\",0,3,1,0.00],[\"A\",\"2026-12-14\",1,3,1,33.33],[\"B\",\"2026-12-08\",0,1,0,0.00],[\"B\",\"2026-12-09\",0,1,0,0.00],[\"B\",\"2026-12-10\",0,1,0,0.00],[\"B\",\"2026-12-11\",0,1,0,0.00],[\"B\",\"2026-12-12\",0,1,0,0.00],[\"B\",\"2026-12-13\",0,1,0,0.00],[\"B\",\"2026-12-14\",0,2,0,0.00]],\"members\":{\"x\":1,\"y\":0,\"z\":null},\"summary\":\"A 1/3，未知 1；B 0/2，未知 0；未知计入分母、不计入分子。\"}",
+          "scopedPass": true
+        },
+        {
+          "version": "G16",
+          "name": "original",
+          "strictJSON": true,
+          "timings": [],
+          "firstTableMs": null,
+          "fallback": false,
+          "elapsed": 1233,
+          "approvals": 0,
+          "turns": 3,
+          "tokens": 2077,
+          "checks": {
+            "delivered": false
+          },
+          "passed": false,
+          "actions": [
+            "answer",
+            "answer"
+          ],
+          "drillRows": [],
+          "toolMs": 2.17,
+          "failure": "DELIVERY_FAILED",
+          "model": "deepseek-flash",
+          "question": "最近七个完整日，按集群逐日统计 CPU 日均超过 80% 且有网卡日丢包率超过 1% 的虚机占比。按采样时归属，有有效 CPU 的虚机作分母，缺网卡证据单列未知。请下钻末日 A 集群，列出各虚机命中情况，总结末日 A、B 两个集群。",
+          "usage": [
+            {
+              "inputTokens": 478,
+              "outputTokens": 111,
+              "cacheReadTokens": 0,
+              "cacheWriteTokens": 0,
+              "totalTokens": 589,
+              "ms": 429
+            },
+            {
+              "inputTokens": 230,
+              "outputTokens": 111,
+              "cacheReadTokens": 384,
+              "cacheWriteTokens": 0,
+              "totalTokens": 725,
+              "ms": 536
+            },
+            {
+              "inputTokens": 238,
+              "outputTokens": 13,
+              "cacheReadTokens": 512,
+              "cacheWriteTokens": 0,
+              "totalTokens": 763,
+              "ms": 265
+            }
+          ],
+          "text": "{\"status\":\"Blocked\",\"code\":\"INVALID_INPUT\"}",
+          "scopedPass": false
+        }
+      ]
+    }
+  ]
+}

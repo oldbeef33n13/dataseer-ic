@@ -1,3 +1,4 @@
+import scope from '../examples/extensions/cloudops-delivery.json' with {type:'json'};
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {fixture,grade} from './answer-pairs.mjs';
@@ -29,12 +30,12 @@ async function host(t,opts={}){
   user(question);
   let tool,active=connection,approvals=0;
   const agent={session};
-  installDomainTool({tools:{register(d){tool=d}},get:()=>({request:async req=>{
+  const delivery=installDomainTool({tools:{register(d){tool=d}},get:()=>({request:async req=>{
     approvals++;
     return opts.approve?.({req,user,detach:()=>active=undefined})??'allowed-once';
   }})},s=>s===session?active:undefined);
   const call=(action,args={},signal)=>tool.execute({action,...args},{agent,signal});
-  return {call,user,agent,tool,connection,session,counts:()=>[approvals,reads]};
+  return {delivery,call,user,agent,tool,connection,session,counts:()=>[approvals,reads]};
 }
 
 test('a single approval returns verified rows, traceable summary, original drill and manual controls',async t=>{
@@ -120,4 +121,95 @@ test('correct arithmetic alone cannot pass with an invented denominator policy',
   assert.ok(checks.rows&&checks.members&&!checks.summary&&!checks.evidence);
   const fenced='```json\n'+JSON.stringify({rows,members,summary:summary.replace('不计入','计入')})+'\n```';
   assert.ok(grade('original',fenced,[],0).summary);
+});
+
+test('table before detail before final, no raw rows or members in model replies',async t=>{
+  const h=await host(t),frames=[];
+  const turn=await h.delivery.begin(h.session,f=>frames.push(f),undefined,scope);
+  assert.deepEqual(Object.keys(turn.tools()[0].parameters.properties),['action']);
+  const a=await h.call('answer');
+  assert.deepEqual(turn.tools()[0].parameters.required,['action','ref','goal','row']);
+  assert.deepEqual(frames.map(f=>f.kind),['table']);
+  assert.equal(frames[0].answer.table.length,14);
+  assert.equal(a.table,undefined);
+  assert.equal(a.summary,undefined);
+  const {row}=a.next;
+  assert.equal(frames[0].answer.table[row][1],'A');
+  assert.equal((await h.call('drill',{...a.next,row:13})).code,'DELIVERY_SCOPE');
+  frames[0].answer.table[row][3]=900;
+  assert.equal((await h.call('summarize')).code,'DELIVERY_SCOPE');
+  assert.equal((await h.call('drill',{ref:'wrong',row,goal:a.goal})).code,'DELIVERY_SCOPE');
+  assert.equal((await h.call('drill',{ref:a.next.ref,row,goal:a.next.goal})).members,undefined);
+  assert.deepEqual(turn.tools(),[]);
+  frames[1].detail.members.length=0;
+  const result=await turn.finish(JSON.stringify({ref:a.next.ref,rows:frames[0].answer.summaryRows}));
+  assert.equal(result.fallback,false);
+  assert.equal(result.answer.table[row][3],1);
+  assert.equal(result.details[0].members.length,3);
+  assert.deepEqual(frames.map(f=>f.kind),['table','detail','final']);
+  assert.deepEqual(h.counts(),[2,1]);
+  await assert.rejects(turn.finish(''),/STALE_DELIVERY/);
+});
+
+test('forged text, wrong reference, partial, duplicate or malformed selectors fall back to evidence',async t=>{
+  const h=await host(t);
+  for(const change of [v=>({...v,summary:'未知不计入分母，占比 99%'}),v=>({...v,ref:'old'}),
+    v=>({...v,rows:v.rows.slice(1)}),v=>({...v,rows:[v.rows[0],v.rows[0]]}),()=>null]){
+    const turn=await h.delivery.begin(h.session,()=>{});
+    const a=await h.call('answer');
+    const f=await turn.finish(JSON.stringify(change({ref:a.final.ref,rows:a.final.rows}))??'');
+    assert.ok(f.fallback);
+    assert.match(f.answer.summary,/未知计入分母/);
+    assert.equal(f.details.length,0);
+    assert.doesNotMatch(JSON.stringify(f),/99%/);
+  }
+});
+
+test('stale, cancelled, superseded or disconnected turns cannot deliver',async t=>{
+  for(const action of ['user','cancel','replace','close','abort','newResult']){
+    const h=await host(t),frames=[],controller=new AbortController();
+    const turn=await h.delivery.begin(h.session,f=>frames.push(f),controller.signal);
+    await h.call('answer');
+    if(action==='user')h.user('改查库存');
+    if(action==='cancel')turn.cancel();
+    if(action==='replace')await h.delivery.begin(h.session,()=>{});
+    if(action==='close')await h.connection.close();
+    if(action==='abort')controller.abort();
+    if(action==='newResult')h.connection.prepareAnswer(h.session).finish();
+    await assert.rejects(turn.finish('{}'),/STALE|abort/i);
+    assert.deepEqual(frames.map(f=>f.kind),['table']);
+  }
+});
+
+test('contract question is published once with no model substitution or approval',async t=>{
+  const h=await host(t,{name:'clarify'}),frames=[];
+  const turn=await h.delivery.begin(h.session,f=>frames.push(f));
+  await h.call('answer');
+  assert.equal((await h.call('decide')).code,'DELIVERY_SCOPE');
+  assert.deepEqual(await turn.finish('不用确认'),frames[0]);
+  assert.equal(frames.length,1);
+  assert.match(frames[0].question,/丢包/);
+  assert.deepEqual(h.counts(),[0,0]);
+});
+
+test('truncated preview cannot be drilled past its end or called the global latest',async t=>{
+  const h=await host(t,{preview:1});
+  const turn=await h.delivery.begin(h.session,()=>{});
+  const {ref,goal}=await h.call('answer');
+  assert.equal((await h.call('drill',{ref,goal,row:1})).code,'DELIVERY_SCOPE');
+  assert.match((await turn.finish('bad')).answer.summary,/不能判断全局末日/);
+});
+
+test('missing or ambiguous latest target cannot expand authorization',async t=>{
+  for(const opts of [{preview:1},{name:'missing'},{name:'ambiguous'}]){
+    const h=await host(t,opts);
+    if(opts.name)h.user(fixture('original').question.replace('下钻末日 A 集群',
+      opts.name==='missing'?'下钻末日 C 集群':'下钻末日 A 集群并下钻末日 B 集群'));
+    const turn=await h.delivery.begin(h.session,()=>{},undefined,scope);
+    const a=await h.call('answer');
+    assert.equal(a.next,undefined);
+    assert.equal((await h.call('drill',{goal:'joint',ref:a.final.ref,row:0})).code,'DELIVERY_SCOPE');
+    assert.equal((await turn.finish(JSON.stringify(a.final))).detailStatus,'unavailable');
+    assert.deepEqual(h.counts(),[1,1]);
+  }
 });

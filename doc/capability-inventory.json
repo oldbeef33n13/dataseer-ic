@@ -370,6 +370,16 @@
     "limit": "限唯一匹配的占比契约，摘要仅取可见行。下钻独立审批，模型最终措辞和格式需另验"
   },
   {
+    "id": "G16",
+    "layers": "1+N+X",
+    "title": "可信交付和分阶段工具调用",
+    "source": "vendors/dari/packages/dsh/dsh-plugin-dari/src/delivery.ts",
+    "doc": "doc/g16-delivery.md",
+    "suite": "domains",
+    "test": "tests/verified-answer.test.mjs",
+    "limit": "需宿主接入。模型下钻限扩展定义的最新日唯一目标，未启用时沿用 G15"
+  },
+  {
     "id": "考官",
     "layers": "1+N",
     "title": "独立考官服务",

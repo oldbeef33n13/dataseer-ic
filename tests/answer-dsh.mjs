@@ -1,3 +1,4 @@
+import scope from '../examples/extensions/cloudops-delivery.json' with {type:'json'};
 import assert from 'node:assert/strict';
 import {randomUUID} from 'node:crypto';
 import {readFileSync,appendFileSync,existsSync} from 'node:fs';
@@ -7,7 +8,8 @@ import {fixture,cases,grade,system} from './answer-pairs.mjs';
 import {end} from '../vendors/lab-ontology/cloudops_model/snapshot.mjs';
 
 const live=process.argv[2]==='--live';
-const baseline=process.env.IC_G14_ROOT;
+const paired=process.argv.includes('--delivery');
+const baseline=paired?process.env.IC_G15_ROOT:process.env.IC_G14_ROOT;
 const load=path=>import(pathToFileURL(resolve(path)));
 const dsh=name=>load(join(process.env.DSH_MODULES,'@deepseek-ai',name,'lib/index.js'));
 const {Context}=await dsh('cordis');
@@ -15,8 +17,9 @@ const {Session}=await dsh('dsh-session');
 const model='deepseek-flash';
 const output=process.env.IC_PAIR_LOG;
 if(live)assert.ok(output&&!existsSync(output),'Choose a fresh IC_PAIR_LOG file');
-const variants={G14:baseline,G15:process.cwd()};
-assert.ok(baseline,'Set IC_G14_ROOT to the G14 checkout');
+const variants=paired?{G15:baseline,G16:process.cwd()}:{G14:baseline,G15:process.cwd()};
+const {evaluateDelivery}=await import('./delivery-grade.mjs');
+assert.ok(baseline,'Set the baseline checkout for the selected pair');
 const runId=randomUUID();
 let adapter;
 if(live){
@@ -51,13 +54,18 @@ async function run(version,name){
       if(req.agent!==agent||req.toolName!=='dari_domain')return 'rejected';
       approvals++;return 'allowed-once';
     });
-    installDomainTool(ctx,s=>s===session?connection:undefined);
+    const host=installDomainTool(ctx,s=>s===session?connection:undefined);
     session.append('turn/start',{turn:1});
     const user={role:'user',content:[{type:'text',text:question}],source:{kind:'user',rpcId:randomUUID()}};
     session.append('user/message',user,{surfaceOp:'append'});
     const tool=ctx.tools.get('dari_domain');
-    assert.equal(tool.parameters.properties.action.enum.includes('answer'),version==='G15');
+    assert.equal(tool.parameters.properties.action.enum.includes('answer'),version!=='G14');
     const messages=[user],start=performance.now();
+    const frames=[],timings=[];
+    const delivery=version==='G16'?await host.begin(session,f=>{
+      timings.push({kind:f.kind,ms:Math.round(performance.now()-start)});
+      frames.push(f);
+    },undefined,scope):undefined;
     async function call(args){
       const t=performance.now();
       const response=await ctx.tools.execute({agent,signal:AbortSignal.timeout(30000),
@@ -68,7 +76,18 @@ async function run(version,name){
       return result;
     }
     if(!live){
-      let r=await call({action:version==='G15'?'answer':'discover'});
+      let r=await call({action:version==='G14'?'discover':'answer'});
+      if(delivery){
+        if(name!=='clarify'){
+          assert.equal(r.status,'Displayed');
+          r=await call(r.next);
+        }
+        const final=await delivery.finish(JSON.stringify(r.final??{ask:true}));
+        const {checks}=evaluateDelivery(name,frames,final,trace,approvals);
+        if(process.env.IC_DELIVERY_DEMO)await (await import("./delivery-browser.mjs")).verifyBrowser(frames,name);
+        assert.ok(Object.values(checks).every(Boolean),JSON.stringify(checks));
+        return;
+      }
       if(name==='clarify')return assert.equal(r.code,'INTENT_DECISION');
       if(version==='G14'){
         const p=await call(r.expectedPlan);
@@ -87,8 +106,8 @@ async function run(version,name){
       for(let turn=1;turn<=9;turn++){
         const content=[],before=performance.now();
         let cost;
-        for await(const chunk of adapter.stream({provider:'deepseek',model,reasoningEffort:'off',messages,system,
-          tools:[{name:tool.name,description:tool.description,parameters:tool.parameters}],signal:AbortSignal.timeout(90000)})){
+        for await(const chunk of adapter.stream({provider:'deepseek',model,reasoningEffort:'off',messages,system:delivery?.system??system,
+          tools:delivery?.tools()??[{name:tool.name,description:tool.description,parameters:tool.parameters}],signal:AbortSignal.timeout(90000)})){
           if(chunk.type==='block-end')content.push(chunk.block);
           if(chunk.type==='usage')cost=chunk.usage;
         }
@@ -104,23 +123,33 @@ async function run(version,name){
         }
       }
     }catch(e){failure=e.code??'RUN_FAILED'}
+    let final;
+    if(delivery&&!failure){
+      try{final=await delivery.finish(text)}catch{failure='DELIVERY_FAILED'}
+    }
     const elapsed=Math.round(performance.now()-start);
-    const checks=grade(name,text,trace,approvals);
+    const evaluated=delivery?evaluateDelivery(name,frames,final,trace,approvals):undefined;
+    const checks=evaluated?.checks??grade(name,text,trace,approvals);
     let strictJSON=false;
     try{JSON.parse(text);strictJSON=true}catch{}
-    const stats={version,name,strictJSON,elapsed,approvals,turns:usage.length,
+    const extra=paired?{timings,firstTableMs:name==='clarify'?null:delivery?
+      timings.find(f=>f.kind==='table')?.ms??null:checks.rows?elapsed:null,
+      detailStatus:final?.detailStatus,fallback:final?.fallback??false}:{};
+    const stats={version,name,strictJSON,...extra,elapsed,approvals,turns:usage.length,
       tokens:usage.reduce((s,c)=>s+c.totalTokens,0),checks,passed:!failure&&Object.values(checks).every(Boolean),
-      actions:trace.map(t=>t.args.action),toolMs:+trace.reduce((s,t)=>s+t.ms,0).toFixed(2),failure};
+      actions:trace.map(t=>t.args.action),drillRows:trace.filter(t=>t.args.action==='drill').map(t=>t.args.row),toolMs:+trace.reduce((s,t)=>s+t.ms,0).toFixed(2),failure};
     console.log(JSON.stringify(stats));
-    appendFileSync(output,JSON.stringify({...stats,model,question,usage,text})+'\n',{mode:0o600});
-    if(failure)throw Error('DSH request interrupted '+failure);
+    appendFileSync(output,JSON.stringify({...stats,model,question,usage,text,delivered:evaluated?.text})+'\n',{mode:0o600});
+    if(failure==='DELIVERY_FAILED')process.exitCode=1;
+    else if(failure)throw Error('DSH request interrupted '+failure);
   }finally{await connection.close();await ctx.fiber.dispose()}
 }
 const selected=process.env.IC_PAIR_CASE;
 if(selected)assert.ok(cases.includes(selected));
 for(const [i,name] of cases.entries()){
   if(selected&&selected!==name)continue;
-  const order=i%2?['G15','G14']:['G14','G15'];
+  const order=Object.keys(variants);
+  if(i%2)order.reverse();
   for(const version of order)await run(version,name);
 }
 if(!live)console.log('Paired DSH rehearsal passed');

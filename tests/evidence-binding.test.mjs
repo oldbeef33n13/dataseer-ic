@@ -1,3 +1,4 @@
+import {installDomainTool} from "../vendors/dari/packages/dsh/dsh-plugin-dari/src/domain-tool.ts";
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {createDomainRegistry} from '../vendors/dari/packages/dari-model/src/domain-runtime.ts';
@@ -31,7 +32,7 @@ async function open(t,publication=cloudPublication(synthetic(),end)){
     call('check',{ref});
     return call('submit',{ref});
   };
-  return {ask,call,execute,answer:()=>c.prepareAnswer(session).finish()};
+  return {ask,call,execute,session,c,answer:()=>c.prepareAnswer(session).finish()};
 }
 
 test('same goal name in two domains, mandatory conditions, corrected plan and bound decision',async t=>{
@@ -140,4 +141,25 @@ test('one-shot Pod answer preserves namespace grain and manual result order',asy
   assert.ok(manual.length);
   assert.deepEqual(result.table,manual.map((point,i)=>result.columns.map(k=>
     k==='row'?i:k==='misses'?point[result.columns.at(-4)]-point[result.columns.at(-5)]-point[result.columns.at(-3)]:point[k])));
+});
+
+test('Pod delivery preserves namespace and rejects publication replacement during final refresh',async t=>{
+  const {ask,session,c}=await open(t);
+  ask(pod);
+  let tool,active=c,replace=false;
+  const frames=[];
+  const host=installDomainTool({tools:{register(d){tool=d}},get:()=>({request:async()=>'allowed-once'})},
+    s=>s===session?active:undefined,async()=>{if(replace)active=undefined});
+  const exec={agent:{session}};
+  const first=await host.begin(session,f=>frames.push(f));
+  const a=await tool.execute({action:'answer'},exec);
+  const final=await first.finish(JSON.stringify(a.final));
+  assert.ok(final.answer.columns.some(k=>k.includes('namespace')));
+  assert.equal(final.answer.domain,'kubernetes');
+  assert.equal(final.fallback,false);
+  const next=await host.begin(session,f=>frames.push(f));
+  const b=await tool.execute({action:'answer'},exec);
+  replace=true;
+  await assert.rejects(next.finish(JSON.stringify(b.final)),/STALE_DELIVERY/);
+  assert.deepEqual(frames.map(f=>f.kind),['table','final','table']);
 });

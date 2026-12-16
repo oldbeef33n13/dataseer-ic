@@ -663,3 +663,12 @@ test-answer-pairs:
 
 test-answer-pairs-live:
     node tests/answer-dsh.mjs --live
+
+test-delivery-pairs:
+    node tests/answer-dsh.mjs --delivery
+
+test-delivery-pairs-live:
+    node tests/answer-dsh.mjs --live --delivery
+
+test-delivery-browser output:
+    IC_DELIVERY_DEMO={{quote(output)}} node tests/answer-dsh.mjs --delivery

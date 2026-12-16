@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DataSeer · 虚机运维回放</title>
+<style>
+body{font:15px/1.6 system-ui,sans-serif;background:#f2f6fa;color:#19314a;max-width:1050px;margin:3vw auto;padding:0 16px}
+header{color:#156863;font-weight:650}h1{font-size:24px;margin:12px 0 3px}header button{float:right}
+main{background:white;padding:12px 22px 24px;border-radius:14px;box-shadow:0 3px 18px #213e6210}
+main>div,article{overflow:auto}table{width:100%;border-collapse:collapse;white-space:nowrap;font-variant-numeric:tabular-nums}
+th,td{padding:5px 10px;text-align:right;border-bottom:1px solid #e6ecf3}th{background:#ecf4fa}td:first-child,th:first-child{text-align:left}
+tr:has(button),tr:hover{background:#e5f8f1}button{border:0;background:#096d67;color:white;border-radius:6px;padding:5px 10px;cursor:pointer;margin-left:8px}
+[role=status]{color:#096d67}section p{line-height:1.9;overflow-wrap:anywhere}h3{margin-bottom:4px}
+</style>
+<header>DATASEER　/　虚机运维　·　合成数据回放<button id="play">重新播放</button></header>
+<h1>CPU 日均超过 80% 且存在网卡日丢包率超过 1% 的虚机占比</h1>
+<p>按采样时集群归属，分母为当日有效 CPU 虚机。末日 A 集群可查看已授权明细。使用 G16 实测时间回放，无在线请求。</p>
+<main></main>
+<script>
+/*VIEW*/
+const labels={row:'行号',cluster_id:'集群',day:'日期',hits:'命中',total:'分母',unknown:'未知',misses:'未命中',share:'占比',vm_id:'虚机',hit:'命中'};
+function replay(data){
+  let timers=[];
+  const start=()=>{
+    timers.forEach(clearTimeout);
+    const receive=deliveryView(document.querySelector('main'),labels);
+    timers=data.map(([ms,frame])=>setTimeout(()=>receive(frame),ms));
+  };
+  document.querySelector('#play').onclick=start;
+  start();
+}
+/*REPLAY*/
+</script></html>
