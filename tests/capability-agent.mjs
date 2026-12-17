@@ -454,7 +454,7 @@ try {
     const threshold={...daily,result:'share',condition,denominator:'valid_subjects',drill:requested};
     const both={subject:'六域设备',groupBy:['site'],result:'share',statuses:['alarm','online'],drill:requested};
     for(const [intent,code,args=windowArgs] of [
-      [{...threshold,metric:'单板CPU利用率'},'UNKNOWN_METRIC'],
+      [{...threshold,metric:'插槽CPU利用率'},'UNKNOWN_METRIC'],
       [{...threshold,denominator:'all'},'INCOMPATIBLE_POLICY'],
       [{...daily,result:'share',condition},'DENOMINATOR_REQUIRED'],
       [{...threshold,condition:{...condition,operator:'>='}},'UNSUPPORTED_CONDITION'],
@@ -894,7 +894,7 @@ try {
       assert.equal((await planIntent(current('服务器','虚拟机'))).code,'UNSUPPORTED_RELATION');
       const slotCount=await deliverIntent({...portCount,related:{...related,subject:'网络插槽'}},windowArgs);
       assert.deepEqual(slotCount.payload.table.typedRows,[['A','2026-12-08','p',100,2]]);
-      const slotIntent={...compare,related:{...compare.related,subject:'网络插槽',metrics:['插槽部件温度','单板CPU利用率']}};
+      const slotIntent={...compare,related:{...compare.related,subject:'网络插槽',metrics:['插槽部件温度','插槽CPU利用率']}};
       const slots=await deliverIntent(slotIntent,windowArgs);
       assert.equal(slots.evidence.partIdentity,'slot_id');
       assert.equal(slots.evidence.partSampleIdentity,'native_id');

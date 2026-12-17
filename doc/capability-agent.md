@@ -537,7 +537,7 @@ plan 的 evidence.capability 给出输出键、时间、单位、分母、明细
     "subject":"网络设备", "groupBy":["site","day","device"],
     "metric":"网络设备整机 CPU 利用率", "result":"compare",
     "related":{"subject":"网络插槽","attribution":"current","weight":"subject",
-      "metrics":["插槽部件温度","单板CPU利用率"]},
+      "metrics":["插槽部件温度","插槽CPU利用率"]},
     "drill":["contributors"]
   }
 }
