@@ -1,0 +1,1553 @@
+{
+  "casesSha256": "c4ef010817fc9ab62cbe0a21594cda99905f4be806706cebe5626123eb66efcd",
+  "common": [
+    1,
+    8,
+    9,
+    10,
+    13
+  ],
+  "g39": {
+    "all": {
+      "n": 16,
+      "done": 13,
+      "correct": 13,
+      "tokens": 1710863,
+      "reserved": 0,
+      "requests": 130,
+      "helperTokens": 96153,
+      "mainCacheRead": 1456512,
+      "knowledgeCalls": 52,
+      "preview": 0,
+      "meanMs": 12023,
+      "p95Ms": 29396,
+      "mainModelMs": 9822,
+      "correctCardMs": 9509,
+      "phasesMs": {
+        "knowledge": 7555,
+        "draft": 2393,
+        "check": 421,
+        "submit": 1041,
+        "other": 62,
+        "finish": 551,
+        "wait": 0
+      }
+    },
+    "complex": {
+      "n": 10,
+      "done": 7,
+      "correct": 7,
+      "tokens": 1638429,
+      "reserved": 0,
+      "requests": 120,
+      "helperTokens": 96153,
+      "mainCacheRead": 1388416,
+      "knowledgeCalls": 52,
+      "preview": 0,
+      "meanMs": 17986,
+      "p95Ms": 29396,
+      "mainModelMs": 14685,
+      "correctCardMs": 16279,
+      "phasesMs": {
+        "knowledge": 12087,
+        "draft": 3829,
+        "check": 673,
+        "submit": 804,
+        "other": 0,
+        "finish": 593,
+        "wait": 0
+      }
+    },
+    "native": {
+      "n": 10,
+      "done": 7,
+      "correct": 7,
+      "tokens": 1638429,
+      "reserved": 0,
+      "requests": 120,
+      "helperTokens": 96153,
+      "mainCacheRead": 1388416,
+      "knowledgeCalls": 52,
+      "preview": 0,
+      "meanMs": 17986,
+      "p95Ms": 29396,
+      "mainModelMs": 14685,
+      "correctCardMs": 16279,
+      "phasesMs": {
+        "knowledge": 12087,
+        "draft": 3829,
+        "check": 673,
+        "submit": 804,
+        "other": 0,
+        "finish": 593,
+        "wait": 0
+      }
+    },
+    "pairedNative": {
+      "n": 5,
+      "done": 5,
+      "correct": 5,
+      "tokens": 822661,
+      "reserved": 0,
+      "requests": 63,
+      "helperTokens": 50408,
+      "mainCacheRead": 702080,
+      "knowledgeCalls": 24,
+      "preview": 0,
+      "meanMs": 15469,
+      "p95Ms": 22088,
+      "mainModelMs": 12835,
+      "correctCardMs": 14664,
+      "phasesMs": {
+        "knowledge": 9566,
+        "draft": 3108,
+        "check": 860,
+        "submit": 1122,
+        "other": 0,
+        "finish": 813,
+        "wait": 0
+      }
+    },
+    "rows": [
+      {
+        "n": 1,
+        "native": true,
+        "tools": [
+          "skill",
+          "dari_vocab",
+          "dari_kg_discover",
+          "dari_kg_info",
+          "dari_kg_info",
+          "dari_kg_info",
+          "dari_kg_info",
+          "dari_kg_info",
+          "glob",
+          "read",
+          "write",
+          "dari_check",
+          "dari_submit"
+        ],
+        "requests": 16,
+        "tokens": 243445,
+        "first": 21165,
+        "ms": 22088,
+        "projections": [
+          {
+            "removed": 12,
+            "bytes": 38604
+          },
+          {
+            "removed": 12,
+            "bytes": 38604
+          }
+        ],
+        "done": true,
+        "correct": true,
+        "reserved": 0,
+        "helperTokens": 10053,
+        "timeoutMs": 0,
+        "cacheRead": 214784,
+        "modelMs": 16721,
+        "preview": false,
+        "knowledgeCalls": 7,
+        "stages": {
+          "knowledge": 16296,
+          "draft": 2920,
+          "check": 824,
+          "submit": 1116,
+          "other": 0,
+          "finish": 932,
+          "wait": 0
+        },
+        "tool": "dari_submit",
+        "data": true
+      },
+      {
+        "n": 2,
+        "native": false,
+        "tools": [
+          "ask_user_question",
+          "dari_answer"
+        ],
+        "requests": 3,
+        "tokens": 21929,
+        "first": 2136,
+        "ms": 2931,
+        "projections": [],
+        "done": true,
+        "correct": true,
+        "reserved": 0,
+        "helperTokens": 0,
+        "timeoutMs": 0,
+        "cacheRead": 20736,
+        "modelMs": 2177,
+        "preview": false,
+        "knowledgeCalls": 0,
+        "stages": {
+          "knowledge": 0,
+          "draft": 0,
+          "check": 0,
+          "submit": 1134,
+          "other": 993,
+          "finish": 804,
+          "wait": 0
+        },
+        "tool": "dari_answer",
+        "data": true
+      },
+      {
+        "n": 3,
+        "native": false,
+        "tools": [
+          "dari_answer"
+        ],
+        "requests": 2,
+        "tokens": 14381,
+        "first": 1069,
+        "ms": 1728,
+        "projections": [],
+        "done": true,
+        "correct": true,
+        "reserved": 0,
+        "helperTokens": 0,
+        "timeoutMs": 0,
+        "cacheRead": 13568,
+        "modelMs": 1451,
+        "preview": false,
+        "knowledgeCalls": 0,
+        "stages": {
+          "knowledge": 0,
+          "draft": 0,
+          "check": 0,
+          "submit": 1060,
+          "other": 0,
+          "finish": 668,
+          "wait": 0
+        },
+        "tool": "dari_answer",
+        "data": true
+      },
+      {
+        "n": 4,
+        "native": false,
+        "tools": [
+          "dari_answer"
+        ],
+        "requests": 2,
+        "tokens": 14595,
+        "first": 1167,
+        "ms": 2554,
+        "projections": [],
+        "done": true,
+        "correct": true,
+        "reserved": 0,
+        "helperTokens": 0,
+        "timeoutMs": 0,
+        "cacheRead": 13568,
+        "modelMs": 2330,
+        "preview": false,
+        "knowledgeCalls": 0,
+        "stages": {
+          "knowledge": 0,
+          "draft": 0,
+          "check": 0,
+          "submit": 1160,
+          "other": 0,
+          "finish": 1394,
+          "wait": 0
+        },
+        "tool": "dari_answer",
+        "data": true
+      },
+      {
+        "n": 5,
+        "native": false,
+        "tools": [
+          "dari_answer"
+        ],
+        "requests": 1,
+        "tokens": 7086,
+        "first": 1129,
+        "ms": 1130,
+        "projections": [],
+        "done": true,
+        "correct": true,
+        "reserved": 0,
+        "helperTokens": 0,
+        "timeoutMs": 0,
+        "cacheRead": 6528,
+        "modelMs": 736,
+        "preview": false,
+        "knowledgeCalls": 0,
+        "stages": {
+          "knowledge": 0,
+          "draft": 0,
+          "check": 0,
+          "submit": 1124,
+          "other": 0,
+          "finish": 6,
+          "wait": 0
+        },
+        "tool": "dari_answer",
+        "data": true
+      },
+      {
+        "n": 6,
+        "native": false,
+        "tools": [
+          "dari_answer"
+        ],
+        "requests": 1,
+        "tokens": 7249,
+        "first": 2894,
+        "ms": 2894,
+        "projections": [
+          {
+            "removed": 3,
+            "bytes": 3719
+          }
+        ],
+        "done": true,
+        "correct": true,
+        "reserved": 0,
+        "helperTokens": 0,
+        "timeoutMs": 0,
+        "cacheRead": 6784,
+        "modelMs": 2583,
+        "preview": false,
+        "knowledgeCalls": 0,
+        "stages": {
+          "knowledge": 0,
+          "draft": 0,
+          "check": 0,
+          "submit": 2888,
+          "other": 0,
+          "finish": 6,
+          "wait": 0
+        },
+        "tool": "dari_answer",
+        "data": true
+      },
+      {
+        "n": 7,
+        "native": false,
+        "tools": [
+          "dari_answer"
+        ],
+        "requests": 1,
+        "tokens": 7194,
+        "first": 1262,
+        "ms": 1262,
+        "projections": [
+          {
+            "removed": 6,
+            "bytes": 8169
+          }
+        ],
+        "done": true,
+        "correct": true,
+        "reserved": 0,
+        "helperTokens": 0,
+        "timeoutMs": 0,
+        "cacheRead": 6912,
+        "modelMs": 1037,
+        "preview": false,
+        "knowledgeCalls": 0,
+        "stages": {
+          "knowledge": 0,
+          "draft": 0,
+          "check": 0,
+          "submit": 1250,
+          "other": 0,
+          "finish": 12,
+          "wait": 0
+        },
+        "tool": "dari_answer",
+        "data": true
+      },
+      {
+        "n": 8,
+        "native": true,
+        "tools": [
+          "skill",
+          "dari_vocab",
+          "dari_kg_discover",
+          "dari_kg_info",
+          "write",
+          "dari_check",
+          "dari_submit"
+        ],
+        "requests": 10,
+        "tokens": 111967,
+        "first": 9037,
+        "ms": 9927,
+        "projections": [
+          {
+            "removed": 4,
+            "bytes": 3669
+          },
+          {
+            "removed": 4,
+            "bytes": 3669
+          }
+        ],
+        "done": true,
+        "correct": true,
+        "reserved": 0,
+        "helperTokens": 10079,
+        "timeoutMs": 0,
+        "cacheRead": 92288,
+        "modelMs": 8170,
+        "preview": false,
+        "knowledgeCalls": 3,
+        "stages": {
+          "knowledge": 4843,
+          "draft": 2006,
+          "check": 725,
+          "submit": 1457,
+          "other": 0,
+          "finish": 896,
+          "wait": 0
+        },
+        "tool": "dari_submit",
+        "data": true
+      },
+      {
+        "n": 9,
+        "native": true,
+        "tools": [
+          "skill",
+          "dari_vocab",
+          "dari_kg_discover",
+          "dari_kg_info",
+          "write",
+          "dari_check",
+          "dari_kg_info",
+          "dari_submit"
+        ],
+        "requests": 11,
+        "tokens": 129195,
+        "first": 8967,
+        "ms": 9633,
+        "projections": [
+          {
+            "removed": 4,
+            "bytes": 3509
+          },
+          {
+            "removed": 6,
+            "bytes": 18310
+          }
+        ],
+        "done": true,
+        "correct": true,
+        "reserved": 0,
+        "helperTokens": 10067,
+        "timeoutMs": 0,
+        "cacheRead": 105600,
+        "modelMs": 7987,
+        "preview": false,
+        "knowledgeCalls": 4,
+        "stages": {
+          "knowledge": 5055,
+          "draft": 2411,
+          "check": 619,
+          "submit": 877,
+          "other": 0,
+          "finish": 671,
+          "wait": 0
+        },
+        "tool": "dari_submit",
+        "data": true
+      },
+      {
+        "n": 10,
+        "native": true,
+        "tools": [
+          "skill",
+          "dari_vocab",
+          "dari_kg_discover",
+          "dari_kg_info",
+          "dari_kg_info",
+          "dari_kg_info",
+          "dari_kg_info",
+          "write",
+          "dari_check",
+          "dari_submit"
+        ],
+        "requests": 13,
+        "tokens": 159406,
+        "first": 13948,
+        "ms": 14681,
+        "projections": [
+          {
+            "removed": 8,
+            "bytes": 9578
+          },
+          {
+            "removed": 8,
+            "bytes": 9578
+          }
+        ],
+        "done": true,
+        "correct": true,
+        "reserved": 0,
+        "helperTokens": 10083,
+        "timeoutMs": 0,
+        "cacheRead": 136576,
+        "modelMs": 12330,
+        "preview": false,
+        "knowledgeCalls": 6,
+        "stages": {
+          "knowledge": 8754,
+          "draft": 3588,
+          "check": 570,
+          "submit": 1027,
+          "other": 0,
+          "finish": 742,
+          "wait": 0
+        },
+        "tool": "dari_submit",
+        "data": true
+      },
+      {
+        "n": 11,
+        "native": true,
+        "tools": [
+          "skill",
+          "dari_vocab",
+          "working_directory",
+          "dari_kg_discover",
+          "dari_kg_info",
+          "write",
+          "dari_check",
+          "dari_submit"
+        ],
+        "requests": 10,
+        "tokens": 113601,
+        "first": 12105,
+        "ms": 13061,
+        "projections": [
+          {
+            "removed": 4,
+            "bytes": 4949
+          },
+          {
+            "removed": 4,
+            "bytes": 4949
+          }
+        ],
+        "done": true,
+        "correct": true,
+        "reserved": 0,
+        "helperTokens": 10118,
+        "timeoutMs": 0,
+        "cacheRead": 93440,
+        "modelMs": 10997,
+        "preview": false,
+        "knowledgeCalls": 3,
+        "stages": {
+          "knowledge": 6562,
+          "draft": 2229,
+          "check": 1882,
+          "submit": 1427,
+          "other": 0,
+          "finish": 961,
+          "wait": 0
+        },
+        "tool": "dari_submit",
+        "data": true
+      },
+      {
+        "n": 12,
+        "native": true,
+        "tools": [
+          "skill",
+          "dari_capability",
+          "dari_capability",
+          "dari_vocab",
+          "dari_kg_discover",
+          "dari_kg_info",
+          "working_directory",
+          "glob",
+          "dari_kg_info",
+          "dari_kg_info",
+          "write",
+          "dari_check",
+          "dari_submit"
+        ],
+        "requests": 14,
+        "tokens": 198281,
+        "first": 28531,
+        "ms": 29396,
+        "projections": [
+          {
+            "removed": 8,
+            "bytes": 17437
+          },
+          {
+            "removed": 8,
+            "bytes": 17437
+          }
+        ],
+        "done": true,
+        "correct": true,
+        "reserved": 0,
+        "helperTokens": 5177,
+        "timeoutMs": 0,
+        "cacheRead": 177536,
+        "modelMs": 17095,
+        "preview": false,
+        "knowledgeCalls": 5,
+        "stages": {
+          "knowledge": 21021,
+          "draft": 5953,
+          "check": 552,
+          "submit": 1000,
+          "other": 0,
+          "finish": 870,
+          "wait": 0
+        },
+        "tool": "dari_submit",
+        "data": true
+      },
+      {
+        "n": 13,
+        "native": true,
+        "tools": [
+          "skill",
+          "dari_capability",
+          "dari_capability",
+          "dari_vocab",
+          "dari_kg_discover",
+          "dari_kg_info",
+          "dari_kg_info",
+          "glob",
+          "read",
+          "write",
+          "dari_check",
+          "dari_submit"
+        ],
+        "requests": 13,
+        "tokens": 178648,
+        "first": 20202,
+        "ms": 21016,
+        "projections": [
+          {
+            "removed": 4,
+            "bytes": 13831
+          },
+          {
+            "removed": 4,
+            "bytes": 13831
+          }
+        ],
+        "done": true,
+        "correct": true,
+        "reserved": 0,
+        "helperTokens": 10126,
+        "timeoutMs": 0,
+        "cacheRead": 152832,
+        "modelMs": 18965,
+        "preview": false,
+        "knowledgeCalls": 4,
+        "stages": {
+          "knowledge": 12884,
+          "draft": 4615,
+          "check": 1560,
+          "submit": 1132,
+          "other": 0,
+          "finish": 825,
+          "wait": 0
+        },
+        "tool": "dari_submit",
+        "data": true
+      },
+      {
+        "n": 14,
+        "native": true,
+        "tools": [
+          "skill",
+          "dari_vocab",
+          "glob",
+          "read",
+          "dari_kg_discover",
+          "dari_kg_discover",
+          "dari_kg_info",
+          "dari_kg_discover",
+          "dari_kg_info",
+          "dari_kg_info",
+          "dari_kg_info",
+          "dari_kg_info",
+          "write"
+        ],
+        "requests": 11,
+        "tokens": 186172,
+        "stop": "TURN_LIMIT",
+        "first": null,
+        "ms": 27598,
+        "projections": [],
+        "done": false,
+        "correct": false,
+        "reserved": 0,
+        "helperTokens": 10131,
+        "timeoutMs": 0,
+        "cacheRead": 153600,
+        "modelMs": 25351,
+        "preview": false,
+        "knowledgeCalls": 9,
+        "stages": {
+          "knowledge": 23216,
+          "draft": 4365,
+          "check": 0,
+          "submit": 0,
+          "other": 0,
+          "finish": 17,
+          "wait": 0
+        },
+        "failure": "ERR_ASSERTION"
+      },
+      {
+        "n": 15,
+        "native": true,
+        "tools": [
+          "skill",
+          "dari_capability",
+          "dari_vocab",
+          "dari_kg_discover",
+          "dari_kg_info",
+          "dari_kg_info",
+          "working_directory",
+          "glob",
+          "read",
+          "dari_kg_info",
+          "write"
+        ],
+        "requests": 13,
+        "tokens": 201882,
+        "stop": "TURN_LIMIT",
+        "first": null,
+        "ms": 20377,
+        "projections": [],
+        "done": false,
+        "correct": false,
+        "reserved": 0,
+        "helperTokens": 10132,
+        "timeoutMs": 0,
+        "cacheRead": 172672,
+        "modelMs": 18659,
+        "preview": false,
+        "knowledgeCalls": 5,
+        "stages": {
+          "knowledge": 12013,
+          "draft": 8351,
+          "check": 0,
+          "submit": 0,
+          "other": 0,
+          "finish": 13,
+          "wait": 0
+        },
+        "failure": "ERR_ASSERTION"
+      },
+      {
+        "n": 16,
+        "native": true,
+        "tools": [
+          "skill",
+          "working_directory",
+          "dari_vocab",
+          "dari_kg_discover",
+          "glob",
+          "read",
+          "dari_kg_info",
+          "dari_kg_info",
+          "dari_kg_info",
+          "dari_kg_routes",
+          "ask_user_question"
+        ],
+        "requests": 9,
+        "tokens": 115832,
+        "first": 12087,
+        "ms": 12087,
+        "projections": [],
+        "done": false,
+        "correct": false,
+        "reserved": 0,
+        "helperTokens": 10187,
+        "timeoutMs": 0,
+        "cacheRead": 89088,
+        "modelMs": 10570,
+        "preview": false,
+        "knowledgeCalls": 6,
+        "stages": {
+          "knowledge": 10230,
+          "draft": 1856,
+          "check": 0,
+          "submit": 0,
+          "other": 1,
+          "finish": 0,
+          "wait": 0
+        },
+        "failure": "ERR_ASSERTION"
+      }
+    ]
+  },
+  "g40": {
+    "all": {
+      "n": 16,
+      "done": 12,
+      "correct": 12,
+      "tokens": 1480925,
+      "reserved": 35791,
+      "requests": 110,
+      "helperTokens": 86144,
+      "mainCacheRead": 1248000,
+      "knowledgeCalls": 40,
+      "preview": 7,
+      "meanMs": 13590,
+      "p95Ms": 45145,
+      "mainModelMs": 8358,
+      "correctCardMs": 9433,
+      "phasesMs": {
+        "knowledge": 5897,
+        "draft": 2445,
+        "check": 366,
+        "submit": 1656,
+        "other": 57,
+        "finish": 356,
+        "wait": 2814
+      }
+    },
+    "complex": {
+      "n": 10,
+      "done": 6,
+      "correct": 6,
+      "tokens": 1408752,
+      "reserved": 35791,
+      "requests": 100,
+      "helperTokens": 86144,
+      "mainCacheRead": 1179648,
+      "knowledgeCalls": 40,
+      "preview": 7,
+      "meanMs": 19343,
+      "p95Ms": 45145,
+      "mainModelMs": 11132,
+      "correctCardMs": 15137,
+      "phasesMs": {
+        "knowledge": 9435,
+        "draft": 3912,
+        "check": 585,
+        "submit": 506,
+        "other": 0,
+        "finish": 403,
+        "wait": 4502
+      }
+    },
+    "native": {
+      "n": 9,
+      "done": 6,
+      "correct": 6,
+      "tokens": 1408752,
+      "reserved": 0,
+      "requests": 99,
+      "helperTokens": 86144,
+      "mainCacheRead": 1179648,
+      "knowledgeCalls": 40,
+      "preview": 7,
+      "meanMs": 16476,
+      "p95Ms": 34275,
+      "mainModelMs": 12369,
+      "correctCardMs": 15137,
+      "phasesMs": {
+        "knowledge": 10483,
+        "draft": 4347,
+        "check": 650,
+        "submit": 563,
+        "other": 0,
+        "finish": 434,
+        "wait": 0
+      }
+    },
+    "pairedNative": {
+      "n": 5,
+      "done": 5,
+      "correct": 5,
+      "tokens": 712601,
+      "reserved": 0,
+      "requests": 55,
+      "helperTokens": 50371,
+      "mainCacheRead": 590336,
+      "knowledgeCalls": 15,
+      "preview": 5,
+      "meanMs": 16456,
+      "p95Ms": 34275,
+      "mainModelMs": 10555,
+      "correctCardMs": 15840,
+      "phasesMs": {
+        "knowledge": 9748,
+        "draft": 4396,
+        "check": 828,
+        "submit": 861,
+        "other": 0,
+        "finish": 623,
+        "wait": 0
+      }
+    },
+    "rows": [
+      {
+        "n": 1,
+        "native": true,
+        "tools": [
+          "skill",
+          "dari_vocab",
+          "dari_kg_info",
+          "dari_kg_info",
+          "dari_kg_info",
+          "write",
+          "dari_check",
+          "edit",
+          "edit",
+          "dari_check",
+          "dari_submit"
+        ],
+        "requests": 14,
+        "tokens": 208572,
+        "first": 15778,
+        "ms": 16480,
+        "projections": [
+          {
+            "removed": 6,
+            "bytes": 30192
+          },
+          {
+            "removed": 6,
+            "bytes": 30192
+          }
+        ],
+        "done": true,
+        "correct": true,
+        "reserved": 0,
+        "helperTokens": 10110,
+        "timeoutMs": 0,
+        "cacheRead": 177024,
+        "modelMs": 13572,
+        "preview": true,
+        "knowledgeCalls": 4,
+        "stages": {
+          "knowledge": 8610,
+          "draft": 4839,
+          "check": 1228,
+          "submit": 1097,
+          "other": 0,
+          "finish": 706,
+          "wait": 0
+        },
+        "tool": "dari_submit",
+        "data": true
+      },
+      {
+        "n": 2,
+        "native": false,
+        "tools": [
+          "ask_user_question",
+          "dari_answer"
+        ],
+        "requests": 3,
+        "tokens": 22032,
+        "first": 1714,
+        "ms": 2275,
+        "projections": [],
+        "done": true,
+        "correct": true,
+        "reserved": 0,
+        "helperTokens": 0,
+        "timeoutMs": 0,
+        "cacheRead": 20864,
+        "modelMs": 1796,
+        "preview": false,
+        "knowledgeCalls": 0,
+        "stages": {
+          "knowledge": 0,
+          "draft": 0,
+          "check": 0,
+          "submit": 804,
+          "other": 905,
+          "finish": 566,
+          "wait": 0
+        },
+        "tool": "dari_answer",
+        "data": true
+      },
+      {
+        "n": 3,
+        "native": false,
+        "tools": [
+          "dari_answer"
+        ],
+        "requests": 2,
+        "tokens": 14310,
+        "first": 492,
+        "ms": 1110,
+        "projections": [],
+        "done": true,
+        "correct": true,
+        "reserved": 0,
+        "helperTokens": 0,
+        "timeoutMs": 0,
+        "cacheRead": 13568,
+        "modelMs": 951,
+        "preview": false,
+        "knowledgeCalls": 0,
+        "stages": {
+          "knowledge": 0,
+          "draft": 0,
+          "check": 0,
+          "submit": 487,
+          "other": 0,
+          "finish": 623,
+          "wait": 0
+        },
+        "tool": "dari_answer",
+        "data": true
+      },
+      {
+        "n": 4,
+        "native": false,
+        "tools": [
+          "dari_answer"
+        ],
+        "requests": 2,
+        "tokens": 14356,
+        "first": 697,
+        "ms": 1149,
+        "projections": [],
+        "done": true,
+        "correct": true,
+        "reserved": 0,
+        "helperTokens": 0,
+        "timeoutMs": 0,
+        "cacheRead": 13568,
+        "modelMs": 990,
+        "preview": false,
+        "knowledgeCalls": 0,
+        "stages": {
+          "knowledge": 0,
+          "draft": 0,
+          "check": 0,
+          "submit": 692,
+          "other": 0,
+          "finish": 457,
+          "wait": 0
+        },
+        "tool": "dari_answer",
+        "data": true
+      },
+      {
+        "n": 5,
+        "native": false,
+        "tools": [
+          "dari_answer"
+        ],
+        "requests": 1,
+        "tokens": 7099,
+        "first": 1079,
+        "ms": 1080,
+        "projections": [],
+        "done": true,
+        "correct": true,
+        "reserved": 0,
+        "helperTokens": 0,
+        "timeoutMs": 0,
+        "cacheRead": 6528,
+        "modelMs": 704,
+        "preview": false,
+        "knowledgeCalls": 0,
+        "stages": {
+          "knowledge": 0,
+          "draft": 0,
+          "check": 0,
+          "submit": 1074,
+          "other": 0,
+          "finish": 6,
+          "wait": 0
+        },
+        "tool": "dari_answer",
+        "data": true
+      },
+      {
+        "n": 6,
+        "native": false,
+        "tools": [
+          "dari_answer"
+        ],
+        "requests": 1,
+        "tokens": 7221,
+        "first": 1109,
+        "ms": 1109,
+        "projections": [
+          {
+            "removed": 3,
+            "bytes": 3570
+          }
+        ],
+        "done": true,
+        "correct": true,
+        "reserved": 0,
+        "helperTokens": 0,
+        "timeoutMs": 0,
+        "cacheRead": 6912,
+        "modelMs": 885,
+        "preview": false,
+        "knowledgeCalls": 0,
+        "stages": {
+          "knowledge": 0,
+          "draft": 0,
+          "check": 0,
+          "submit": 1103,
+          "other": 0,
+          "finish": 6,
+          "wait": 0
+        },
+        "tool": "dari_answer",
+        "data": true
+      },
+      {
+        "n": 7,
+        "native": false,
+        "tools": [
+          "dari_answer"
+        ],
+        "requests": 1,
+        "tokens": 7155,
+        "first": 17285,
+        "ms": 17286,
+        "projections": [
+          {
+            "removed": 6,
+            "bytes": 7693
+          }
+        ],
+        "done": true,
+        "correct": true,
+        "reserved": 0,
+        "helperTokens": 0,
+        "timeoutMs": 0,
+        "cacheRead": 6912,
+        "modelMs": 17082,
+        "preview": false,
+        "knowledgeCalls": 0,
+        "stages": {
+          "knowledge": 0,
+          "draft": 0,
+          "check": 0,
+          "submit": 17280,
+          "other": 0,
+          "finish": 6,
+          "wait": 0
+        },
+        "tool": "dari_answer",
+        "data": true
+      },
+      {
+        "n": 8,
+        "native": true,
+        "tools": [
+          "skill",
+          "working_directory",
+          "dari_vocab",
+          "glob",
+          "dari_kg_info",
+          "read",
+          "dari_kg_info",
+          "dari_kg_info",
+          "write",
+          "dari_check",
+          "dari_submit"
+        ],
+        "requests": 11,
+        "tokens": 142054,
+        "first": 11013,
+        "ms": 11456,
+        "projections": [
+          {
+            "removed": 2,
+            "bytes": 3244
+          },
+          {
+            "removed": 2,
+            "bytes": 3244
+          }
+        ],
+        "done": true,
+        "correct": true,
+        "reserved": 0,
+        "helperTokens": 10085,
+        "timeoutMs": 0,
+        "cacheRead": 119168,
+        "modelMs": 9850,
+        "preview": true,
+        "knowledgeCalls": 4,
+        "stages": {
+          "knowledge": 3274,
+          "draft": 6517,
+          "check": 438,
+          "submit": 780,
+          "other": 0,
+          "finish": 447,
+          "wait": 0
+        },
+        "tool": "dari_submit",
+        "data": true
+      },
+      {
+        "n": 9,
+        "native": true,
+        "tools": [
+          "skill",
+          "dari_vocab",
+          "dari_kg_info",
+          "write",
+          "dari_check",
+          "dari_submit"
+        ],
+        "requests": 9,
+        "tokens": 102223,
+        "first": 9421,
+        "ms": 9949,
+        "projections": [
+          {
+            "removed": 2,
+            "bytes": 2666
+          },
+          {
+            "removed": 2,
+            "bytes": 2666
+          }
+        ],
+        "done": true,
+        "correct": true,
+        "reserved": 0,
+        "helperTokens": 10041,
+        "timeoutMs": 0,
+        "cacheRead": 81792,
+        "modelMs": 7978,
+        "preview": true,
+        "knowledgeCalls": 2,
+        "stages": {
+          "knowledge": 5147,
+          "draft": 2882,
+          "check": 571,
+          "submit": 815,
+          "other": 0,
+          "finish": 534,
+          "wait": 0
+        },
+        "tool": "dari_submit",
+        "data": true
+      },
+      {
+        "n": 10,
+        "native": true,
+        "tools": [
+          "skill",
+          "dari_vocab",
+          "working_directory",
+          "dari_kg_info",
+          "write",
+          "dari_check",
+          "dari_submit"
+        ],
+        "requests": 9,
+        "tokens": 102620,
+        "first": 9347,
+        "ms": 10120,
+        "projections": [
+          {
+            "removed": 2,
+            "bytes": 3320
+          },
+          {
+            "removed": 2,
+            "bytes": 3320
+          }
+        ],
+        "done": true,
+        "correct": true,
+        "reserved": 0,
+        "helperTokens": 10091,
+        "timeoutMs": 0,
+        "cacheRead": 81408,
+        "modelMs": 8757,
+        "preview": true,
+        "knowledgeCalls": 2,
+        "stages": {
+          "knowledge": 3598,
+          "draft": 4319,
+          "check": 666,
+          "submit": 756,
+          "other": 0,
+          "finish": 781,
+          "wait": 0
+        },
+        "tool": "dari_submit",
+        "data": true
+      },
+      {
+        "n": 11,
+        "native": false,
+        "tools": [],
+        "requests": 1,
+        "tokens": 0,
+        "stop": "IN_FLIGHT_TIMEOUT",
+        "first": null,
+        "ms": 45145,
+        "projections": [],
+        "done": false,
+        "correct": false,
+        "reserved": 35791,
+        "helperTokens": 0,
+        "timeoutMs": 45024,
+        "cacheRead": 0,
+        "modelMs": 0,
+        "preview": false,
+        "knowledgeCalls": 0,
+        "stages": {
+          "knowledge": 0,
+          "draft": 0,
+          "check": 0,
+          "submit": 0,
+          "other": 0,
+          "finish": 121,
+          "wait": 45024
+        },
+        "failure": "ERR_ASSERTION"
+      },
+      {
+        "n": 12,
+        "native": true,
+        "tools": [
+          "skill",
+          "working_directory",
+          "dari_vocab",
+          "glob",
+          "dari_kg_discover",
+          "read",
+          "dari_kg_info",
+          "dari_kg_info",
+          "dari_kg_info",
+          "dari_kg_info",
+          "dari_kg_info",
+          "write",
+          "dari_check",
+          "dari_kg_info"
+        ],
+        "requests": 12,
+        "tokens": 198623,
+        "stop": "TURN_LIMIT",
+        "first": null,
+        "ms": 18475,
+        "projections": [],
+        "done": false,
+        "correct": false,
+        "reserved": 0,
+        "helperTokens": 5228,
+        "timeoutMs": 0,
+        "cacheRead": 175360,
+        "modelMs": 17222,
+        "preview": false,
+        "knowledgeCalls": 8,
+        "stages": {
+          "knowledge": 12231,
+          "draft": 5715,
+          "check": 500,
+          "submit": 0,
+          "other": 0,
+          "finish": 29,
+          "wait": 0
+        },
+        "failure": "ERR_ASSERTION"
+      },
+      {
+        "n": 13,
+        "native": true,
+        "tools": [
+          "skill",
+          "dari_capability",
+          "dari_vocab",
+          "dari_kg_info",
+          "write",
+          "dari_check",
+          "edit",
+          "dari_check",
+          "dari_kg_info",
+          "dari_submit"
+        ],
+        "requests": 12,
+        "tokens": 157132,
+        "first": 33640,
+        "ms": 34275,
+        "projections": [
+          {
+            "removed": 2,
+            "bytes": 2564
+          },
+          {
+            "removed": 4,
+            "bytes": 18538
+          }
+        ],
+        "done": true,
+        "correct": true,
+        "reserved": 0,
+        "helperTokens": 10044,
+        "timeoutMs": 0,
+        "cacheRead": 130944,
+        "modelMs": 12616,
+        "preview": true,
+        "knowledgeCalls": 3,
+        "stages": {
+          "knowledge": 28111,
+          "draft": 3423,
+          "check": 1239,
+          "submit": 856,
+          "other": 0,
+          "finish": 646,
+          "wait": 0
+        },
+        "tool": "dari_submit",
+        "data": true
+      },
+      {
+        "n": 14,
+        "native": true,
+        "tools": [
+          "skill",
+          "dari_vocab",
+          "dari_kg_discover",
+          "dari_kg_discover",
+          "dari_kg_info",
+          "dari_kg_info",
+          "dari_kg_discover",
+          "dari_kg_discover",
+          "dari_kg_info",
+          "working_directory",
+          "glob"
+        ],
+        "requests": 12,
+        "tokens": 201474,
+        "stop": "TURN_LIMIT",
+        "first": null,
+        "ms": 18477,
+        "projections": [],
+        "done": false,
+        "correct": false,
+        "reserved": 0,
+        "helperTokens": 10087,
+        "timeoutMs": 0,
+        "cacheRead": 172160,
+        "modelMs": 16243,
+        "preview": false,
+        "knowledgeCalls": 8,
+        "stages": {
+          "knowledge": 16926,
+          "draft": 1525,
+          "check": 0,
+          "submit": 0,
+          "other": 0,
+          "finish": 26,
+          "wait": 0
+        },
+        "failure": "ERR_ASSERTION"
+      },
+      {
+        "n": 15,
+        "native": true,
+        "tools": [
+          "skill",
+          "dari_vocab",
+          "glob",
+          "read",
+          "dari_kg_discover",
+          "dari_kg_routes",
+          "dari_kg_info",
+          "dari_kg_info",
+          "dari_kg_info",
+          "write",
+          "dari_check",
+          "dari_kg_info"
+        ],
+        "requests": 11,
+        "tokens": 186217,
+        "stop": "TURN_LIMIT",
+        "first": null,
+        "ms": 16730,
+        "projections": [],
+        "done": false,
+        "correct": false,
+        "reserved": 0,
+        "helperTokens": 10178,
+        "timeoutMs": 0,
+        "cacheRead": 155392,
+        "modelMs": 14982,
+        "preview": true,
+        "knowledgeCalls": 7,
+        "stages": {
+          "knowledge": 10192,
+          "draft": 5980,
+          "check": 535,
+          "submit": 0,
+          "other": 0,
+          "finish": 23,
+          "wait": 0
+        },
+        "failure": "ERR_ASSERTION"
+      },
+      {
+        "n": 16,
+        "native": true,
+        "tools": [
+          "skill",
+          "dari_vocab",
+          "dari_kg_info",
+          "write",
+          "dari_check",
+          "dari_submit"
+        ],
+        "requests": 9,
+        "tokens": 109837,
+        "first": 11621,
+        "ms": 12326,
+        "projections": [
+          {
+            "removed": 2,
+            "bytes": 9559
+          },
+          {
+            "removed": 2,
+            "bytes": 9559
+          }
+        ],
+        "done": true,
+        "correct": true,
+        "reserved": 0,
+        "helperTokens": 10280,
+        "timeoutMs": 0,
+        "cacheRead": 86400,
+        "modelMs": 10100,
+        "preview": true,
+        "knowledgeCalls": 2,
+        "stages": {
+          "knowledge": 6258,
+          "draft": 3921,
+          "check": 676,
+          "submit": 759,
+          "other": 0,
+          "finish": 712,
+          "wait": 0
+        },
+        "tool": "dari_submit",
+        "data": true
+      }
+    ]
+  }
+}

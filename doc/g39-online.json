@@ -1,0 +1,744 @@
+{
+  "G38": [
+    {
+      "n": 1,
+      "native": true,
+      "tools": [
+        "dari_plan_count",
+        "skill",
+        "dari_vocab",
+        "dari_kg_discover",
+        "dari_kg_info",
+        "dari_kg_info",
+        "dari_kg_info",
+        "write",
+        "dari_check",
+        "dari_submit"
+      ],
+      "requests": 13,
+      "tokens": 180492,
+      "first": 19828,
+      "ms": 20655,
+      "projections": [],
+      "done": true,
+      "correct": true,
+      "tool": "dari_submit",
+      "data": true
+    },
+    {
+      "n": 2,
+      "native": false,
+      "tools": [
+        "ask_user_question",
+        "dari_answer"
+      ],
+      "requests": 3,
+      "tokens": 21816,
+      "first": 1669,
+      "ms": 2348,
+      "projections": [],
+      "done": true,
+      "correct": true,
+      "tool": "dari_answer",
+      "data": true
+    },
+    {
+      "n": 3,
+      "native": false,
+      "tools": [
+        "dari_answer"
+      ],
+      "requests": 2,
+      "tokens": 14169,
+      "first": 635,
+      "ms": 1571,
+      "projections": [],
+      "done": true,
+      "correct": true,
+      "tool": "dari_answer",
+      "data": true
+    },
+    {
+      "n": 4,
+      "native": false,
+      "tools": [
+        "dari_answer"
+      ],
+      "requests": 2,
+      "tokens": 14262,
+      "first": 1007,
+      "ms": 1599,
+      "projections": [],
+      "done": true,
+      "correct": true,
+      "tool": "dari_answer",
+      "data": true
+    },
+    {
+      "n": 5,
+      "native": false,
+      "tools": [
+        "dari_answer"
+      ],
+      "requests": 1,
+      "tokens": 6977,
+      "first": 1274,
+      "ms": 1274,
+      "projections": [],
+      "done": true,
+      "correct": true,
+      "tool": "dari_answer",
+      "data": true
+    },
+    {
+      "n": 6,
+      "native": false,
+      "tools": [
+        "dari_answer"
+      ],
+      "requests": 1,
+      "tokens": 7098,
+      "first": 894,
+      "ms": 894,
+      "projections": [
+        {
+          "removed": 3,
+          "bytes": 3378
+        }
+      ],
+      "done": true,
+      "correct": true,
+      "tool": "dari_answer",
+      "data": true
+    },
+    {
+      "n": 7,
+      "native": false,
+      "tools": [
+        "dari_answer"
+      ],
+      "requests": 1,
+      "tokens": 7074,
+      "first": 651,
+      "ms": 651,
+      "projections": [
+        {
+          "removed": 6,
+          "bytes": 7303
+        }
+      ],
+      "done": true,
+      "correct": true,
+      "tool": "dari_answer",
+      "data": true
+    },
+    {
+      "n": 8,
+      "native": false,
+      "tools": [
+        "dari_answer"
+      ],
+      "requests": 1,
+      "tokens": 7251,
+      "first": 1424,
+      "ms": 1425,
+      "projections": [
+        {
+          "removed": 9,
+          "bytes": 9592
+        }
+      ],
+      "done": true,
+      "correct": true,
+      "tool": "dari_answer",
+      "data": true
+    },
+    {
+      "n": 9,
+      "native": false,
+      "tools": [
+        "dari_answer"
+      ],
+      "requests": 1,
+      "tokens": 6981,
+      "first": 865,
+      "ms": 865,
+      "projections": [],
+      "done": true,
+      "correct": true,
+      "tool": "dari_answer",
+      "data": true
+    },
+    {
+      "n": 10,
+      "native": false,
+      "tools": [
+        "dari_answer"
+      ],
+      "requests": 1,
+      "tokens": 7107,
+      "first": 943,
+      "ms": 944,
+      "projections": [
+        {
+          "removed": 3,
+          "bytes": 3018
+        }
+      ],
+      "done": true,
+      "correct": true,
+      "tool": "dari_answer",
+      "data": true
+    },
+    {
+      "n": 11,
+      "native": false,
+      "tools": [
+        "dari_answer"
+      ],
+      "requests": 1,
+      "tokens": 7094,
+      "first": 863,
+      "ms": 864,
+      "projections": [
+        {
+          "removed": 6,
+          "bytes": 6586
+        }
+      ],
+      "done": true,
+      "correct": true,
+      "tool": "dari_answer",
+      "data": true
+    },
+    {
+      "n": 12,
+      "native": false,
+      "tools": [
+        "ask_user_question"
+      ],
+      "requests": 1,
+      "tokens": 10055,
+      "first": 9819,
+      "ms": 9819,
+      "projections": [],
+      "done": false,
+      "correct": true,
+      "clarified": true
+    },
+    {
+      "n": 13,
+      "native": false,
+      "tools": [
+        "dari_plan_count"
+      ],
+      "requests": 2,
+      "tokens": 14674,
+      "first": 1316,
+      "ms": 1666,
+      "projections": [],
+      "done": true,
+      "correct": true,
+      "tool": "dari_plan_count",
+      "data": true
+    },
+    {
+      "n": 14,
+      "native": true,
+      "tools": [
+        "skill",
+        "glob",
+        "dari_capability",
+        "dari_vocab",
+        "dari_kg_discover",
+        "dari_kg_info",
+        "dari_kg_info",
+        "dari_kg_info",
+        "write",
+        "dari_check",
+        "edit",
+        "edit",
+        "dari_check"
+      ],
+      "requests": 13,
+      "tokens": 210268,
+      "stop": "TURN_LIMIT",
+      "first": null,
+      "ms": 30782,
+      "projections": [],
+      "done": false,
+      "correct": false,
+      "failure": "ERR_ASSERTION"
+    },
+    {
+      "n": 15,
+      "native": false,
+      "tools": [
+        "dari_answer"
+      ],
+      "requests": 2,
+      "tokens": 14316,
+      "first": 1655,
+      "ms": 2536,
+      "projections": [],
+      "done": true,
+      "correct": true,
+      "tool": "dari_answer",
+      "data": true
+    },
+    {
+      "n": 16,
+      "native": true,
+      "tools": [
+        "skill",
+        "working_directory",
+        "dari_vocab",
+        "dari_kg_discover",
+        "dari_kg_info",
+        "dari_kg_info",
+        "dari_kg_info",
+        "dari_kg_info",
+        "write",
+        "dari_check",
+        "dari_submit",
+        "dari_answer"
+      ],
+      "requests": 14,
+      "tokens": 180649,
+      "first": 9250,
+      "ms": 10504,
+      "projections": [],
+      "done": true,
+      "correct": true,
+      "tool": "dari_submit",
+      "data": true
+    }
+  ],
+  "G39": [
+    {
+      "n": 1,
+      "native": true,
+      "tools": [
+        "skill",
+        "dari_vocab",
+        "dari_kg_discover",
+        "dari_kg_info",
+        "dari_kg_info",
+        "dari_kg_info",
+        "dari_kg_info",
+        "dari_kg_info",
+        "dari_kg_info",
+        "dari_kg_info",
+        "dari_kg_info",
+        "write",
+        "dari_check"
+      ],
+      "requests": 13,
+      "tokens": 205732,
+      "stop": "TURN_LIMIT",
+      "first": null,
+      "ms": 22661,
+      "projections": [],
+      "done": false,
+      "correct": false,
+      "failure": "ERR_ASSERTION"
+    },
+    {
+      "n": 2,
+      "native": false,
+      "tools": [
+        "ask_user_question",
+        "dari_answer"
+      ],
+      "requests": 3,
+      "tokens": 22043,
+      "first": 2188,
+      "ms": 2633,
+      "projections": [],
+      "done": true,
+      "correct": true,
+      "tool": "dari_answer",
+      "data": true
+    },
+    {
+      "n": 3,
+      "native": false,
+      "tools": [
+        "dari_answer"
+      ],
+      "requests": 2,
+      "tokens": 14213,
+      "first": 1358,
+      "ms": 1931,
+      "projections": [],
+      "done": true,
+      "correct": true,
+      "tool": "dari_answer",
+      "data": true
+    },
+    {
+      "n": 4,
+      "native": false,
+      "tools": [
+        "dari_answer"
+      ],
+      "requests": 2,
+      "tokens": 14351,
+      "first": 786,
+      "ms": 1893,
+      "projections": [],
+      "done": true,
+      "correct": true,
+      "tool": "dari_answer",
+      "data": true
+    },
+    {
+      "n": 5,
+      "native": false,
+      "tools": [
+        "dari_answer"
+      ],
+      "requests": 1,
+      "tokens": 7082,
+      "first": 1396,
+      "ms": 1397,
+      "projections": [],
+      "done": true,
+      "correct": true,
+      "tool": "dari_answer",
+      "data": true
+    },
+    {
+      "n": 6,
+      "native": false,
+      "tools": [
+        "dari_answer"
+      ],
+      "requests": 1,
+      "tokens": 7062,
+      "first": 862,
+      "ms": 862,
+      "projections": [
+        {
+          "removed": 3,
+          "bytes": 3884
+        }
+      ],
+      "done": true,
+      "correct": true,
+      "tool": "dari_answer",
+      "data": true
+    },
+    {
+      "n": 7,
+      "native": false,
+      "tools": [
+        "dari_answer"
+      ],
+      "requests": 1,
+      "tokens": 7087,
+      "first": 1451,
+      "ms": 1451,
+      "projections": [
+        {
+          "removed": 6,
+          "bytes": 7652
+        }
+      ],
+      "done": true,
+      "correct": true,
+      "tool": "dari_answer",
+      "data": true
+    },
+    {
+      "n": 8,
+      "native": false,
+      "tools": [
+        "dari_answer"
+      ],
+      "requests": 1,
+      "tokens": 7279,
+      "first": 1476,
+      "ms": 1477,
+      "projections": [
+        {
+          "removed": 9,
+          "bytes": 9977
+        }
+      ],
+      "done": true,
+      "correct": true,
+      "tool": "dari_answer",
+      "data": true
+    },
+    {
+      "n": 9,
+      "native": false,
+      "tools": [
+        "dari_answer"
+      ],
+      "requests": 1,
+      "tokens": 7015,
+      "first": 945,
+      "ms": 945,
+      "projections": [],
+      "done": true,
+      "correct": true,
+      "tool": "dari_answer",
+      "data": true
+    },
+    {
+      "n": 10,
+      "native": false,
+      "tools": [
+        "dari_answer"
+      ],
+      "requests": 1,
+      "tokens": 7057,
+      "first": 983,
+      "ms": 983,
+      "projections": [
+        {
+          "removed": 3,
+          "bytes": 3186
+        }
+      ],
+      "done": true,
+      "correct": true,
+      "tool": "dari_answer",
+      "data": true
+    },
+    {
+      "n": 11,
+      "native": false,
+      "tools": [
+        "dari_answer"
+      ],
+      "requests": 1,
+      "tokens": 7178,
+      "first": 1734,
+      "ms": 1734,
+      "projections": [
+        {
+          "removed": 6,
+          "bytes": 6482
+        }
+      ],
+      "done": true,
+      "correct": true,
+      "tool": "dari_answer",
+      "data": true
+    },
+    {
+      "n": 12,
+      "native": false,
+      "tools": [
+        "ask_user_question"
+      ],
+      "requests": 1,
+      "tokens": 10095,
+      "first": 1074,
+      "ms": 1074,
+      "projections": [],
+      "done": false,
+      "correct": true,
+      "clarified": true
+    },
+    {
+      "n": 13,
+      "native": false,
+      "tools": [
+        "dari_plan_count"
+      ],
+      "requests": 2,
+      "tokens": 14466,
+      "first": 1059,
+      "ms": 1434,
+      "projections": [],
+      "done": true,
+      "correct": true,
+      "tool": "dari_plan_count",
+      "data": true
+    },
+    {
+      "n": 14,
+      "native": true,
+      "tools": [
+        "skill",
+        "dari_capability",
+        "dari_vocab",
+        "dari_kg_discover",
+        "dari_kg_info",
+        "dari_kg_info",
+        "write",
+        "dari_check",
+        "dari_submit"
+      ],
+      "requests": 11,
+      "tokens": 136078,
+      "first": 23689,
+      "ms": 24589,
+      "projections": [
+        {
+          "removed": 6,
+          "bytes": 14740
+        }
+      ],
+      "done": true,
+      "correct": false,
+      "tool": "dari_submit",
+      "failure": "ERR_ASSERTION"
+    },
+    {
+      "n": 15,
+      "native": false,
+      "tools": [
+        "dari_answer"
+      ],
+      "requests": 2,
+      "tokens": 14358,
+      "first": 822,
+      "ms": 1319,
+      "projections": [],
+      "done": true,
+      "correct": true,
+      "tool": "dari_answer",
+      "data": true
+    },
+    {
+      "n": 16,
+      "native": true,
+      "tools": [
+        "skill",
+        "dari_vocab",
+        "dari_capability",
+        "dari_kg_discover",
+        "dari_vocab",
+        "dari_kg_info",
+        "dari_kg_info",
+        "dari_kg_info",
+        "dari_kg_info",
+        "write",
+        "dari_check",
+        "dari_submit"
+      ],
+      "requests": 14,
+      "tokens": 171847,
+      "first": 15037,
+      "ms": 15815,
+      "projections": [
+        {
+          "removed": 6,
+          "bytes": 12870
+        }
+      ],
+      "done": true,
+      "correct": true,
+      "tool": "dari_submit",
+      "data": true
+    }
+  ],
+  "followUp": [
+    {
+      "n": 1,
+      "native": true,
+      "tools": [
+        "skill",
+        "dari_vocab",
+        "dari_kg_discover",
+        "dari_kg_info",
+        "dari_kg_info",
+        "dari_kg_info",
+        "dari_kg_info",
+        "write",
+        "dari_check",
+        "dari_submit"
+      ],
+      "requests": 13,
+      "tokens": 176693,
+      "first": 16480,
+      "ms": 17349,
+      "projections": [
+        {
+          "removed": 10,
+          "bytes": 38041
+        },
+        {
+          "removed": 10,
+          "bytes": 38041
+        }
+      ],
+      "done": true,
+      "correct": true,
+      "tool": "dari_submit",
+      "data": true
+    },
+    {
+      "n": 14,
+      "native": true,
+      "tools": [
+        "skill",
+        "dari_vocab",
+        "dari_kg_discover",
+        "dari_kg_info",
+        "dari_kg_info",
+        "dari_kg_info",
+        "write",
+        "dari_check",
+        "dari_submit"
+      ],
+      "requests": 12,
+      "tokens": 140731,
+      "first": 12534,
+      "ms": 13035,
+      "projections": [
+        {
+          "removed": 8,
+          "bytes": 8657
+        },
+        {
+          "removed": 8,
+          "bytes": 8657
+        }
+      ],
+      "done": true,
+      "correct": true,
+      "tool": "dari_submit",
+      "data": true
+    },
+    {
+      "n": 16,
+      "native": true,
+      "tools": [
+        "skill",
+        "dari_vocab",
+        "dari_kg_discover",
+        "working_directory",
+        "dari_kg_info",
+        "dari_kg_info",
+        "write",
+        "dari_check",
+        "dari_kg_info",
+        "dari_submit"
+      ],
+      "requests": 11,
+      "tokens": 143331,
+      "first": 16839,
+      "ms": 17753,
+      "projections": [
+        {
+          "removed": 4,
+          "bytes": 4266
+        },
+        {
+          "removed": 6,
+          "bytes": 19207
+        }
+      ],
+      "done": true,
+      "correct": true,
+      "tool": "dari_submit",
+      "data": true
+    }
+  ]
+}

@@ -1,0 +1,112 @@
+[
+  [
+    [
+      "有多少个站点？同时给出站点 ID 最小的五个站点的 ID 和名称。",
+      "sites",
+      5,
+      "asc"
+    ]
+  ],
+  [
+    [
+      "有多少个设备",
+      "devices"
+    ]
+  ],
+  [
+    [
+      "现在系统里一共有多少个站点？",
+      "site"
+    ]
+  ],
+  [
+    [
+      "网络设备和服务器分别有几个？",
+      "pair"
+    ]
+  ],
+  [
+    [
+      "江南云栖数字科技有限公司，按站点统计网络设备总数和离线数",
+      "b",
+      "total,offline"
+    ],
+    [
+      "上表补上离线率",
+      "b",
+      "total,offline,offline_rate"
+    ],
+    [
+      "仅保留离线数至少1的站点",
+      "b",
+      "total,offline,offline_rate",
+      null,
+      "offline"
+    ]
+  ],
+  [
+    [
+      "把站点台账按站点 ID 从大到小排好，只展示前三行，列出站点 ID 和站点名称。",
+      "sites",
+      3,
+      "desc"
+    ]
+  ],
+  [
+    [
+      "列一个表，给我站点 ID 升序的前四条记录，保留站点 ID、站点名称两列。",
+      "sites",
+      4,
+      "asc"
+    ]
+  ],
+  [
+    [
+      "我要核对园区名录。只挑名称包含“园区”的站点，按站点 ID 降序取前五条，表中依次放站点 ID 和名称。",
+      "sql",
+      "select SITE_ID,NAME from V_SITE where instr(NAME,'园区')>0 order by SITE_ID desc limit 5"
+    ]
+  ],
+  [
+    [
+      "想看看我们的租户名录尾部，租户 ID 最大的四家是谁？按 ID 从大到小列出 ID、租户名称。",
+      "sql",
+      "select REL_TENANT_ID,TENANT_NAME from V_TENANT order by 1 desc limit 4"
+    ]
+  ],
+  [
+    [
+      "帮我看网络设备的采购集中度，先只要按厂商分组的设备数，按数量从多到少列一张厂商、设备数的表。",
+      "sql",
+      "select manufacturer,count(*) from EntNetworkElementView group by 1 order by 2 desc"
+    ]
+  ],
+  [
+    [
+      "抽查服务器台账，按服务器 ID 升序取前五台，给我 ID、服务器名称、厂商这三列。",
+      "sql",
+      "select id,name,manufacturer from PhysicalServerView order by 1 limit 5"
+    ]
+  ],
+  [
+    [
+      "网络设备里只看华为的，按设备 ID 从小到大取前四台，列设备 ID、名称和产品名称。",
+      "sql",
+      "select id,name,productName from EntNetworkElementView where manufacturer='华为' order by 1 limit 4"
+    ]
+  ],
+  [
+    [
+      "做一份归属抽检表，网络设备 ID 最小的三台分别落在哪个站点？按设备 ID 升序列设备 ID、站点名称。",
+      "sql",
+      "select e.id,s.NAME from EntNetworkElementView e join V_SITE s on e.projectId=s.SITE_ID and e.tenantId=s.TENANT_ID order by 1 limit 3"
+    ]
+  ],
+  [
+    [
+      "按租户 ID 汇总服务器数量，只取数量最多的两家，按数量降序列租户 ID 和服务器数。",
+      "sql",
+      "select tenantId,count(*) from PhysicalServerView group by 1 order by 2 desc limit 2"
+    ]
+  ]
+]

@@ -1,7 +1,48 @@
 diff --git a/lib/index.js b/lib/index.js
 --- a/lib/index.js
 +++ b/lib/index.js
-@@ -2077,7 +2077,8 @@
+@@ -1,3 +1,5 @@
++import { existsSync } from "node:fs";
++import { join as joinBudget } from "node:path";
+ import { launchEnvironmentOf } from "@deepseek-ai/dsh-launch-environment";
+ import { APP_IDENTITY, IMAGE_OFFLOAD_REQUIRED_CODE, LlmAdapter, LlmError, ProviderRequestId, ReasoningEffortId, RetryPolicySchema, ToolCallId, assertUsableApiKey, attributionHeaders, contentHasImage, errorChain, isContextWindowExceededError, isQuotaExceededError, offloadedImageText, projectOffloadedImages, requestImageHandleText, requiredImageOffload, resolveImageAttachmentAccess, resolveRetryPolicy, textOnlyImageText } from "@deepseek-ai/dsh-llm";
+ import z from "@deepseek-ai/schemastery";
+@@ -1993,19 +1995,20 @@
+ * @param model - requested model id stored in durable replay state.
+ * @returns blocks, then final usage and a finish chunk on completion. A refusal yields final usage before throwing `CONTENT_REFUSED`.
+ */
+-async function* translate(events, model) {
++async function* translate(events, model, lease) {
+ 	const blocks = /* @__PURE__ */ new Map();
+ 	const usage = {
+ 		inputTokens: 0,
+ 		outputTokens: 0
+ 	};
+-	let started = false;
++	let started = false, finalUsage = false;
+ 	let reason;
+ 	let refused;
+ 	for await (const event of events) {
+ 		if (event.type === "message_start") {
+ 			if (started) return malformed("duplicate message_start");
+ 			updateUsage(usage, object(event.message).usage);
++			lease?.observe(usage.inputTokens + usage.outputTokens + (usage.cacheReadTokens ?? 0) + (usage.cacheWriteTokens ?? 0));
+ 			started = true;
+ 			continue;
+ 		}
+@@ -2059,8 +2062,10 @@
+ 			const delta = object(event.delta);
+ 			if (delta.stop_reason === "refusal") refused = refusal(delta.stop_details);
+ 			else if (delta.stop_reason != null) reason = stopReason(delta.stop_reason);
+-			if (event.usage !== void 0) updateUsage(usage, event.usage);
++			if (event.usage !== void 0) { updateUsage(usage, event.usage); finalUsage ||= event.usage.output_tokens !== void 0; }
++			lease?.observe(usage.inputTokens + usage.outputTokens + (usage.cacheReadTokens ?? 0) + (usage.cacheWriteTokens ?? 0));
+ 		} else {
++			if (lease && (!finalUsage || !(usage.inputTokens + (usage.cacheReadTokens ?? 0) + (usage.cacheWriteTokens ?? 0)))) { lease.finish(); lease.signal.throwIfAborted(); }
+ 			usage.totalTokens = usage.inputTokens + usage.outputTokens + (usage.cacheReadTokens ?? 0) + (usage.cacheWriteTokens ?? 0);
+ 			if (refused !== void 0) {
+ 				yield {
+@@ -2077,7 +2082,8 @@
  				try {
  					parsed = JSON.parse(content.arguments);
  				} catch (_invalidProviderToolJson) {
@@ -11,3 +52,65 @@ diff --git a/lib/index.js b/lib/index.js
  				}
  				object(parsed);
  			}
+@@ -2245,7 +2251,9 @@
+ 	}
+ 	async *request(options, connection, signal, activity) {
+ 		signal.throwIfAborted();
+-		const { messages, versions } = await prepareImages(options.messages, connection, options.model, this.dependencies.resolveAttachments?.(), this.imageAccess, signal);
++		const governor = process[Symbol.for("dataseer.inference.v1")];
++		const projected = governor?.project?.(options.sessionId, options.messages, options.purpose) ?? options.messages;
++		const { messages, versions } = await prepareImages(projected, connection, options.model, this.dependencies.resolveAttachments?.(), this.imageAccess, signal);
+ 		const auth = await this.dependencies.resolveAuth(connection);
+ 		try {
+ 			const files = new RequestFiles(this.files, {
+@@ -2271,6 +2279,8 @@
+ 						reason
+ 					});
+ 				}, fileIds);
++				const budget = process[Symbol.for("dataseer.inference.v1")];
++				if (budget) body.max_tokens = Math.min(body.max_tokens ?? budget.limits.output, budget.limits.output);
+ 				const requestIdentity = {
+ 					signal,
+ 					...options.sessionId === void 0 ? {} : { sessionId: String(options.sessionId) },
+@@ -2292,9 +2302,17 @@
+ 				});
+ 				signal.throwIfAborted();
+ 				const betas = [...fileIds !== void 0 && fileIds.size > 0 ? [MESSAGES_FILES_BETA] : [], ...body.messages.some((message) => message.content.some((block) => block.type === "tool_addition" || block.type === "tool_removal")) ? [MESSAGES_TOOL_CHANGES_BETA] : []];
++				let lease;
++				try {
++					if (budget) lease = budget.reserve(options.sessionId, Buffer.byteLength(JSON.stringify(body)), body.max_tokens, options.purpose);
++					else if (process.env.DSH_HOME && existsSync(joinBudget(process.env.DSH_HOME, "inference-budget.json"))) throw Error("MISSING_GUARD");
++				} catch (error) {
++					throw new LlmError((budget?.delivered?.(options.sessionId) ? "数据卡片已交付，后续说明未完成。 " : "推理已停止，未完成的结果请勿采信。请缩小查询范围或检查预算配置。 ") + error.message, "ABORTED");
++				}
++				try {
+ 				const response = await fetch(`${messagesApiRoot(connection.baseURL)}/messages`, {
+ 					method: "POST",
+-					signal,
++					signal: lease ? AbortSignal.any([signal, lease.signal]) : signal,
+ 					body: extensions.payload,
+ 					redirect: "error",
+ 					headers: {
+@@ -2326,8 +2344,21 @@
+ 				}
+ 				await extensions.accept();
+ 				if (response.body === null) throw new LlmError("DeepSeek Messages returned no response body", "EMPTY_RESPONSE");
+-				yield* translate(parseSse(response.body, activity), options.model);
++				for await (const chunk of translate(parseSse(response.body, activity), options.model, lease)) {
++					lease?.signal.throwIfAborted();
++					if (chunk.type === "usage" && lease) {
++						lease.finish(chunk.usage.totalTokens);
++						lease.signal.throwIfAborted();
++					}
++					yield chunk;
++				}
+ 				return;
++				} catch (error) {
++					if (lease?.signal.aborted) throw new LlmError("推理已中止。 " + lease.signal.reason.message, "ABORTED");
++					throw error;
++				} finally {
++					lease?.finish();
++				}
+ 			}
+ 		} catch (error) {
+ 			if (auth.onRequestError !== void 0) {

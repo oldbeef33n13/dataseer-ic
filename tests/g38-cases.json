@@ -1,0 +1,22 @@
+[[
+ ["江南云栖数字科技有限公司，按站点统计网络设备总数和离线数","b","total,offline"],
+ ["上表补上离线率","b","total,offline,offline_rate"],
+ ["仅保留离线数至少1的站点","b","total,offline,offline_rate",null,"offline"],
+ ["换到江州市澄川精密制造有限公司，其余不变","a","total,offline,offline_rate",null,"offline"],
+ ["江州市澄川精密制造有限公司，按站点统计网络设备总数和在线率","a","total,rate"],
+ ["沿用上表，再加一列告警率","a","total,rate,alarm_rate"],
+ ["换成江南云栖数字科技有限公司，其他不变","b","total,rate,alarm_rate"],
+ ["改看离线数和离线率","b","offline,offline_rate"],
+ ["还是这些指标，按离线率从高到低取前3名","b","offline,offline_rate","offline_rate"],
+ ["江州市澄川精密制造有限公司，按站点统计网络设备离线数","a","offline"],
+ ["追加总数","a","offline,total"],
+ ["上表补充在线率","a","offline,total,rate"],
+ ["换到江南云栖数字科技有限公司","b","offline,total,rate"],
+ ["上表只保留离线数大于0的站点","b","offline,total,rate",null,"offline"],
+ ["江南云栖数字科技有限公司，按站点统计网络设备总数和告警率","b","total,alarm_rate"],
+ ["切换到江州市澄川精密制造有限公司","a","total,alarm_rate"],
+ ["沿用上表，再加一列在线率","a","total,alarm_rate,rate"],
+ ["只看离线数和离线率","a","offline,offline_rate"],
+ ["还是这些指标，按离线率降序取前3名","a","offline,offline_rate","offline_rate"],
+ ["再加一列设备健康率","ask","健康"]
+]]

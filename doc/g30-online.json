@@ -1,0 +1,349 @@
+{
+  "model": "deepseek-official/deepseek-flash",
+  "plugin": "f804fb91e38f69390c4e3d86f9836cdc89b49ef5e1bb1f58405132285b2d9483",
+  "ontology": "379388ec115ddf8fde67ed25793b9e527ec8b640e30cd342af3232d712c36b58",
+  "totals": {
+    "n": 12,
+    "correct": 12,
+    "proven": 11,
+    "firstMs": 1322.75,
+    "decisionMs": 1943.3333333333333,
+    "totalTokens": 157204
+  },
+  "rows": [
+    {
+      "question": "服务器服务时长原始值的平均值是多少？",
+      "k": "avg",
+      "expected": 99.5,
+      "tools": [
+        "dari_answer"
+      ],
+      "firstMs": 2075,
+      "decisionMs": 2404,
+      "totalTokens": 13592,
+      "plan": {
+        "subjects": [
+          "server"
+        ],
+        "operation": "avg",
+        "field": "duration",
+        "layout": "scalar"
+      },
+      "proof": "db582fb222040a2451036a4774ffce386a49fac5b1a650524b2eea00fbfc10c3",
+      "actual": "99.5",
+      "correct": true
+    },
+    {
+      "question": "请统计服务器的服务时长原始值总和。",
+      "k": "sum",
+      "expected": 19701,
+      "tools": [
+        "dari_answer"
+      ],
+      "firstMs": 2069,
+      "decisionMs": 3400,
+      "totalTokens": 13650,
+      "plan": {
+        "subjects": [
+          "server"
+        ],
+        "operation": "sum",
+        "field": "duration",
+        "layout": "scalar"
+      },
+      "proof": "eb50dc34acd0614c1f62e925e60066cf2980acc1f0e98ce3c5d4fb1735ba995d",
+      "actual": "19701",
+      "correct": true
+    },
+    {
+      "question": "服务器服务时长原始值最小值",
+      "k": "min",
+      "expected": 1,
+      "tools": [
+        "dari_answer"
+      ],
+      "firstMs": 2071,
+      "decisionMs": 2319,
+      "totalTokens": 13560,
+      "plan": {
+        "subjects": [
+          "server"
+        ],
+        "operation": "min",
+        "field": "duration",
+        "layout": "scalar"
+      },
+      "proof": "45b0b0a408990d3cd35e7df64473d48a5cc4bbeb04279dd84d3ea792cddec749",
+      "actual": "1",
+      "correct": true
+    },
+    {
+      "question": "厂商等于“戴尔”的服务器服务时长原始值最大值是多少？",
+      "k": "dellMax",
+      "expected": 168,
+      "tools": [
+        "dari_answer"
+      ],
+      "firstMs": 1154,
+      "decisionMs": 1569,
+      "totalTokens": 13579,
+      "plan": {
+        "subjects": [
+          "server"
+        ],
+        "where": {
+          "terms": [
+            {
+              "field": "vendor",
+              "op": "eq",
+              "value": "戴尔"
+            }
+          ],
+          "joins": [],
+          "ambiguous": false
+        },
+        "operation": "max",
+        "field": "duration",
+        "layout": "scalar"
+      },
+      "proof": "d861e731b2f6641d5e155a5c93af0b8a78f042f25a01cb7ba20f7e6729efab66",
+      "actual": "168",
+      "correct": true
+    },
+    {
+      "question": "服务器厂商去重数是多少？",
+      "k": "distinct",
+      "expected": 3,
+      "tools": [
+        "dari_answer"
+      ],
+      "firstMs": 1302,
+      "decisionMs": 2613,
+      "totalTokens": 13575,
+      "plan": {
+        "subjects": [
+          "server"
+        ],
+        "operation": "count_distinct",
+        "field": "vendor",
+        "layout": "scalar"
+      },
+      "proof": "803975096c773e36ec2b4589a72e32196c823fa7cd04e66b3a0600ce935e6a41",
+      "actual": "3 家",
+      "correct": true
+    },
+    {
+      "question": "按厂商统计服务器数量，降序取前2名。",
+      "k": "topCount",
+      "expected": [
+        [
+          "华为",
+          140
+        ],
+        [
+          "戴尔",
+          31
+        ]
+      ],
+      "tools": [
+        "dari_answer"
+      ],
+      "firstMs": 986,
+      "decisionMs": 1741,
+      "totalTokens": 13739,
+      "plan": {
+        "subjects": [
+          "server"
+        ],
+        "operation": "group_count",
+        "layout": "table",
+        "group": {
+          "field": "vendor",
+          "direction": "desc",
+          "limit": 2
+        }
+      },
+      "proof": "fc49d945455317862d346b95e8335a3ff9be26c20cbede8181a3ed837519346e",
+      "actual": "表 1：Table\n\n共 2 条\n\n| 厂商 | 服务器数量 (台) ↓ |\n| --- | --- |\n| 华为 | 140 |\n| 戴尔 | 31 |",
+      "correct": true
+    },
+    {
+      "question": "按厂商分组，服务器的服务时长原始值平均值，降序取前2名。",
+      "k": "topAvg",
+      "expected": [
+        [
+          "华为",
+          106.66428571428571
+        ],
+        [
+          "戴尔",
+          86.38709677419355
+        ]
+      ],
+      "tools": [
+        "dari_answer"
+      ],
+      "firstMs": 889,
+      "decisionMs": 1603,
+      "totalTokens": 13809,
+      "plan": {
+        "subjects": [
+          "server"
+        ],
+        "operation": "avg",
+        "field": "duration",
+        "layout": "table",
+        "group": {
+          "field": "vendor",
+          "direction": "desc",
+          "limit": 2
+        }
+      },
+      "proof": "7fed95d868586906aadc2744c0bb9e9c54d8ac1568b14fc976659117f15581df",
+      "actual": "表 1：Table\n\n共 2 条\n\n| 厂商 | 服务时长原始值平均值 ↓ |\n| --- | --- |\n| 华为 | 106.66 |\n| 戴尔 | 86.39 |",
+      "correct": true
+    },
+    {
+      "question": "厂商为“华为”的服务器服务时长原始值平均值",
+      "k": "hwAvg",
+      "expected": 106.66428571428571,
+      "tools": [
+        "dari_answer"
+      ],
+      "firstMs": 546,
+      "decisionMs": 885,
+      "totalTokens": 13544,
+      "plan": {
+        "subjects": [
+          "server"
+        ],
+        "where": {
+          "terms": [
+            {
+              "field": "vendor",
+              "op": "eq",
+              "value": "华为"
+            }
+          ],
+          "joins": [],
+          "ambiguous": false
+        },
+        "operation": "avg",
+        "field": "duration",
+        "layout": "scalar"
+      },
+      "proof": "45d881e6818ddb37de1e9207077183ea823c68bdea73bc84ed375bbbb8d6d110",
+      "actual": "106.66",
+      "correct": true
+    },
+    {
+      "question": "服务时长原始值大于10000的服务器服务时长原始值平均值",
+      "k": "empty",
+      "expected": null,
+      "tools": [
+        "dari_answer"
+      ],
+      "firstMs": 1275,
+      "decisionMs": 2243,
+      "totalTokens": 13777,
+      "plan": {
+        "subjects": [
+          "server"
+        ],
+        "where": {
+          "terms": [
+            {
+              "field": "duration",
+              "op": "gt",
+              "value": 10000
+            }
+          ],
+          "joins": [],
+          "ambiguous": false
+        },
+        "operation": "avg",
+        "field": "duration",
+        "layout": "scalar"
+      },
+      "proof": "90d5ea60887b823cc867d504b0820bc846f605b998f0ae1bb5f1559373c046f0",
+      "actual": "无有效值",
+      "correct": true
+    },
+    {
+      "question": "帮我统计服务器服务时长原始值。",
+      "k": "choose",
+      "expected": [
+        "平均值",
+        "总和",
+        "最小值",
+        "最大值"
+      ],
+      "tools": [
+        "ask_user_question"
+      ],
+      "firstMs": 958,
+      "decisionMs": 958,
+      "totalTokens": 6805,
+      "options": [
+        "平均值",
+        "总和",
+        "最小值",
+        "最大值"
+      ],
+      "correct": true
+    },
+    {
+      "question": "目前一共有多少台服务器？",
+      "k": "count",
+      "expected": 198,
+      "tools": [
+        "dari_answer"
+      ],
+      "firstMs": 1043,
+      "decisionMs": 1370,
+      "totalTokens": 13566,
+      "plan": {
+        "operation": "count",
+        "subjects": [
+          "server"
+        ],
+        "layout": "single"
+      },
+      "proof": "3b0dbb6ec5247e1e8db5b42d71826affa9ed83e95b35fce4f55709eac501dd2c",
+      "actual": "198 台",
+      "correct": true
+    },
+    {
+      "question": "服务器里有多少台是华为生产的？",
+      "k": "hwCount",
+      "expected": 140,
+      "tools": [
+        "dari_plan_count"
+      ],
+      "firstMs": 1505,
+      "decisionMs": 2215,
+      "totalTokens": 14008,
+      "plan": {
+        "operation": "count",
+        "subjects": [
+          "server"
+        ],
+        "layout": "single",
+        "where": {
+          "terms": [
+            {
+              "field": "vendor",
+              "op": "eq",
+              "value": "华为"
+            }
+          ],
+          "joins": [],
+          "ambiguous": false
+        }
+      },
+      "proof": "208b97a141604732d3201b11ade68e9b4b34d1bad58c15cf98317be3ccaf0ef3",
+      "actual": "140 台",
+      "correct": true
+    }
+  ]
+}

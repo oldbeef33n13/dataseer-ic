@@ -1,0 +1,102 @@
+[
+  {
+    "key": "offline",
+    "tokens": 14241,
+    "firstMs": 2600,
+    "endMs": 3756,
+    "calls": 2,
+    "provider": "deepseek-official",
+    "model": "deepseek-flash",
+    "cacheRead": 12800,
+    "tool": "dari_answer",
+    "rows": 5,
+    "clicks": 6
+  },
+  {
+    "key": "clear",
+    "tokens": 14175,
+    "firstMs": 1529,
+    "endMs": 3137,
+    "calls": 2,
+    "provider": "deepseek-official",
+    "model": "deepseek-flash",
+    "cacheRead": 12800,
+    "tool": "dari_answer",
+    "rows": 6,
+    "clicks": 6
+  },
+  {
+    "key": "alias",
+    "tokens": 14616,
+    "firstMs": 1488,
+    "endMs": 3216,
+    "calls": 2,
+    "provider": "deepseek-official",
+    "model": "deepseek-flash",
+    "cacheRead": 12800,
+    "tool": "dari_answer",
+    "rows": 27,
+    "clicks": 0
+  },
+  {
+    "key": "extended",
+    "tokens": 14038,
+    "firstMs": 1213,
+    "endMs": 3076,
+    "calls": 2,
+    "provider": "deepseek-official",
+    "model": "deepseek-flash",
+    "cacheRead": 12800,
+    "tool": "dari_answer",
+    "rows": 5,
+    "clicks": 2
+  },
+  {
+    "key": "original",
+    "tokens": 14456,
+    "firstMs": 1953,
+    "endMs": 3481,
+    "calls": 2,
+    "provider": "deepseek-official",
+    "model": "deepseek-flash",
+    "cacheRead": 12800,
+    "tool": "dari_answer",
+    "rows": 10,
+    "clicks": 20
+  },
+  {
+    "key": "scope",
+    "tokens": 6781,
+    "firstMs": 1191,
+    "endMs": null,
+    "calls": 1,
+    "provider": "deepseek-official",
+    "model": "deepseek-flash",
+    "cacheRead": 6144,
+    "tool": "ask_user_question"
+  },
+  {
+    "key": "hidden",
+    "tokens": 13905,
+    "firstMs": 1075,
+    "endMs": 2317,
+    "calls": 2,
+    "provider": "deepseek-official",
+    "model": "deepseek-flash",
+    "cacheRead": 12800,
+    "tool": "dari_answer",
+    "rows": 5,
+    "clicks": 10
+  },
+  {
+    "key": "health",
+    "tokens": 7601,
+    "firstMs": 4345,
+    "endMs": null,
+    "calls": 1,
+    "provider": "deepseek-official",
+    "model": "deepseek-flash",
+    "cacheRead": 6144,
+    "tool": "ask_user_question"
+  }
+]

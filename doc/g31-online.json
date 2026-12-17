@@ -1,0 +1,113 @@
+{
+  "date": "2026-12-17",
+  "initial": [
+    {
+      "index": 0,
+      "provider": "deepseek-official",
+      "model": "deepseek-flash",
+      "calls": 2,
+      "tokens": 14507,
+      "cacheRead": 12800,
+      "firstMs": 2630,
+      "endMs": 4066,
+      "tool": "dari_answer",
+      "rows": 10,
+      "sortHeader": "站点 ID ↑",
+      "verifiedClicks": 20
+    },
+    {
+      "index": 1,
+      "provider": "deepseek-official",
+      "model": "deepseek-flash",
+      "calls": 2,
+      "tokens": 14158,
+      "cacheRead": 12800,
+      "firstMs": 1293,
+      "endMs": 2071,
+      "tool": "dari_answer",
+      "rows": 3,
+      "sortHeader": "站点 ID ↑",
+      "verifiedClicks": 8
+    },
+    {
+      "index": 2,
+      "provider": "deepseek-official",
+      "model": "deepseek-flash",
+      "calls": 1,
+      "tokens": 6876,
+      "cacheRead": 6144,
+      "firstMs": 1087,
+      "endMs": null,
+      "tool": "ask_user_question"
+    },
+    {
+      "index": 3,
+      "provider": "deepseek-official",
+      "model": "deepseek-flash",
+      "calls": 2,
+      "tokens": 14270,
+      "cacheRead": 12800,
+      "firstMs": 823,
+      "endMs": 2515,
+      "tool": "dari_answer",
+      "rows": 5,
+      "sortHeader": "站点 ID ↑",
+      "verifiedClicks": 10
+    }
+  ],
+  "corrected": [
+    {
+      "index": 0,
+      "provider": "deepseek-official",
+      "model": "deepseek-flash",
+      "calls": 2,
+      "tokens": 14314,
+      "cacheRead": 12800,
+      "firstMs": 2129,
+      "endMs": 3030,
+      "tool": "dari_answer",
+      "rows": 10,
+      "sortHeader": "在线率 ↑",
+      "verifiedClicks": 20
+    },
+    {
+      "index": 1,
+      "provider": "deepseek-official",
+      "model": "deepseek-flash",
+      "calls": 2,
+      "tokens": 14037,
+      "cacheRead": 12800,
+      "firstMs": 781,
+      "endMs": 1563,
+      "tool": "dari_answer",
+      "rows": 3,
+      "sortHeader": "告警率 ↓",
+      "verifiedClicks": 8
+    },
+    {
+      "index": 2,
+      "provider": "deepseek-official",
+      "model": "deepseek-flash",
+      "calls": 1,
+      "tokens": 6976,
+      "cacheRead": 6144,
+      "firstMs": 1733,
+      "endMs": null,
+      "tool": "ask_user_question"
+    },
+    {
+      "index": 3,
+      "provider": "deepseek-official",
+      "model": "deepseek-flash",
+      "calls": 2,
+      "tokens": 14270,
+      "cacheRead": 12928,
+      "firstMs": 1103,
+      "endMs": 2561,
+      "tool": "dari_answer",
+      "rows": 5,
+      "sortHeader": "总数 ↓",
+      "verifiedClicks": 10
+    }
+  ]
+}

@@ -1,0 +1,6220 @@
+{
+  "loggedTokens": 4081730,
+  "pilot": [
+    {
+      "port": 18061,
+      "sessions": 5,
+      "loggedTokens": 1065000
+    },
+    {
+      "port": 18062,
+      "sessions": 6,
+      "loggedTokens": 881968
+    }
+  ],
+  "revision": {
+    "overall": {
+      "all": {
+        "firstMs": 89678,
+        "decisionMs": 108893,
+        "inputTokens": 35518,
+        "outputTokens": 12572,
+        "cacheReadTokens": 539904,
+        "cacheWriteTokens": 0,
+        "totalTokens": 587994,
+        "steps": 74,
+        "childSteps": 0,
+        "childTokens": 0,
+        "attempts": 19,
+        "rejected": 2,
+        "blocked": 0,
+        "direct": 6,
+        "assisted": 17,
+        "asked": 5,
+        "correct": 30,
+        "legacyPlan": 0,
+        "cases": 30,
+        "eligible": 25,
+        "correctChoices": 5,
+        "hits": 23,
+        "validHits": 23,
+        "medianMs": 2041,
+        "p95Ms": 12057,
+        "continuationTokens": 0,
+        "withPredicateChecks": 29
+      },
+      "hits": {
+        "firstMs": 34188,
+        "decisionMs": 51283,
+        "inputTokens": 21578,
+        "outputTokens": 4545,
+        "cacheReadTokens": 301312,
+        "cacheWriteTokens": 0,
+        "totalTokens": 327435,
+        "steps": 46,
+        "childSteps": 0,
+        "childTokens": 0,
+        "attempts": 17,
+        "rejected": 0,
+        "blocked": 0,
+        "direct": 6,
+        "assisted": 17,
+        "asked": 0,
+        "correct": 23,
+        "legacyPlan": 0,
+        "cases": 23,
+        "eligible": 23,
+        "correctChoices": 0,
+        "hits": 23,
+        "validHits": 23,
+        "medianMs": 2081,
+        "p95Ms": 3655,
+        "continuationTokens": 0
+      },
+      "fallback": {
+        "firstMs": 21309,
+        "decisionMs": 23429,
+        "inputTokens": 5118,
+        "outputTokens": 3607,
+        "cacheReadTokens": 147456,
+        "cacheWriteTokens": 0,
+        "totalTokens": 156181,
+        "steps": 18,
+        "childSteps": 0,
+        "childTokens": 0,
+        "attempts": 2,
+        "rejected": 2,
+        "blocked": 0,
+        "direct": 0,
+        "assisted": 0,
+        "asked": 0,
+        "correct": 2,
+        "legacyPlan": 0,
+        "cases": 2,
+        "eligible": 2,
+        "correctChoices": 0,
+        "hits": 0,
+        "validHits": 0,
+        "medianMs": 11714.5,
+        "p95Ms": 12057,
+        "continuationTokens": 0
+      },
+      "focus": {
+        "firstMs": 4361,
+        "decisionMs": 6074,
+        "inputTokens": 2149,
+        "outputTokens": 577,
+        "cacheReadTokens": 26368,
+        "cacheWriteTokens": 0,
+        "totalTokens": 29094,
+        "steps": 4,
+        "childSteps": 0,
+        "childTokens": 0,
+        "attempts": 2,
+        "rejected": 0,
+        "blocked": 0,
+        "direct": 0,
+        "assisted": 2,
+        "asked": 0,
+        "correct": 2,
+        "legacyPlan": 0,
+        "cases": 2,
+        "eligible": 2,
+        "correctChoices": 0,
+        "hits": 2,
+        "validHits": 2,
+        "medianMs": 3037,
+        "p95Ms": 3381,
+        "continuationTokens": 0
+      },
+      "extension": {
+        "firstMs": 85317,
+        "decisionMs": 102819,
+        "inputTokens": 33369,
+        "outputTokens": 11995,
+        "cacheReadTokens": 513536,
+        "cacheWriteTokens": 0,
+        "totalTokens": 558900,
+        "steps": 70,
+        "childSteps": 0,
+        "childTokens": 0,
+        "attempts": 17,
+        "rejected": 2,
+        "blocked": 0,
+        "direct": 6,
+        "assisted": 15,
+        "asked": 5,
+        "correct": 28,
+        "legacyPlan": 0,
+        "cases": 28,
+        "eligible": 23,
+        "correctChoices": 5,
+        "hits": 21,
+        "validHits": 21,
+        "medianMs": 1942.5,
+        "p95Ms": 12057,
+        "continuationTokens": 0
+      },
+      "holdout": {
+        "firstMs": 24635,
+        "decisionMs": 30223,
+        "inputTokens": 9510,
+        "outputTokens": 2983,
+        "cacheReadTokens": 174720,
+        "cacheWriteTokens": 0,
+        "totalTokens": 187213,
+        "steps": 24,
+        "childSteps": 0,
+        "childTokens": 0,
+        "attempts": 7,
+        "rejected": 1,
+        "blocked": 0,
+        "direct": 0,
+        "assisted": 6,
+        "asked": 1,
+        "correct": 8,
+        "legacyPlan": 0,
+        "cases": 8,
+        "eligible": 7,
+        "correctChoices": 1,
+        "hits": 6,
+        "validHits": 6,
+        "medianMs": 2912,
+        "p95Ms": 12057,
+        "continuationTokens": 0
+      }
+    },
+    "cohorts": {
+      "direct": {
+        "correct": 6,
+        "hit": 6,
+        "decisionMs": 8566,
+        "firstMs": 4689,
+        "totalTokens": 81386,
+        "skillChars": 0,
+        "knowledgeChars": 0,
+        "digestChars": 0,
+        "n": 6
+      },
+      "fallback": {
+        "correct": 2,
+        "hit": 0,
+        "decisionMs": 23429,
+        "firstMs": 21309,
+        "totalTokens": 156181,
+        "skillChars": 0,
+        "knowledgeChars": 0,
+        "digestChars": 1650,
+        "n": 2
+      },
+      "assisted": {
+        "correct": 17,
+        "hit": 17,
+        "decisionMs": 42717,
+        "firstMs": 29499,
+        "totalTokens": 246049,
+        "skillChars": 0,
+        "knowledgeChars": 0,
+        "digestChars": 0,
+        "n": 17
+      },
+      "clarify": {
+        "correct": 5,
+        "hit": 0,
+        "decisionMs": 34181,
+        "firstMs": 34181,
+        "totalTokens": 104378,
+        "skillChars": 11969,
+        "knowledgeChars": 0,
+        "digestChars": 0,
+        "n": 5
+      }
+    },
+    "primary": {
+      "model": "deepseek-official/deepseek-flash",
+      "db": "451597dbc48605e5b4299015bc3bcb70d9d4890d65a52c976a705a6cecb40a4e",
+      "ontology": "379388ec115ddf8fde67ed25793b9e527ec8b640e30cd342af3232d712c36b58",
+      "plugin": "511e040bd69ac5523e032a7588da0243fc13ea3f2d170926ae1f13ff010f462a",
+      "totals": {
+        "cases": 22,
+        "correct": 22,
+        "eligible": 18,
+        "hits": 17,
+        "direct": 6,
+        "assisted": 11,
+        "blocked": 0,
+        "validHits": 17,
+        "legacy": 0,
+        "asked": 4,
+        "correctChoices": 4,
+        "inputTokens": 26008,
+        "cacheReadTokens": 365184,
+        "cacheWriteTokens": 0,
+        "outputTokens": 9589,
+        "totalTokens": 400781,
+        "attempts": 12,
+        "rejected": 1,
+        "steps": 50,
+        "childSteps": 0,
+        "childTokens": 0,
+        "firstMs": 65043,
+        "decisionMs": 78670
+      },
+      "focus": {
+        "cases": 2,
+        "correct": 2,
+        "eligible": 2,
+        "hits": 2,
+        "direct": 0,
+        "assisted": 2,
+        "blocked": 0,
+        "validHits": 2,
+        "legacy": 0,
+        "asked": 0,
+        "correctChoices": 0,
+        "inputTokens": 2149,
+        "cacheReadTokens": 26368,
+        "cacheWriteTokens": 0,
+        "outputTokens": 577,
+        "totalTokens": 29094,
+        "attempts": 2,
+        "rejected": 0,
+        "steps": 4,
+        "childSteps": 0,
+        "childTokens": 0,
+        "firstMs": 4361,
+        "decisionMs": 6074
+      },
+      "measurements": [
+        {
+          "question": "帮忙查一查，江州总部一共配了多少台网络设备？",
+          "key": "hq",
+          "candidates": [
+            {
+              "subjects": [
+                "网络设备"
+              ],
+              "scope": {
+                "kind": "site",
+                "name": "江州总部"
+              }
+            }
+          ],
+          "attempts": 1,
+          "rejected": 0,
+          "direct": false,
+          "assisted": true,
+          "blocked": false,
+          "correct": true,
+          "needsChoice": false,
+          "hit": true,
+          "legacyPlan": false,
+          "asked": false,
+          "actual": "28 台",
+          "expected": 28,
+          "firstMs": 2211,
+          "decisionMs": 2693,
+          "steps": 2,
+          "childSteps": 0,
+          "childTokens": 0,
+          "inputTokens": 1086,
+          "cacheReadTokens": 13184,
+          "cacheWriteTokens": 0,
+          "outputTokens": 226,
+          "totalTokens": 14496,
+          "tools": [
+            "dari_plan_count"
+          ],
+          "skillChars": 0,
+          "knowledgeChars": 0,
+          "digestChars": 0
+        },
+        {
+          "question": "请帮我查下站点名称里带有“园区”字样的站点总数。",
+          "key": "parkHas",
+          "candidates": [
+            {
+              "subjects": [
+                "site"
+              ],
+              "filters": [
+                {
+                  "field": "name",
+                  "op": "contains",
+                  "value": "园区"
+                }
+              ]
+            }
+          ],
+          "attempts": 1,
+          "rejected": 0,
+          "direct": false,
+          "assisted": true,
+          "blocked": false,
+          "correct": true,
+          "needsChoice": false,
+          "hit": true,
+          "legacyPlan": false,
+          "asked": false,
+          "actual": "149 个",
+          "expected": 149,
+          "firstMs": 2150,
+          "decisionMs": 3381,
+          "steps": 2,
+          "childSteps": 0,
+          "childTokens": 0,
+          "inputTokens": 1063,
+          "cacheReadTokens": 13184,
+          "cacheWriteTokens": 0,
+          "outputTokens": 351,
+          "totalTokens": 14598,
+          "tools": [
+            "dari_plan_count"
+          ],
+          "skillChars": 0,
+          "knowledgeChars": 0,
+          "digestChars": 0
+        },
+        {
+          "question": "麻烦盘点一下江州智造园区有几台服务器。",
+          "key": "parkServer",
+          "candidates": [
+            {
+              "subjects": [
+                "server"
+              ],
+              "scope": {
+                "kind": "site",
+                "name": "江州智造园区"
+              }
+            }
+          ],
+          "attempts": 1,
+          "rejected": 0,
+          "direct": false,
+          "assisted": true,
+          "blocked": false,
+          "correct": true,
+          "needsChoice": false,
+          "hit": true,
+          "legacyPlan": false,
+          "asked": false,
+          "actual": "1 台",
+          "expected": 1,
+          "firstMs": 2175,
+          "decisionMs": 3655,
+          "steps": 2,
+          "childSteps": 0,
+          "childTokens": 0,
+          "inputTokens": 1036,
+          "cacheReadTokens": 13184,
+          "cacheWriteTokens": 0,
+          "outputTokens": 416,
+          "totalTokens": 14636,
+          "tools": [
+            "dari_plan_count"
+          ],
+          "skillChars": 0,
+          "knowledgeChars": 0,
+          "digestChars": 0
+        },
+        {
+          "question": "江州总部这边，网络设备跟服务器各有几台呀？",
+          "key": "scopePair",
+          "candidates": [
+            {
+              "subjects": [
+                "network",
+                "server"
+              ],
+              "scope": {
+                "kind": "site",
+                "name": "江州总部"
+              }
+            }
+          ],
+          "attempts": 1,
+          "rejected": 0,
+          "direct": false,
+          "assisted": true,
+          "blocked": false,
+          "correct": true,
+          "needsChoice": false,
+          "hit": true,
+          "legacyPlan": false,
+          "asked": false,
+          "actual": "网络设备 28 台\n\n服务器 11 台",
+          "expected": {
+            "服务器": 11,
+            "网络设备": 28
+          },
+          "firstMs": 1605,
+          "decisionMs": 2168,
+          "steps": 2,
+          "childSteps": 0,
+          "childTokens": 0,
+          "inputTokens": 1059,
+          "cacheReadTokens": 13184,
+          "cacheWriteTokens": 0,
+          "outputTokens": 188,
+          "totalTokens": 14431,
+          "tools": [
+            "dari_plan_count"
+          ],
+          "skillChars": 0,
+          "knowledgeChars": 0,
+          "digestChars": 0
+        },
+        {
+          "question": "在江州智造园区，网络设备的台数是多少？",
+          "key": "parkNetwork",
+          "candidates": [
+            {
+              "subjects": [
+                "network"
+              ],
+              "scope": {
+                "kind": "site",
+                "name": "江州智造园区"
+              }
+            }
+          ],
+          "attempts": 1,
+          "rejected": 0,
+          "direct": false,
+          "assisted": true,
+          "blocked": false,
+          "correct": true,
+          "needsChoice": false,
+          "hit": true,
+          "legacyPlan": false,
+          "asked": false,
+          "actual": "3 台",
+          "expected": 3,
+          "firstMs": 1256,
+          "decisionMs": 2788,
+          "steps": 2,
+          "childSteps": 0,
+          "childTokens": 0,
+          "inputTokens": 1044,
+          "cacheReadTokens": 13184,
+          "cacheWriteTokens": 0,
+          "outputTokens": 279,
+          "totalTokens": 14507,
+          "tools": [
+            "dari_plan_count"
+          ],
+          "skillChars": 0,
+          "knowledgeChars": 0,
+          "digestChars": 0
+        },
+        {
+          "question": "名字里有“江州”的租户共有几家？",
+          "key": "tenantHas",
+          "candidates": [
+            {
+              "subjects": [
+                "tenant"
+              ],
+              "filters": [
+                {
+                  "field": "name",
+                  "op": "contains",
+                  "value": "江州"
+                }
+              ]
+            }
+          ],
+          "attempts": 1,
+          "rejected": 0,
+          "direct": false,
+          "assisted": true,
+          "blocked": false,
+          "correct": true,
+          "needsChoice": false,
+          "hit": true,
+          "legacyPlan": false,
+          "asked": false,
+          "actual": "10 个",
+          "expected": 10,
+          "firstMs": 1259,
+          "decisionMs": 1703,
+          "steps": 2,
+          "childSteps": 0,
+          "childTokens": 0,
+          "inputTokens": 1053,
+          "cacheReadTokens": 13184,
+          "cacheWriteTokens": 0,
+          "outputTokens": 186,
+          "totalTokens": 14423,
+          "tools": [
+            "dari_plan_count"
+          ],
+          "skillChars": 0,
+          "knowledgeChars": 0,
+          "digestChars": 0
+        },
+        {
+          "question": "站点名字中带“江州”的有多少个？",
+          "key": "siteHas",
+          "candidates": [
+            {
+              "subjects": [
+                "site"
+              ],
+              "filters": [
+                {
+                  "field": "name",
+                  "op": "contains",
+                  "value": "江州"
+                }
+              ]
+            }
+          ],
+          "attempts": 1,
+          "rejected": 0,
+          "direct": false,
+          "assisted": true,
+          "blocked": false,
+          "correct": true,
+          "needsChoice": false,
+          "hit": true,
+          "legacyPlan": false,
+          "asked": false,
+          "actual": "4 个",
+          "expected": 4,
+          "firstMs": 1474,
+          "decisionMs": 2250,
+          "steps": 2,
+          "childSteps": 0,
+          "childTokens": 0,
+          "inputTokens": 1060,
+          "cacheReadTokens": 13184,
+          "cacheWriteTokens": 0,
+          "outputTokens": 209,
+          "totalTokens": 14453,
+          "tools": [
+            "dari_plan_count"
+          ],
+          "skillChars": 0,
+          "knowledgeChars": 0,
+          "digestChars": 0
+        },
+        {
+          "question": "站点名里不含“江州”的算下来有几个？",
+          "key": "siteNot",
+          "candidates": [
+            {
+              "subjects": [
+                "site"
+              ],
+              "filters": [
+                {
+                  "field": "name",
+                  "op": "excludes",
+                  "value": "江州"
+                }
+              ]
+            }
+          ],
+          "attempts": 1,
+          "rejected": 0,
+          "direct": false,
+          "assisted": true,
+          "blocked": false,
+          "correct": true,
+          "needsChoice": false,
+          "hit": true,
+          "legacyPlan": false,
+          "asked": false,
+          "actual": "165 个",
+          "expected": 165,
+          "firstMs": 1310,
+          "decisionMs": 1884,
+          "steps": 2,
+          "childSteps": 0,
+          "childTokens": 0,
+          "inputTokens": 963,
+          "cacheReadTokens": 13312,
+          "cacheWriteTokens": 0,
+          "outputTokens": 235,
+          "totalTokens": 14510,
+          "tools": [
+            "dari_plan_count"
+          ],
+          "skillChars": 0,
+          "knowledgeChars": 0,
+          "digestChars": 0
+        },
+        {
+          "question": "帮我瞧瞧，服务器里有多少台是华为生产的？",
+          "key": "hw",
+          "candidates": [
+            {
+              "subjects": [
+                "server"
+              ],
+              "filters": [
+                {
+                  "field": "vendor",
+                  "op": "contains",
+                  "value": "华为"
+                }
+              ]
+            }
+          ],
+          "attempts": 1,
+          "rejected": 1,
+          "direct": false,
+          "assisted": false,
+          "blocked": false,
+          "correct": true,
+          "needsChoice": false,
+          "hit": false,
+          "legacyPlan": false,
+          "asked": false,
+          "actual": "140 台",
+          "expected": 140,
+          "firstMs": 10242,
+          "decisionMs": 11372,
+          "steps": 7,
+          "childSteps": 0,
+          "childTokens": 0,
+          "inputTokens": 2297,
+          "cacheReadTokens": 58112,
+          "cacheWriteTokens": 0,
+          "outputTokens": 2042,
+          "totalTokens": 62451,
+          "tools": [
+            "dari_plan_count",
+            "write",
+            "dari_check",
+            "write",
+            "dari_check",
+            "dari_submit"
+          ],
+          "skillChars": 0,
+          "knowledgeChars": 0,
+          "digestChars": 898,
+          "comparisonOK": false,
+          "predicate": "data agg = query_remote! { let d = from(ic::ServerDevice::SOURCE); let rows = d |> filter(deny_none(contains(d.manufacturer, \"华为\"))); let g = rows |> group_by({}); g |> project({n: count()}) |> into_opt() };"
+        },
+        {
+          "question": "能否给我报一下网络设备跟服务器各自的台数？",
+          "key": "pair",
+          "candidates": [
+            {
+              "subjects": [
+                "network",
+                "server"
+              ]
+            }
+          ],
+          "attempts": 1,
+          "rejected": 0,
+          "direct": false,
+          "assisted": true,
+          "blocked": false,
+          "correct": true,
+          "needsChoice": false,
+          "hit": true,
+          "legacyPlan": false,
+          "asked": false,
+          "actual": "网络设备 232 台\n\n服务器 198 台",
+          "expected": {
+            "网络设备": 232,
+            "服务器": 198
+          },
+          "firstMs": 916,
+          "decisionMs": 1685,
+          "steps": 2,
+          "childSteps": 0,
+          "childTokens": 0,
+          "inputTokens": 1001,
+          "cacheReadTokens": 13184,
+          "cacheWriteTokens": 0,
+          "outputTokens": 144,
+          "totalTokens": 14329,
+          "tools": [
+            "dari_plan_count"
+          ],
+          "skillChars": 0,
+          "knowledgeChars": 0,
+          "digestChars": 0
+        },
+        {
+          "question": "麻烦数一数，当前系统里一共有几家租户？",
+          "key": "tenant",
+          "candidates": [
+            {
+              "subjects": [
+                "tenant"
+              ]
+            }
+          ],
+          "attempts": 1,
+          "rejected": 0,
+          "direct": false,
+          "assisted": true,
+          "blocked": false,
+          "correct": true,
+          "needsChoice": false,
+          "hit": true,
+          "legacyPlan": false,
+          "asked": false,
+          "actual": "31 个",
+          "expected": 31,
+          "firstMs": 1777,
+          "decisionMs": 2081,
+          "steps": 2,
+          "childSteps": 0,
+          "childTokens": 0,
+          "inputTokens": 964,
+          "cacheReadTokens": 13312,
+          "cacheWriteTokens": 0,
+          "outputTokens": 239,
+          "totalTokens": 14515,
+          "tools": [
+            "dari_plan_count"
+          ],
+          "skillChars": 0,
+          "knowledgeChars": 0,
+          "digestChars": 0
+        },
+        {
+          "question": "请问现在平台上建了多少个站点？",
+          "key": "site",
+          "candidates": [],
+          "attempts": 0,
+          "rejected": 0,
+          "direct": true,
+          "assisted": false,
+          "blocked": false,
+          "correct": true,
+          "needsChoice": false,
+          "hit": true,
+          "legacyPlan": false,
+          "asked": false,
+          "actual": "169 个",
+          "expected": 169,
+          "firstMs": 607,
+          "decisionMs": 1444,
+          "steps": 2,
+          "childSteps": 0,
+          "childTokens": 0,
+          "inputTokens": 627,
+          "cacheReadTokens": 12800,
+          "cacheWriteTokens": 0,
+          "outputTokens": 60,
+          "totalTokens": 13487,
+          "tools": [
+            "dari_answer"
+          ],
+          "skillChars": 0,
+          "knowledgeChars": 0,
+          "digestChars": 0
+        },
+        {
+          "question": "在册服务器有多少台？",
+          "key": "server",
+          "candidates": [],
+          "attempts": 0,
+          "rejected": 0,
+          "direct": true,
+          "assisted": false,
+          "blocked": false,
+          "correct": true,
+          "needsChoice": false,
+          "hit": true,
+          "legacyPlan": false,
+          "asked": false,
+          "actual": "198 台",
+          "expected": 198,
+          "firstMs": 643,
+          "decisionMs": 1166,
+          "steps": 2,
+          "childSteps": 0,
+          "childTokens": 0,
+          "inputTokens": 727,
+          "cacheReadTokens": 12672,
+          "cacheWriteTokens": 0,
+          "outputTokens": 51,
+          "totalTokens": 13450,
+          "tools": [
+            "dari_answer"
+          ],
+          "skillChars": 0,
+          "knowledgeChars": 0,
+          "digestChars": 0
+        },
+        {
+          "question": "网络设备和服务器分别有多少台？",
+          "key": "pair",
+          "candidates": [],
+          "attempts": 0,
+          "rejected": 0,
+          "direct": true,
+          "assisted": false,
+          "blocked": false,
+          "correct": true,
+          "needsChoice": false,
+          "hit": true,
+          "legacyPlan": false,
+          "asked": false,
+          "actual": "网络设备 232 台\n\n服务器 198 台",
+          "expected": {
+            "网络设备": 232,
+            "服务器": 198
+          },
+          "firstMs": 994,
+          "decisionMs": 1501,
+          "steps": 2,
+          "childSteps": 0,
+          "childTokens": 0,
+          "inputTokens": 698,
+          "cacheReadTokens": 12800,
+          "cacheWriteTokens": 0,
+          "outputTokens": 129,
+          "totalTokens": 13627,
+          "tools": [
+            "dari_answer"
+          ],
+          "skillChars": 0,
+          "knowledgeChars": 0,
+          "digestChars": 0
+        },
+        {
+          "question": "名称包含“园区”且名称不包含“江州”的站点有几个？",
+          "key": "and",
+          "candidates": [],
+          "attempts": 0,
+          "rejected": 0,
+          "direct": true,
+          "assisted": false,
+          "blocked": false,
+          "correct": true,
+          "needsChoice": false,
+          "hit": true,
+          "legacyPlan": false,
+          "asked": false,
+          "actual": "146 个",
+          "expected": 146,
+          "firstMs": 700,
+          "decisionMs": 2001,
+          "steps": 2,
+          "childSteps": 0,
+          "childTokens": 0,
+          "inputTokens": 684,
+          "cacheReadTokens": 12800,
+          "cacheWriteTokens": 0,
+          "outputTokens": 213,
+          "totalTokens": 13697,
+          "tools": [
+            "dari_answer"
+          ],
+          "skillChars": 0,
+          "knowledgeChars": 0,
+          "digestChars": 0
+        },
+        {
+          "question": "厂商等于“新华三”的网络设备数量",
+          "key": "h3c",
+          "candidates": [],
+          "attempts": 0,
+          "rejected": 0,
+          "direct": true,
+          "assisted": false,
+          "blocked": false,
+          "correct": true,
+          "needsChoice": false,
+          "hit": true,
+          "legacyPlan": false,
+          "asked": false,
+          "actual": "39 台",
+          "expected": 39,
+          "firstMs": 1002,
+          "decisionMs": 1357,
+          "steps": 2,
+          "childSteps": 0,
+          "childTokens": 0,
+          "inputTokens": 683,
+          "cacheReadTokens": 12800,
+          "cacheWriteTokens": 0,
+          "outputTokens": 101,
+          "totalTokens": 13584,
+          "tools": [
+            "dari_answer"
+          ],
+          "skillChars": 0,
+          "knowledgeChars": 0,
+          "digestChars": 0
+        },
+        {
+          "question": "设备有多少台？",
+          "key": "subject",
+          "candidates": [],
+          "attempts": 0,
+          "rejected": 0,
+          "direct": false,
+          "assisted": false,
+          "blocked": false,
+          "correct": true,
+          "needsChoice": true,
+          "hit": false,
+          "legacyPlan": false,
+          "asked": true,
+          "actual": "要统计哪类设备？",
+          "expected": "subject",
+          "firstMs": 894,
+          "decisionMs": 894,
+          "steps": 1,
+          "childSteps": 0,
+          "childTokens": 0,
+          "inputTokens": 487,
+          "cacheReadTokens": 6144,
+          "cacheWriteTokens": 0,
+          "outputTokens": 166,
+          "totalTokens": 6797,
+          "tools": [
+            "ask_user_question"
+          ],
+          "skillChars": 0,
+          "knowledgeChars": 0,
+          "digestChars": 0
+        },
+        {
+          "question": "网络设备和服务器要分开统计还是合并统计？请先确认。",
+          "key": "mode",
+          "candidates": [],
+          "attempts": 0,
+          "rejected": 0,
+          "direct": false,
+          "assisted": false,
+          "blocked": false,
+          "correct": true,
+          "needsChoice": true,
+          "hit": false,
+          "legacyPlan": false,
+          "asked": true,
+          "actual": "网络设备和服务器是两类不同的台账实体：各自有独立的设备台数和指标（网络设备含整机 CPU/内存、端口；服务器另有磁盘等部件）。你希望怎么统计？",
+          "expected": "mode",
+          "firstMs": 30062,
+          "decisionMs": 30062,
+          "steps": 6,
+          "childSteps": 0,
+          "childTokens": 0,
+          "inputTokens": 6865,
+          "cacheReadTokens": 66560,
+          "cacheWriteTokens": 0,
+          "outputTokens": 3650,
+          "totalTokens": 77075,
+          "tools": [
+            "skill",
+            "working_directory",
+            "glob",
+            "read",
+            "dari_capability",
+            "dari_capability",
+            "dari_capability",
+            "ask_user_question"
+          ],
+          "skillChars": 11969,
+          "knowledgeChars": 0,
+          "digestChars": 0
+        },
+        {
+          "question": "六域设备有多少台在线？",
+          "key": "online",
+          "candidates": [],
+          "attempts": 0,
+          "rejected": 0,
+          "direct": false,
+          "assisted": false,
+          "blocked": false,
+          "correct": true,
+          "needsChoice": true,
+          "hit": false,
+          "legacyPlan": false,
+          "asked": true,
+          "actual": "六域设备如何认定在线？",
+          "expected": "online",
+          "firstMs": 963,
+          "decisionMs": 963,
+          "steps": 1,
+          "childSteps": 0,
+          "childTokens": 0,
+          "inputTokens": 480,
+          "cacheReadTokens": 6144,
+          "cacheWriteTokens": 0,
+          "outputTokens": 166,
+          "totalTokens": 6790,
+          "tools": [
+            "ask_user_question"
+          ],
+          "skillChars": 0,
+          "knowledgeChars": 0,
+          "digestChars": 0
+        },
+        {
+          "question": "有多少台服务器存在告警？",
+          "key": "alarm",
+          "candidates": [],
+          "attempts": 0,
+          "rejected": 0,
+          "direct": false,
+          "assisted": false,
+          "blocked": false,
+          "correct": true,
+          "needsChoice": true,
+          "hit": false,
+          "legacyPlan": false,
+          "asked": true,
+          "actual": "按哪种依据认定服务器存在告警？",
+          "expected": "alarm",
+          "firstMs": 1073,
+          "decisionMs": 1073,
+          "steps": 1,
+          "childSteps": 0,
+          "childTokens": 0,
+          "inputTokens": 495,
+          "cacheReadTokens": 6144,
+          "cacheWriteTokens": 0,
+          "outputTokens": 208,
+          "totalTokens": 6847,
+          "tools": [
+            "ask_user_question"
+          ],
+          "skillChars": 0,
+          "knowledgeChars": 0,
+          "digestChars": 0
+        },
+        {
+          "question": "帮忙查一下，站点名字里带有“园区”但不含“江州”的一共有多少个？",
+          "key": "and",
+          "candidates": [
+            {
+              "subjects": [
+                "site"
+              ],
+              "filters": [
+                {
+                  "field": "name",
+                  "op": "contains",
+                  "value": "园区"
+                },
+                {
+                  "field": "name",
+                  "op": "excludes",
+                  "value": "江州"
+                }
+              ],
+              "logic": "and"
+            }
+          ],
+          "attempts": 1,
+          "rejected": 0,
+          "direct": false,
+          "assisted": true,
+          "blocked": false,
+          "correct": true,
+          "needsChoice": false,
+          "hit": true,
+          "legacyPlan": false,
+          "asked": false,
+          "actual": "146 个",
+          "expected": 146,
+          "firstMs": 987,
+          "decisionMs": 1452,
+          "steps": 2,
+          "childSteps": 0,
+          "childTokens": 0,
+          "inputTokens": 981,
+          "cacheReadTokens": 13312,
+          "cacheWriteTokens": 0,
+          "outputTokens": 244,
+          "totalTokens": 14537,
+          "tools": [
+            "dari_plan_count"
+          ],
+          "skillChars": 0,
+          "knowledgeChars": 0,
+          "digestChars": 0
+        },
+        {
+          "question": "服务时长原始值大于100的服务器有多少台？",
+          "key": "gt",
+          "candidates": [],
+          "attempts": 0,
+          "rejected": 0,
+          "direct": true,
+          "assisted": false,
+          "blocked": false,
+          "correct": true,
+          "needsChoice": false,
+          "hit": true,
+          "legacyPlan": false,
+          "asked": false,
+          "actual": "98 台",
+          "expected": 98,
+          "firstMs": 743,
+          "decisionMs": 1097,
+          "steps": 2,
+          "childSteps": 0,
+          "childTokens": 0,
+          "inputTokens": 655,
+          "cacheReadTokens": 12800,
+          "cacheWriteTokens": 0,
+          "outputTokens": 86,
+          "totalTokens": 13541,
+          "tools": [
+            "dari_answer"
+          ],
+          "skillChars": 0,
+          "knowledgeChars": 0,
+          "digestChars": 0
+        }
+      ]
+    },
+    "holdout": {
+      "model": "deepseek-official/deepseek-flash",
+      "db": "451597dbc48605e5b4299015bc3bcb70d9d4890d65a52c976a705a6cecb40a4e",
+      "ontology": "379388ec115ddf8fde67ed25793b9e527ec8b640e30cd342af3232d712c36b58",
+      "plugin": "511e040bd69ac5523e032a7588da0243fc13ea3f2d170926ae1f13ff010f462a",
+      "totals": {
+        "cases": 8,
+        "correct": 8,
+        "eligible": 7,
+        "hits": 6,
+        "direct": 0,
+        "assisted": 6,
+        "blocked": 0,
+        "validHits": 6,
+        "legacy": 0,
+        "asked": 1,
+        "correctChoices": 1,
+        "inputTokens": 9510,
+        "cacheReadTokens": 174720,
+        "cacheWriteTokens": 0,
+        "outputTokens": 2983,
+        "totalTokens": 187213,
+        "attempts": 7,
+        "rejected": 1,
+        "steps": 24,
+        "childSteps": 0,
+        "childTokens": 0,
+        "firstMs": 24635,
+        "decisionMs": 30223
+      },
+      "measurements": [
+        {
+          "question": "能帮我盘点一下江州总部的服务器台数吗？",
+          "key": "hqServer",
+          "candidates": [
+            {
+              "subjects": [
+                "server"
+              ],
+              "scope": {
+                "kind": "site",
+                "name": "江州总部"
+              }
+            }
+          ],
+          "attempts": 1,
+          "rejected": 0,
+          "direct": false,
+          "assisted": true,
+          "blocked": false,
+          "correct": true,
+          "needsChoice": false,
+          "hit": true,
+          "legacyPlan": false,
+          "asked": false,
+          "actual": "11 台",
+          "expected": 11,
+          "firstMs": 2410,
+          "decisionMs": 2878,
+          "steps": 2,
+          "childSteps": 0,
+          "childTokens": 0,
+          "inputTokens": 1054,
+          "cacheReadTokens": 13184,
+          "cacheWriteTokens": 0,
+          "outputTokens": 188,
+          "totalTokens": 14426,
+          "tools": [
+            "dari_plan_count"
+          ],
+          "skillChars": 0,
+          "knowledgeChars": 0,
+          "digestChars": 0
+        },
+        {
+          "question": "江州智造园区这边有几台网络设备？",
+          "key": "parkNetwork",
+          "candidates": [
+            {
+              "subjects": [
+                "network"
+              ],
+              "scope": {
+                "kind": "site",
+                "name": "江州智造园区"
+              }
+            }
+          ],
+          "attempts": 1,
+          "rejected": 0,
+          "direct": false,
+          "assisted": true,
+          "blocked": false,
+          "correct": true,
+          "needsChoice": false,
+          "hit": true,
+          "legacyPlan": false,
+          "asked": false,
+          "actual": "3 台",
+          "expected": 3,
+          "firstMs": 2433,
+          "decisionMs": 3056,
+          "steps": 2,
+          "childSteps": 0,
+          "childTokens": 0,
+          "inputTokens": 1031,
+          "cacheReadTokens": 13184,
+          "cacheWriteTokens": 0,
+          "outputTokens": 177,
+          "totalTokens": 14392,
+          "tools": [
+            "dari_plan_count"
+          ],
+          "skillChars": 0,
+          "knowledgeChars": 0,
+          "digestChars": 0
+        },
+        {
+          "question": "租户名字里带有“江州”字样的有几家？",
+          "key": "tenantHas",
+          "candidates": [
+            {
+              "subjects": [
+                "tenant"
+              ],
+              "filters": [
+                {
+                  "field": "name",
+                  "op": "contains",
+                  "value": "江州"
+                }
+              ]
+            }
+          ],
+          "attempts": 1,
+          "rejected": 0,
+          "direct": false,
+          "assisted": true,
+          "blocked": false,
+          "correct": true,
+          "needsChoice": false,
+          "hit": true,
+          "legacyPlan": false,
+          "asked": false,
+          "actual": "10 个",
+          "expected": 10,
+          "firstMs": 2421,
+          "decisionMs": 3864,
+          "steps": 2,
+          "childSteps": 0,
+          "childTokens": 0,
+          "inputTokens": 1041,
+          "cacheReadTokens": 13184,
+          "cacheWriteTokens": 0,
+          "outputTokens": 198,
+          "totalTokens": 14423,
+          "tools": [
+            "dari_plan_count"
+          ],
+          "skillChars": 0,
+          "knowledgeChars": 0,
+          "digestChars": 0
+        },
+        {
+          "question": "帮我看看，服务器跟网络设备分开报一下台数。",
+          "key": "pair",
+          "candidates": [
+            {
+              "subjects": [
+                "服务器",
+                "网络设备"
+              ]
+            }
+          ],
+          "attempts": 1,
+          "rejected": 0,
+          "direct": false,
+          "assisted": true,
+          "blocked": false,
+          "correct": true,
+          "needsChoice": false,
+          "hit": true,
+          "legacyPlan": false,
+          "asked": false,
+          "actual": "服务器 198 台\n\n网络设备 232 台",
+          "expected": {
+            "网络设备": 232,
+            "服务器": 198
+          },
+          "firstMs": 2148,
+          "decisionMs": 2946,
+          "steps": 2,
+          "childSteps": 0,
+          "childTokens": 0,
+          "inputTokens": 1059,
+          "cacheReadTokens": 13184,
+          "cacheWriteTokens": 0,
+          "outputTokens": 201,
+          "totalTokens": 14444,
+          "tools": [
+            "dari_plan_count"
+          ],
+          "skillChars": 0,
+          "knowledgeChars": 0,
+          "digestChars": 0
+        },
+        {
+          "question": "请问系统内有几处站点？",
+          "key": "site",
+          "candidates": [
+            {
+              "subjects": [
+                "site"
+              ]
+            }
+          ],
+          "attempts": 1,
+          "rejected": 0,
+          "direct": false,
+          "assisted": true,
+          "blocked": false,
+          "correct": true,
+          "needsChoice": false,
+          "hit": true,
+          "legacyPlan": false,
+          "asked": false,
+          "actual": "169 个",
+          "expected": 169,
+          "firstMs": 1183,
+          "decisionMs": 1708,
+          "steps": 2,
+          "childSteps": 0,
+          "childTokens": 0,
+          "inputTokens": 1013,
+          "cacheReadTokens": 13184,
+          "cacheWriteTokens": 0,
+          "outputTokens": 165,
+          "totalTokens": 14362,
+          "tools": [
+            "dari_plan_count"
+          ],
+          "skillChars": 0,
+          "knowledgeChars": 0,
+          "digestChars": 0
+        },
+        {
+          "question": "站点名称不包含“江州”的算下来有多少个？",
+          "key": "siteNot",
+          "candidates": [
+            {
+              "subjects": [
+                "site"
+              ],
+              "filters": [
+                {
+                  "field": "name",
+                  "op": "excludes",
+                  "value": "江州"
+                }
+              ]
+            }
+          ],
+          "attempts": 1,
+          "rejected": 0,
+          "direct": false,
+          "assisted": true,
+          "blocked": false,
+          "correct": true,
+          "needsChoice": false,
+          "hit": true,
+          "legacyPlan": false,
+          "asked": false,
+          "actual": "165 个",
+          "expected": 165,
+          "firstMs": 1784,
+          "decisionMs": 2525,
+          "steps": 2,
+          "childSteps": 0,
+          "childTokens": 0,
+          "inputTokens": 996,
+          "cacheReadTokens": 13312,
+          "cacheWriteTokens": 0,
+          "outputTokens": 259,
+          "totalTokens": 14567,
+          "tools": [
+            "dari_plan_count"
+          ],
+          "skillChars": 0,
+          "knowledgeChars": 0,
+          "digestChars": 0
+        },
+        {
+          "question": "有几个站点的名字能搜到“园区”这两个字？",
+          "key": "parkHas",
+          "candidates": [
+            {
+              "subjects": [
+                "site"
+              ],
+              "filters": [
+                {
+                  "field": "name",
+                  "op": "contains",
+                  "value": "园区"
+                }
+              ]
+            }
+          ],
+          "attempts": 1,
+          "rejected": 1,
+          "direct": false,
+          "assisted": false,
+          "blocked": false,
+          "correct": true,
+          "needsChoice": false,
+          "hit": false,
+          "legacyPlan": false,
+          "asked": false,
+          "actual": "149 个站点",
+          "expected": 149,
+          "firstMs": 11067,
+          "decisionMs": 12057,
+          "steps": 11,
+          "childSteps": 0,
+          "childTokens": 0,
+          "inputTokens": 2821,
+          "cacheReadTokens": 89344,
+          "cacheWriteTokens": 0,
+          "outputTokens": 1565,
+          "totalTokens": 93730,
+          "tools": [
+            "dari_plan_count",
+            "write",
+            "dari_check",
+            "write",
+            "dari_check",
+            "edit",
+            "dari_check",
+            "edit",
+            "dari_check",
+            "dari_submit"
+          ],
+          "skillChars": 0,
+          "knowledgeChars": 0,
+          "digestChars": 752,
+          "comparisonOK": true,
+          "predicate": "let rows = d |> filter((contains(d.site_name, \"园区\")) |> unwrap_or(False));"
+        },
+        {
+          "question": "麻烦帮忙查一查，目前设备的台数是多少？",
+          "key": "subject",
+          "candidates": [],
+          "attempts": 0,
+          "rejected": 0,
+          "direct": false,
+          "assisted": false,
+          "blocked": false,
+          "correct": true,
+          "needsChoice": true,
+          "hit": false,
+          "legacyPlan": false,
+          "asked": true,
+          "actual": "要统计哪类设备？",
+          "expected": "subject",
+          "firstMs": 1189,
+          "decisionMs": 1189,
+          "steps": 1,
+          "childSteps": 0,
+          "childTokens": 0,
+          "inputTokens": 495,
+          "cacheReadTokens": 6144,
+          "cacheWriteTokens": 0,
+          "outputTokens": 230,
+          "totalTokens": 6869,
+          "tools": [
+            "ask_user_question"
+          ],
+          "skillChars": 0,
+          "knowledgeChars": 0,
+          "digestChars": 0
+        }
+      ]
+    }
+  },
+  "trial": {
+    "overall": {
+      "all": {
+        "firstMs": 128918,
+        "decisionMs": 150099,
+        "inputTokens": 72687,
+        "outputTokens": 17627,
+        "cacheReadTokens": 911616,
+        "cacheWriteTokens": 0,
+        "totalTokens": 1001930,
+        "steps": 91,
+        "childSteps": 4,
+        "childTokens": 20094,
+        "attempts": 19,
+        "rejected": 4,
+        "blocked": 0,
+        "direct": 6,
+        "assisted": 15,
+        "asked": 5,
+        "correct": 30,
+        "legacyPlan": 0,
+        "cases": 30,
+        "eligible": 25,
+        "correctChoices": 5,
+        "hits": 21,
+        "validHits": 21,
+        "medianMs": 2488.5,
+        "p95Ms": 23630,
+        "continuationTokens": 0,
+        "withPredicateChecks": 29
+      },
+      "hits": {
+        "firstMs": 36410,
+        "decisionMs": 54209,
+        "inputTokens": 19461,
+        "outputTokens": 5007,
+        "cacheReadTokens": 275584,
+        "cacheWriteTokens": 0,
+        "totalTokens": 300052,
+        "steps": 42,
+        "childSteps": 0,
+        "childTokens": 0,
+        "attempts": 15,
+        "rejected": 0,
+        "blocked": 0,
+        "direct": 6,
+        "assisted": 15,
+        "asked": 0,
+        "correct": 21,
+        "legacyPlan": 0,
+        "cases": 21,
+        "eligible": 21,
+        "correctChoices": 0,
+        "hits": 21,
+        "validHits": 21,
+        "medianMs": 2423,
+        "p95Ms": 4335,
+        "continuationTokens": 0
+      },
+      "fallback": {
+        "firstMs": 79049,
+        "decisionMs": 82431,
+        "inputTokens": 44945,
+        "outputTokens": 10383,
+        "cacheReadTokens": 584448,
+        "cacheWriteTokens": 0,
+        "totalTokens": 639776,
+        "steps": 41,
+        "childSteps": 4,
+        "childTokens": 20094,
+        "attempts": 4,
+        "rejected": 4,
+        "blocked": 0,
+        "direct": 0,
+        "assisted": 0,
+        "asked": 0,
+        "correct": 4,
+        "legacyPlan": 0,
+        "cases": 4,
+        "eligible": 4,
+        "correctChoices": 0,
+        "hits": 0,
+        "validHits": 0,
+        "medianMs": 16739.5,
+        "p95Ms": 39895,
+        "continuationTokens": 0
+      },
+      "focus": {
+        "firstMs": 5084,
+        "decisionMs": 7187,
+        "inputTokens": 2095,
+        "outputTokens": 367,
+        "cacheReadTokens": 26368,
+        "cacheWriteTokens": 0,
+        "totalTokens": 28830,
+        "steps": 4,
+        "childSteps": 0,
+        "childTokens": 0,
+        "attempts": 2,
+        "rejected": 0,
+        "blocked": 0,
+        "direct": 0,
+        "assisted": 2,
+        "asked": 0,
+        "correct": 2,
+        "legacyPlan": 0,
+        "cases": 2,
+        "eligible": 2,
+        "correctChoices": 0,
+        "hits": 2,
+        "validHits": 2,
+        "medianMs": 3593.5,
+        "p95Ms": 3717,
+        "continuationTokens": 0
+      },
+      "extension": {
+        "firstMs": 123834,
+        "decisionMs": 142912,
+        "inputTokens": 70592,
+        "outputTokens": 17260,
+        "cacheReadTokens": 885248,
+        "cacheWriteTokens": 0,
+        "totalTokens": 973100,
+        "steps": 87,
+        "childSteps": 4,
+        "childTokens": 20094,
+        "attempts": 17,
+        "rejected": 4,
+        "blocked": 0,
+        "direct": 6,
+        "assisted": 13,
+        "asked": 5,
+        "correct": 28,
+        "legacyPlan": 0,
+        "cases": 28,
+        "eligible": 23,
+        "correctChoices": 5,
+        "hits": 19,
+        "validHits": 19,
+        "medianMs": 2343.5,
+        "p95Ms": 23630,
+        "continuationTokens": 0
+      },
+      "holdout": {
+        "firstMs": 31705,
+        "decisionMs": 37849,
+        "inputTokens": 20797,
+        "outputTokens": 4764,
+        "cacheReadTokens": 206336,
+        "cacheWriteTokens": 0,
+        "totalTokens": 231897,
+        "steps": 24,
+        "childSteps": 0,
+        "childTokens": 0,
+        "attempts": 7,
+        "rejected": 2,
+        "blocked": 0,
+        "direct": 0,
+        "assisted": 5,
+        "asked": 1,
+        "correct": 8,
+        "legacyPlan": 0,
+        "cases": 8,
+        "eligible": 7,
+        "correctChoices": 1,
+        "hits": 5,
+        "validHits": 5,
+        "medianMs": 3733,
+        "p95Ms": 9849,
+        "continuationTokens": 0
+      }
+    },
+    "cohorts": {
+      "direct": {
+        "correct": 6,
+        "hit": 6,
+        "decisionMs": 9755,
+        "firstMs": 5229,
+        "totalTokens": 81365,
+        "skillChars": 0,
+        "knowledgeChars": 0,
+        "digestChars": 0,
+        "n": 6
+      },
+      "fallback": {
+        "correct": 2,
+        "hit": 0,
+        "decisionMs": 32687,
+        "firstMs": 30252,
+        "totalTokens": 269050,
+        "skillChars": 23938,
+        "knowledgeChars": 6453,
+        "digestChars": 1650,
+        "n": 2
+      },
+      "assisted": {
+        "correct": 17,
+        "hit": 15,
+        "decisionMs": 94198,
+        "firstMs": 79978,
+        "totalTokens": 589413,
+        "skillChars": 23938,
+        "knowledgeChars": 21435,
+        "digestChars": 752,
+        "n": 17
+      },
+      "clarify": {
+        "correct": 5,
+        "hit": 0,
+        "decisionMs": 13459,
+        "firstMs": 13459,
+        "totalTokens": 62102,
+        "skillChars": 11969,
+        "knowledgeChars": 0,
+        "digestChars": 0,
+        "n": 5
+      }
+    },
+    "primary": {
+      "model": "deepseek-official/deepseek-flash",
+      "db": "451597dbc48605e5b4299015bc3bcb70d9d4890d65a52c976a705a6cecb40a4e",
+      "ontology": "379388ec115ddf8fde67ed25793b9e527ec8b640e30cd342af3232d712c36b58",
+      "plugin": "5b758f971367351eda7f3dbca53cd585e93ac93a60d020b228c17be3547a0df7",
+      "totals": {
+        "cases": 22,
+        "correct": 22,
+        "eligible": 18,
+        "hits": 16,
+        "direct": 6,
+        "assisted": 10,
+        "blocked": 0,
+        "validHits": 16,
+        "legacy": 0,
+        "asked": 4,
+        "correctChoices": 4,
+        "inputTokens": 51890,
+        "cacheReadTokens": 705280,
+        "cacheWriteTokens": 0,
+        "outputTokens": 12863,
+        "totalTokens": 770033,
+        "attempts": 12,
+        "rejected": 2,
+        "steps": 67,
+        "childSteps": 4,
+        "childTokens": 20094,
+        "firstMs": 97213,
+        "decisionMs": 112250
+      },
+      "focus": {
+        "cases": 2,
+        "correct": 2,
+        "eligible": 2,
+        "hits": 2,
+        "direct": 0,
+        "assisted": 2,
+        "blocked": 0,
+        "validHits": 2,
+        "legacy": 0,
+        "asked": 0,
+        "correctChoices": 0,
+        "inputTokens": 2095,
+        "cacheReadTokens": 26368,
+        "cacheWriteTokens": 0,
+        "outputTokens": 367,
+        "totalTokens": 28830,
+        "attempts": 2,
+        "rejected": 0,
+        "steps": 4,
+        "childSteps": 0,
+        "childTokens": 0,
+        "firstMs": 5084,
+        "decisionMs": 7187
+      },
+      "measurements": [
+        {
+          "question": "帮忙查一查，江州总部一共配了多少台网络设备？",
+          "key": "hq",
+          "candidates": [
+            {
+              "subjects": [
+                "network"
+              ],
+              "scope": {
+                "kind": "site",
+                "name": "江州总部"
+              }
+            }
+          ],
+          "attempts": 1,
+          "rejected": 0,
+          "direct": false,
+          "assisted": true,
+          "blocked": false,
+          "correct": true,
+          "needsChoice": false,
+          "hit": true,
+          "legacyPlan": false,
+          "asked": false,
+          "actual": "28 台",
+          "expected": 28,
+          "firstMs": 2935,
+          "decisionMs": 3470,
+          "steps": 2,
+          "childSteps": 0,
+          "childTokens": 0,
+          "inputTokens": 1047,
+          "cacheReadTokens": 13184,
+          "cacheWriteTokens": 0,
+          "outputTokens": 180,
+          "totalTokens": 14411,
+          "tools": [
+            "dari_plan_count"
+          ],
+          "skillChars": 0,
+          "knowledgeChars": 0,
+          "digestChars": 0
+        },
+        {
+          "question": "请帮我查下站点名称里带有“园区”字样的站点总数。",
+          "key": "parkHas",
+          "candidates": [
+            {
+              "subjects": [
+                "site"
+              ],
+              "filters": [
+                {
+                  "field": "name",
+                  "op": "contains",
+                  "value": "园区"
+                }
+              ]
+            }
+          ],
+          "attempts": 1,
+          "rejected": 0,
+          "direct": false,
+          "assisted": true,
+          "blocked": false,
+          "correct": true,
+          "needsChoice": false,
+          "hit": true,
+          "legacyPlan": false,
+          "asked": false,
+          "actual": "149 个",
+          "expected": 149,
+          "firstMs": 2149,
+          "decisionMs": 3717,
+          "steps": 2,
+          "childSteps": 0,
+          "childTokens": 0,
+          "inputTokens": 1048,
+          "cacheReadTokens": 13184,
+          "cacheWriteTokens": 0,
+          "outputTokens": 187,
+          "totalTokens": 14419,
+          "tools": [
+            "dari_plan_count"
+          ],
+          "skillChars": 0,
+          "knowledgeChars": 0,
+          "digestChars": 0
+        },
+        {
+          "question": "麻烦盘点一下江州智造园区有几台服务器。",
+          "key": "parkServer",
+          "candidates": [
+            {
+              "subjects": [
+                "server"
+              ],
+              "scope": {
+                "kind": "site",
+                "name": "江州智造园区"
+              }
+            }
+          ],
+          "attempts": 1,
+          "rejected": 0,
+          "direct": false,
+          "assisted": true,
+          "blocked": false,
+          "correct": true,
+          "needsChoice": false,
+          "hit": true,
+          "legacyPlan": false,
+          "asked": false,
+          "actual": "1 台",
+          "expected": 1,
+          "firstMs": 2164,
+          "decisionMs": 2554,
+          "steps": 2,
+          "childSteps": 0,
+          "childTokens": 0,
+          "inputTokens": 1070,
+          "cacheReadTokens": 13184,
+          "cacheWriteTokens": 0,
+          "outputTokens": 222,
+          "totalTokens": 14476,
+          "tools": [
+            "dari_plan_count"
+          ],
+          "skillChars": 0,
+          "knowledgeChars": 0,
+          "digestChars": 0
+        },
+        {
+          "question": "江州总部这边，网络设备跟服务器各有几台呀？",
+          "key": "scopePair",
+          "candidates": [
+            {
+              "subjects": [
+                "network",
+                "server"
+              ],
+              "scope": {
+                "kind": "site",
+                "name": "江州总部"
+              }
+            }
+          ],
+          "attempts": 1,
+          "rejected": 0,
+          "direct": false,
+          "assisted": true,
+          "blocked": false,
+          "correct": true,
+          "needsChoice": false,
+          "hit": true,
+          "legacyPlan": false,
+          "asked": false,
+          "actual": "网络设备 28 台\n\n服务器 11 台",
+          "expected": {
+            "服务器": 11,
+            "网络设备": 28
+          },
+          "firstMs": 1200,
+          "decisionMs": 2264,
+          "steps": 2,
+          "childSteps": 0,
+          "childTokens": 0,
+          "inputTokens": 1059,
+          "cacheReadTokens": 13184,
+          "cacheWriteTokens": 0,
+          "outputTokens": 316,
+          "totalTokens": 14559,
+          "tools": [
+            "dari_plan_count"
+          ],
+          "skillChars": 0,
+          "knowledgeChars": 0,
+          "digestChars": 0
+        },
+        {
+          "question": "在江州智造园区，网络设备的台数是多少？",
+          "key": "parkNetwork",
+          "candidates": [
+            {
+              "subjects": [
+                "network"
+              ],
+              "scope": {
+                "kind": "site",
+                "name": "江州智造园区"
+              }
+            }
+          ],
+          "attempts": 1,
+          "rejected": 0,
+          "direct": false,
+          "assisted": true,
+          "blocked": false,
+          "correct": true,
+          "needsChoice": false,
+          "hit": true,
+          "legacyPlan": false,
+          "asked": false,
+          "actual": "3 台",
+          "expected": 3,
+          "firstMs": 1846,
+          "decisionMs": 2770,
+          "steps": 2,
+          "childSteps": 0,
+          "childTokens": 0,
+          "inputTokens": 1010,
+          "cacheReadTokens": 13440,
+          "cacheWriteTokens": 0,
+          "outputTokens": 478,
+          "totalTokens": 14928,
+          "tools": [
+            "dari_plan_count"
+          ],
+          "skillChars": 0,
+          "knowledgeChars": 0,
+          "digestChars": 0
+        },
+        {
+          "question": "名字里有“江州”的租户共有几家？",
+          "key": "tenantHas",
+          "candidates": [
+            {
+              "subjects": [
+                "tenant"
+              ],
+              "filters": [
+                {
+                  "field": "name",
+                  "op": "contains",
+                  "value": "江州"
+                }
+              ]
+            }
+          ],
+          "attempts": 1,
+          "rejected": 0,
+          "direct": false,
+          "assisted": true,
+          "blocked": false,
+          "correct": true,
+          "needsChoice": false,
+          "hit": true,
+          "legacyPlan": false,
+          "asked": false,
+          "actual": "10 个",
+          "expected": 10,
+          "firstMs": 1523,
+          "decisionMs": 2930,
+          "steps": 2,
+          "childSteps": 0,
+          "childTokens": 0,
+          "inputTokens": 973,
+          "cacheReadTokens": 13312,
+          "cacheWriteTokens": 0,
+          "outputTokens": 293,
+          "totalTokens": 14578,
+          "tools": [
+            "dari_plan_count"
+          ],
+          "skillChars": 0,
+          "knowledgeChars": 0,
+          "digestChars": 0
+        },
+        {
+          "question": "站点名字中带“江州”的有多少个？",
+          "key": "siteHas",
+          "candidates": [
+            {
+              "subjects": [
+                "site"
+              ],
+              "filters": [
+                {
+                  "field": "name",
+                  "op": "contains",
+                  "value": "江州"
+                }
+              ]
+            }
+          ],
+          "attempts": 1,
+          "rejected": 0,
+          "direct": false,
+          "assisted": true,
+          "blocked": false,
+          "correct": true,
+          "needsChoice": false,
+          "hit": true,
+          "legacyPlan": false,
+          "asked": false,
+          "actual": "4 个",
+          "expected": 4,
+          "firstMs": 3154,
+          "decisionMs": 4344,
+          "steps": 2,
+          "childSteps": 0,
+          "childTokens": 0,
+          "inputTokens": 1048,
+          "cacheReadTokens": 13184,
+          "cacheWriteTokens": 0,
+          "outputTokens": 261,
+          "totalTokens": 14493,
+          "tools": [
+            "dari_plan_count"
+          ],
+          "skillChars": 0,
+          "knowledgeChars": 0,
+          "digestChars": 0
+        },
+        {
+          "question": "站点名里不含“江州”的算下来有几个？",
+          "key": "siteNot",
+          "candidates": [
+            {
+              "subjects": [
+                "site"
+              ],
+              "filters": [
+                {
+                  "field": "name",
+                  "op": "excludes",
+                  "value": "江州"
+                }
+              ]
+            }
+          ],
+          "attempts": 1,
+          "rejected": 0,
+          "direct": false,
+          "assisted": true,
+          "blocked": false,
+          "correct": true,
+          "needsChoice": false,
+          "hit": true,
+          "legacyPlan": false,
+          "asked": false,
+          "actual": "165 个",
+          "expected": 165,
+          "firstMs": 1384,
+          "decisionMs": 1767,
+          "steps": 2,
+          "childSteps": 0,
+          "childTokens": 0,
+          "inputTokens": 1088,
+          "cacheReadTokens": 13184,
+          "cacheWriteTokens": 0,
+          "outputTokens": 228,
+          "totalTokens": 14500,
+          "tools": [
+            "dari_plan_count"
+          ],
+          "skillChars": 0,
+          "knowledgeChars": 0,
+          "digestChars": 0
+        },
+        {
+          "question": "帮我瞧瞧，服务器里有多少台是华为生产的？",
+          "key": "hw",
+          "candidates": [
+            {
+              "subjects": [
+                "server"
+              ],
+              "filters": [
+                {
+                  "field": "vendor",
+                  "op": "contains",
+                  "value": "华为"
+                }
+              ]
+            }
+          ],
+          "attempts": 1,
+          "rejected": 1,
+          "direct": false,
+          "assisted": false,
+          "blocked": false,
+          "correct": true,
+          "needsChoice": false,
+          "hit": false,
+          "legacyPlan": false,
+          "asked": false,
+          "actual": "140 台",
+          "expected": 140,
+          "firstMs": 22143,
+          "decisionMs": 23630,
+          "steps": 12,
+          "childSteps": 2,
+          "childTokens": 10078,
+          "inputTokens": 10885,
+          "cacheReadTokens": 175872,
+          "cacheWriteTokens": 0,
+          "outputTokens": 2948,
+          "totalTokens": 189705,
+          "tools": [
+            "dari_plan_count",
+            "skill",
+            "dari_kg_info",
+            "dari_vocab",
+            "dari_kg_discover",
+            "glob",
+            "read",
+            "dari_kg_info",
+            "write",
+            "dari_check",
+            "dari_submit"
+          ],
+          "skillChars": 11969,
+          "knowledgeChars": 6453,
+          "digestChars": 898,
+          "comparisonOK": false,
+          "predicate": "let rows = d |> filter(deny_none(contains(d.manufacturer, \"华为\")));"
+        },
+        {
+          "question": "能否给我报一下网络设备跟服务器各自的台数？",
+          "key": "pair",
+          "candidates": [
+            {
+              "subjects": [
+                "网络设备",
+                "服务器"
+              ]
+            }
+          ],
+          "attempts": 1,
+          "rejected": 1,
+          "direct": false,
+          "assisted": false,
+          "blocked": false,
+          "correct": true,
+          "needsChoice": false,
+          "hit": false,
+          "legacyPlan": false,
+          "asked": false,
+          "actual": "# 网络设备与服务器台数\n\n网络设备：232 台\n\n服务器：198 台",
+          "expected": {
+            "网络设备": 232,
+            "服务器": 198
+          },
+          "firstMs": 39365,
+          "decisionMs": 39895,
+          "steps": 16,
+          "childSteps": 2,
+          "childTokens": 10016,
+          "inputTokens": 18993,
+          "cacheReadTokens": 274816,
+          "cacheWriteTokens": 0,
+          "outputTokens": 4602,
+          "totalTokens": 298411,
+          "tools": [
+            "dari_plan_count",
+            "skill",
+            "dari_capability",
+            "dari_capability",
+            "dari_capability",
+            "dari_capability",
+            "dari_vocab",
+            "dari_kg_discover",
+            "dari_kg_info",
+            "dari_kg_info",
+            "dari_kg_info",
+            "dari_kg_info",
+            "write",
+            "dari_check",
+            "dari_submit"
+          ],
+          "skillChars": 11969,
+          "knowledgeChars": 21435,
+          "digestChars": 0
+        },
+        {
+          "question": "麻烦数一数，当前系统里一共有几家租户？",
+          "key": "tenant",
+          "candidates": [
+            {
+              "subjects": [
+                "tenant"
+              ]
+            }
+          ],
+          "attempts": 1,
+          "rejected": 0,
+          "direct": false,
+          "assisted": true,
+          "blocked": false,
+          "correct": true,
+          "needsChoice": false,
+          "hit": true,
+          "legacyPlan": false,
+          "asked": false,
+          "actual": "31 个",
+          "expected": 31,
+          "firstMs": 1067,
+          "decisionMs": 1622,
+          "steps": 2,
+          "childSteps": 0,
+          "childTokens": 0,
+          "inputTokens": 1022,
+          "cacheReadTokens": 13184,
+          "cacheWriteTokens": 0,
+          "outputTokens": 200,
+          "totalTokens": 14406,
+          "tools": [
+            "dari_plan_count"
+          ],
+          "skillChars": 0,
+          "knowledgeChars": 0,
+          "digestChars": 0
+        },
+        {
+          "question": "请问现在平台上建了多少个站点？",
+          "key": "site",
+          "candidates": [],
+          "attempts": 0,
+          "rejected": 0,
+          "direct": true,
+          "assisted": false,
+          "blocked": false,
+          "correct": true,
+          "needsChoice": false,
+          "hit": true,
+          "legacyPlan": false,
+          "asked": false,
+          "actual": "169 个",
+          "expected": 169,
+          "firstMs": 715,
+          "decisionMs": 1220,
+          "steps": 2,
+          "childSteps": 0,
+          "childTokens": 0,
+          "inputTokens": 633,
+          "cacheReadTokens": 12800,
+          "cacheWriteTokens": 0,
+          "outputTokens": 57,
+          "totalTokens": 13490,
+          "tools": [
+            "dari_answer"
+          ],
+          "skillChars": 0,
+          "knowledgeChars": 0,
+          "digestChars": 0
+        },
+        {
+          "question": "在册服务器有多少台？",
+          "key": "server",
+          "candidates": [],
+          "attempts": 0,
+          "rejected": 0,
+          "direct": true,
+          "assisted": false,
+          "blocked": false,
+          "correct": true,
+          "needsChoice": false,
+          "hit": true,
+          "legacyPlan": false,
+          "asked": false,
+          "actual": "198 台",
+          "expected": 198,
+          "firstMs": 870,
+          "decisionMs": 1154,
+          "steps": 2,
+          "childSteps": 0,
+          "childTokens": 0,
+          "inputTokens": 636,
+          "cacheReadTokens": 12800,
+          "cacheWriteTokens": 0,
+          "outputTokens": 70,
+          "totalTokens": 13506,
+          "tools": [
+            "dari_answer"
+          ],
+          "skillChars": 0,
+          "knowledgeChars": 0,
+          "digestChars": 0
+        },
+        {
+          "question": "网络设备和服务器分别有多少台？",
+          "key": "pair",
+          "candidates": [],
+          "attempts": 0,
+          "rejected": 0,
+          "direct": true,
+          "assisted": false,
+          "blocked": false,
+          "correct": true,
+          "needsChoice": false,
+          "hit": true,
+          "legacyPlan": false,
+          "asked": false,
+          "actual": "网络设备 232 台\n\n服务器 198 台",
+          "expected": {
+            "网络设备": 232,
+            "服务器": 198
+          },
+          "firstMs": 987,
+          "decisionMs": 1665,
+          "steps": 2,
+          "childSteps": 0,
+          "childTokens": 0,
+          "inputTokens": 668,
+          "cacheReadTokens": 12800,
+          "cacheWriteTokens": 0,
+          "outputTokens": 116,
+          "totalTokens": 13584,
+          "tools": [
+            "dari_answer"
+          ],
+          "skillChars": 0,
+          "knowledgeChars": 0,
+          "digestChars": 0
+        },
+        {
+          "question": "名称包含“园区”且名称不包含“江州”的站点有几个？",
+          "key": "and",
+          "candidates": [],
+          "attempts": 0,
+          "rejected": 0,
+          "direct": true,
+          "assisted": false,
+          "blocked": false,
+          "correct": true,
+          "needsChoice": false,
+          "hit": true,
+          "legacyPlan": false,
+          "asked": false,
+          "actual": "146 个",
+          "expected": 146,
+          "firstMs": 603,
+          "decisionMs": 1722,
+          "steps": 2,
+          "childSteps": 0,
+          "childTokens": 0,
+          "inputTokens": 645,
+          "cacheReadTokens": 12800,
+          "cacheWriteTokens": 0,
+          "outputTokens": 194,
+          "totalTokens": 13639,
+          "tools": [
+            "dari_answer"
+          ],
+          "skillChars": 0,
+          "knowledgeChars": 0,
+          "digestChars": 0
+        },
+        {
+          "question": "厂商等于“新华三”的网络设备数量",
+          "key": "h3c",
+          "candidates": [],
+          "attempts": 0,
+          "rejected": 0,
+          "direct": true,
+          "assisted": false,
+          "blocked": false,
+          "correct": true,
+          "needsChoice": false,
+          "hit": true,
+          "legacyPlan": false,
+          "asked": false,
+          "actual": "39 台",
+          "expected": 39,
+          "firstMs": 800,
+          "decisionMs": 1571,
+          "steps": 2,
+          "childSteps": 0,
+          "childTokens": 0,
+          "inputTokens": 637,
+          "cacheReadTokens": 12800,
+          "cacheWriteTokens": 0,
+          "outputTokens": 63,
+          "totalTokens": 13500,
+          "tools": [
+            "dari_answer"
+          ],
+          "skillChars": 0,
+          "knowledgeChars": 0,
+          "digestChars": 0
+        },
+        {
+          "question": "设备有多少台？",
+          "key": "subject",
+          "candidates": [],
+          "attempts": 0,
+          "rejected": 0,
+          "direct": false,
+          "assisted": false,
+          "blocked": false,
+          "correct": true,
+          "needsChoice": true,
+          "hit": false,
+          "legacyPlan": false,
+          "asked": true,
+          "actual": "要统计哪类设备？",
+          "expected": "subject",
+          "firstMs": 997,
+          "decisionMs": 997,
+          "steps": 1,
+          "childSteps": 0,
+          "childTokens": 0,
+          "inputTokens": 487,
+          "cacheReadTokens": 6144,
+          "cacheWriteTokens": 0,
+          "outputTokens": 231,
+          "totalTokens": 6862,
+          "tools": [
+            "ask_user_question"
+          ],
+          "skillChars": 0,
+          "knowledgeChars": 0,
+          "digestChars": 0
+        },
+        {
+          "question": "网络设备和服务器要分开统计还是合并统计？请先确认。",
+          "key": "mode",
+          "candidates": [],
+          "attempts": 0,
+          "rejected": 0,
+          "direct": false,
+          "assisted": false,
+          "blocked": false,
+          "correct": true,
+          "needsChoice": true,
+          "hit": false,
+          "legacyPlan": false,
+          "asked": true,
+          "actual": "网络设备和服务器分开统计还是合并统计？（两类在模型里是不同实体类型，可用指标和口径并不相同）",
+          "expected": "mode",
+          "firstMs": 9066,
+          "decisionMs": 9066,
+          "steps": 4,
+          "childSteps": 0,
+          "childTokens": 0,
+          "inputTokens": 6324,
+          "cacheReadTokens": 27008,
+          "cacheWriteTokens": 0,
+          "outputTokens": 1446,
+          "totalTokens": 34778,
+          "tools": [
+            "working_directory",
+            "glob",
+            "read",
+            "skill",
+            "ask_user_question"
+          ],
+          "skillChars": 11969,
+          "knowledgeChars": 0,
+          "digestChars": 0
+        },
+        {
+          "question": "六域设备有多少台在线？",
+          "key": "online",
+          "candidates": [],
+          "attempts": 0,
+          "rejected": 0,
+          "direct": false,
+          "assisted": false,
+          "blocked": false,
+          "correct": true,
+          "needsChoice": true,
+          "hit": false,
+          "legacyPlan": false,
+          "asked": true,
+          "actual": "六域设备如何认定在线？",
+          "expected": "online",
+          "firstMs": 904,
+          "decisionMs": 904,
+          "steps": 1,
+          "childSteps": 0,
+          "childTokens": 0,
+          "inputTokens": 480,
+          "cacheReadTokens": 6144,
+          "cacheWriteTokens": 0,
+          "outputTokens": 194,
+          "totalTokens": 6818,
+          "tools": [
+            "ask_user_question"
+          ],
+          "skillChars": 0,
+          "knowledgeChars": 0,
+          "digestChars": 0
+        },
+        {
+          "question": "有多少台服务器存在告警？",
+          "key": "alarm",
+          "candidates": [],
+          "attempts": 0,
+          "rejected": 0,
+          "direct": false,
+          "assisted": false,
+          "blocked": false,
+          "correct": true,
+          "needsChoice": true,
+          "hit": false,
+          "legacyPlan": false,
+          "asked": true,
+          "actual": "按哪种依据认定服务器存在告警？",
+          "expected": "alarm",
+          "firstMs": 1024,
+          "decisionMs": 1024,
+          "steps": 1,
+          "childSteps": 0,
+          "childTokens": 0,
+          "inputTokens": 495,
+          "cacheReadTokens": 6144,
+          "cacheWriteTokens": 0,
+          "outputTokens": 153,
+          "totalTokens": 6792,
+          "tools": [
+            "ask_user_question"
+          ],
+          "skillChars": 0,
+          "knowledgeChars": 0,
+          "digestChars": 0
+        },
+        {
+          "question": "帮忙查一下，站点名字里带有“园区”但不含“江州”的一共有多少个？",
+          "key": "and",
+          "candidates": [
+            {
+              "subjects": [
+                "site"
+              ],
+              "filters": [
+                {
+                  "field": "name",
+                  "op": "contains",
+                  "value": "园区"
+                },
+                {
+                  "field": "name",
+                  "op": "excludes",
+                  "value": "江州"
+                }
+              ],
+              "logic": "and"
+            }
+          ],
+          "attempts": 1,
+          "rejected": 0,
+          "direct": false,
+          "assisted": true,
+          "blocked": false,
+          "correct": true,
+          "needsChoice": false,
+          "hit": true,
+          "legacyPlan": false,
+          "asked": false,
+          "actual": "146 个",
+          "expected": 146,
+          "firstMs": 1063,
+          "decisionMs": 1541,
+          "steps": 2,
+          "childSteps": 0,
+          "childTokens": 0,
+          "inputTokens": 975,
+          "cacheReadTokens": 13312,
+          "cacheWriteTokens": 0,
+          "outputTokens": 245,
+          "totalTokens": 14532,
+          "tools": [
+            "dari_plan_count"
+          ],
+          "skillChars": 0,
+          "knowledgeChars": 0,
+          "digestChars": 0
+        },
+        {
+          "question": "服务时长原始值大于100的服务器有多少台？",
+          "key": "gt",
+          "candidates": [],
+          "attempts": 0,
+          "rejected": 0,
+          "direct": true,
+          "assisted": false,
+          "blocked": false,
+          "correct": true,
+          "needsChoice": false,
+          "hit": true,
+          "legacyPlan": false,
+          "asked": false,
+          "actual": "98 台",
+          "expected": 98,
+          "firstMs": 1254,
+          "decisionMs": 2423,
+          "steps": 2,
+          "childSteps": 0,
+          "childTokens": 0,
+          "inputTokens": 667,
+          "cacheReadTokens": 12800,
+          "cacheWriteTokens": 0,
+          "outputTokens": 179,
+          "totalTokens": 13646,
+          "tools": [
+            "dari_answer"
+          ],
+          "skillChars": 0,
+          "knowledgeChars": 0,
+          "digestChars": 0
+        }
+      ]
+    },
+    "holdout": {
+      "model": "deepseek-official/deepseek-flash",
+      "db": "451597dbc48605e5b4299015bc3bcb70d9d4890d65a52c976a705a6cecb40a4e",
+      "ontology": "379388ec115ddf8fde67ed25793b9e527ec8b640e30cd342af3232d712c36b58",
+      "plugin": "5b758f971367351eda7f3dbca53cd585e93ac93a60d020b228c17be3547a0df7",
+      "totals": {
+        "cases": 8,
+        "correct": 8,
+        "eligible": 7,
+        "hits": 5,
+        "direct": 0,
+        "assisted": 5,
+        "blocked": 0,
+        "validHits": 5,
+        "legacy": 0,
+        "asked": 1,
+        "correctChoices": 1,
+        "inputTokens": 20797,
+        "cacheReadTokens": 206336,
+        "cacheWriteTokens": 0,
+        "outputTokens": 4764,
+        "totalTokens": 231897,
+        "attempts": 7,
+        "rejected": 2,
+        "steps": 24,
+        "childSteps": 0,
+        "childTokens": 0,
+        "firstMs": 31705,
+        "decisionMs": 37849
+      },
+      "measurements": [
+        {
+          "question": "能帮我盘点一下江州总部的服务器台数吗？",
+          "key": "hqServer",
+          "candidates": [
+            {
+              "subjects": [
+                "server"
+              ],
+              "scope": {
+                "kind": "site",
+                "name": "江州总部"
+              }
+            }
+          ],
+          "attempts": 1,
+          "rejected": 0,
+          "direct": false,
+          "assisted": true,
+          "blocked": false,
+          "correct": true,
+          "needsChoice": false,
+          "hit": true,
+          "legacyPlan": false,
+          "asked": false,
+          "actual": "11 台",
+          "expected": 11,
+          "firstMs": 2919,
+          "decisionMs": 4335,
+          "steps": 2,
+          "childSteps": 0,
+          "childTokens": 0,
+          "inputTokens": 1022,
+          "cacheReadTokens": 13184,
+          "cacheWriteTokens": 0,
+          "outputTokens": 209,
+          "totalTokens": 14415,
+          "tools": [
+            "dari_plan_count"
+          ],
+          "skillChars": 0,
+          "knowledgeChars": 0,
+          "digestChars": 0
+        },
+        {
+          "question": "江州智造园区这边有几台网络设备？",
+          "key": "parkNetwork",
+          "candidates": [
+            {
+              "subjects": [
+                "network"
+              ],
+              "scope": {
+                "kind": "site",
+                "name": "江州智造园区"
+              }
+            }
+          ],
+          "attempts": 1,
+          "rejected": 0,
+          "direct": false,
+          "assisted": true,
+          "blocked": false,
+          "correct": true,
+          "needsChoice": false,
+          "hit": true,
+          "legacyPlan": false,
+          "asked": false,
+          "actual": "3 台",
+          "expected": 3,
+          "firstMs": 2612,
+          "decisionMs": 3573,
+          "steps": 2,
+          "childSteps": 0,
+          "childTokens": 0,
+          "inputTokens": 1065,
+          "cacheReadTokens": 13184,
+          "cacheWriteTokens": 0,
+          "outputTokens": 200,
+          "totalTokens": 14449,
+          "tools": [
+            "dari_plan_count"
+          ],
+          "skillChars": 0,
+          "knowledgeChars": 0,
+          "digestChars": 0
+        },
+        {
+          "question": "租户名字里带有“江州”字样的有几家？",
+          "key": "tenantHas",
+          "candidates": [
+            {
+              "subjects": [
+                "tenant"
+              ],
+              "filters": [
+                {
+                  "field": "name",
+                  "op": "contains",
+                  "value": "江州"
+                }
+              ]
+            }
+          ],
+          "attempts": 1,
+          "rejected": 0,
+          "direct": false,
+          "assisted": true,
+          "blocked": false,
+          "correct": true,
+          "needsChoice": false,
+          "hit": true,
+          "legacyPlan": false,
+          "asked": false,
+          "actual": "10 个",
+          "expected": 10,
+          "firstMs": 2600,
+          "decisionMs": 3492,
+          "steps": 2,
+          "childSteps": 0,
+          "childTokens": 0,
+          "inputTokens": 1048,
+          "cacheReadTokens": 13184,
+          "cacheWriteTokens": 0,
+          "outputTokens": 238,
+          "totalTokens": 14470,
+          "tools": [
+            "dari_plan_count"
+          ],
+          "skillChars": 0,
+          "knowledgeChars": 0,
+          "digestChars": 0
+        },
+        {
+          "question": "帮我看看，服务器跟网络设备分开报一下台数。",
+          "key": "pair",
+          "candidates": [
+            {
+              "subjects": [
+                "server",
+                "network"
+              ]
+            }
+          ],
+          "attempts": 1,
+          "rejected": 0,
+          "direct": false,
+          "assisted": true,
+          "blocked": false,
+          "correct": true,
+          "needsChoice": false,
+          "hit": true,
+          "legacyPlan": false,
+          "asked": false,
+          "actual": "服务器 198 台\n\n网络设备 232 台",
+          "expected": {
+            "网络设备": 232,
+            "服务器": 198
+          },
+          "firstMs": 1057,
+          "decisionMs": 2182,
+          "steps": 2,
+          "childSteps": 0,
+          "childTokens": 0,
+          "inputTokens": 1038,
+          "cacheReadTokens": 13184,
+          "cacheWriteTokens": 0,
+          "outputTokens": 344,
+          "totalTokens": 14566,
+          "tools": [
+            "dari_plan_count"
+          ],
+          "skillChars": 0,
+          "knowledgeChars": 0,
+          "digestChars": 0
+        },
+        {
+          "question": "请问系统内有几处站点？",
+          "key": "site",
+          "candidates": [
+            {
+              "subjects": [
+                "site"
+              ]
+            }
+          ],
+          "attempts": 1,
+          "rejected": 0,
+          "direct": false,
+          "assisted": true,
+          "blocked": false,
+          "correct": true,
+          "needsChoice": false,
+          "hit": true,
+          "legacyPlan": false,
+          "asked": false,
+          "actual": "169 个",
+          "expected": 169,
+          "firstMs": 3508,
+          "decisionMs": 3893,
+          "steps": 2,
+          "childSteps": 0,
+          "childTokens": 0,
+          "inputTokens": 1062,
+          "cacheReadTokens": 13696,
+          "cacheWriteTokens": 0,
+          "outputTokens": 727,
+          "totalTokens": 15485,
+          "tools": [
+            "dari_plan_count"
+          ],
+          "skillChars": 0,
+          "knowledgeChars": 0,
+          "digestChars": 0
+        },
+        {
+          "question": "站点名称不包含“江州”的算下来有多少个？",
+          "key": "siteNot",
+          "candidates": [
+            {
+              "subjects": [
+                "站点"
+              ],
+              "filters": [
+                {
+                  "field": "name",
+                  "op": "excludes",
+                  "value": "江州"
+                }
+              ]
+            }
+          ],
+          "attempts": 1,
+          "rejected": 1,
+          "direct": false,
+          "assisted": false,
+          "blocked": false,
+          "correct": true,
+          "needsChoice": false,
+          "hit": false,
+          "legacyPlan": false,
+          "asked": false,
+          "actual": "165 个",
+          "expected": 165,
+          "firstMs": 9432,
+          "decisionMs": 9849,
+          "steps": 6,
+          "childSteps": 0,
+          "childTokens": 0,
+          "inputTokens": 7483,
+          "cacheReadTokens": 63360,
+          "cacheWriteTokens": 0,
+          "outputTokens": 1472,
+          "totalTokens": 72315,
+          "tools": [
+            "dari_plan_count",
+            "skill",
+            "write",
+            "dari_check",
+            "dari_submit"
+          ],
+          "skillChars": 11969,
+          "knowledgeChars": 0,
+          "digestChars": 752
+        },
+        {
+          "question": "有几个站点的名字能搜到“园区”这两个字？",
+          "key": "parkHas",
+          "candidates": [
+            {
+              "subjects": [
+                "site"
+              ],
+              "filters": [
+                {
+                  "field": "name",
+                  "op": "contains",
+                  "value": "园区"
+                }
+              ]
+            }
+          ],
+          "attempts": 1,
+          "rejected": 1,
+          "direct": false,
+          "assisted": false,
+          "blocked": false,
+          "correct": true,
+          "needsChoice": false,
+          "hit": false,
+          "legacyPlan": false,
+          "asked": false,
+          "actual": "149 个站点",
+          "expected": 149,
+          "firstMs": 8109,
+          "decisionMs": 9057,
+          "steps": 7,
+          "childSteps": 0,
+          "childTokens": 0,
+          "inputTokens": 7584,
+          "cacheReadTokens": 70400,
+          "cacheWriteTokens": 0,
+          "outputTokens": 1361,
+          "totalTokens": 79345,
+          "tools": [
+            "dari_plan_count",
+            "glob",
+            "skill",
+            "write",
+            "dari_check",
+            "dari_submit"
+          ],
+          "skillChars": 11969,
+          "knowledgeChars": 0,
+          "digestChars": 752,
+          "comparisonOK": true,
+          "predicate": "let rows = d |> filter(deny_none(contains(d.site_name, \"园区\")));"
+        },
+        {
+          "question": "麻烦帮忙查一查，目前设备的台数是多少？",
+          "key": "subject",
+          "candidates": [],
+          "attempts": 0,
+          "rejected": 0,
+          "direct": false,
+          "assisted": false,
+          "blocked": false,
+          "correct": true,
+          "needsChoice": true,
+          "hit": false,
+          "legacyPlan": false,
+          "asked": true,
+          "actual": "要统计哪类设备？",
+          "expected": "subject",
+          "firstMs": 1468,
+          "decisionMs": 1468,
+          "steps": 1,
+          "childSteps": 0,
+          "childTokens": 0,
+          "inputTokens": 495,
+          "cacheReadTokens": 6144,
+          "cacheWriteTokens": 0,
+          "outputTokens": 213,
+          "totalTokens": 6852,
+          "tools": [
+            "ask_user_question"
+          ],
+          "skillChars": 0,
+          "knowledgeChars": 0,
+          "digestChars": 0
+        }
+      ]
+    }
+  },
+  "overall": {
+    "before": {
+      "all": {
+        "firstMs": 88768,
+        "decisionMs": 108817,
+        "inputTokens": 73031,
+        "outputTokens": 14884,
+        "cacheReadTokens": 787072,
+        "cacheWriteTokens": 0,
+        "totalTokens": 874987,
+        "steps": 78,
+        "childSteps": 4,
+        "childTokens": 20069,
+        "attempts": 19,
+        "rejected": 2,
+        "blocked": 0,
+        "direct": 6,
+        "assisted": 17,
+        "asked": 5,
+        "correct": 30,
+        "legacyPlan": 0,
+        "cases": 30,
+        "eligible": 25,
+        "correctChoices": 5,
+        "hits": 23,
+        "validHits": 23,
+        "medianMs": 2192,
+        "p95Ms": 19118,
+        "continuationTokens": 0,
+        "withPredicateChecks": 30
+      },
+      "hits": {
+        "firstMs": 34890,
+        "decisionMs": 53341,
+        "inputTokens": 30984,
+        "outputTokens": 5159,
+        "cacheReadTokens": 300160,
+        "cacheWriteTokens": 0,
+        "totalTokens": 336303,
+        "steps": 46,
+        "childSteps": 0,
+        "childTokens": 0,
+        "attempts": 17,
+        "rejected": 0,
+        "blocked": 0,
+        "direct": 6,
+        "assisted": 17,
+        "asked": 0,
+        "correct": 23,
+        "legacyPlan": 0,
+        "cases": 23,
+        "eligible": 23,
+        "correctChoices": 0,
+        "hits": 23,
+        "validHits": 23,
+        "medianMs": 2210,
+        "p95Ms": 3828,
+        "continuationTokens": 0
+      },
+      "fallback": {
+        "firstMs": 39162,
+        "decisionMs": 40760,
+        "inputTokens": 33360,
+        "outputTokens": 7031,
+        "cacheReadTokens": 422272,
+        "cacheWriteTokens": 0,
+        "totalTokens": 462663,
+        "steps": 24,
+        "childSteps": 4,
+        "childTokens": 20069,
+        "attempts": 2,
+        "rejected": 2,
+        "blocked": 0,
+        "direct": 0,
+        "assisted": 0,
+        "asked": 0,
+        "correct": 2,
+        "legacyPlan": 0,
+        "cases": 2,
+        "eligible": 2,
+        "correctChoices": 0,
+        "hits": 0,
+        "validHits": 0,
+        "medianMs": 20380,
+        "p95Ms": 21642,
+        "continuationTokens": 0
+      },
+      "focus": {
+        "firstMs": 4646,
+        "decisionMs": 6614,
+        "inputTokens": 7408,
+        "outputTokens": 565,
+        "cacheReadTokens": 21760,
+        "cacheWriteTokens": 0,
+        "totalTokens": 29733,
+        "steps": 4,
+        "childSteps": 0,
+        "childTokens": 0,
+        "attempts": 2,
+        "rejected": 0,
+        "blocked": 0,
+        "direct": 0,
+        "assisted": 2,
+        "asked": 0,
+        "correct": 2,
+        "legacyPlan": 0,
+        "cases": 2,
+        "eligible": 2,
+        "correctChoices": 0,
+        "hits": 2,
+        "validHits": 2,
+        "medianMs": 3307,
+        "p95Ms": 3828,
+        "continuationTokens": 0
+      },
+      "extension": {
+        "firstMs": 84122,
+        "decisionMs": 102203,
+        "inputTokens": 65623,
+        "outputTokens": 14319,
+        "cacheReadTokens": 765312,
+        "cacheWriteTokens": 0,
+        "totalTokens": 845254,
+        "steps": 74,
+        "childSteps": 4,
+        "childTokens": 20069,
+        "attempts": 17,
+        "rejected": 2,
+        "blocked": 0,
+        "direct": 6,
+        "assisted": 15,
+        "asked": 5,
+        "correct": 28,
+        "legacyPlan": 0,
+        "cases": 28,
+        "eligible": 23,
+        "correctChoices": 5,
+        "hits": 21,
+        "validHits": 21,
+        "medianMs": 2077.5,
+        "p95Ms": 19118,
+        "continuationTokens": 0
+      },
+      "holdout": {
+        "firstMs": 31359,
+        "decisionMs": 38298,
+        "inputTokens": 22099,
+        "outputTokens": 4913,
+        "cacheReadTokens": 284160,
+        "cacheWriteTokens": 0,
+        "totalTokens": 311172,
+        "steps": 25,
+        "childSteps": 2,
+        "childTokens": 10010,
+        "attempts": 7,
+        "rejected": 1,
+        "blocked": 0,
+        "direct": 0,
+        "assisted": 6,
+        "asked": 1,
+        "correct": 8,
+        "legacyPlan": 0,
+        "cases": 8,
+        "eligible": 7,
+        "correctChoices": 1,
+        "hits": 6,
+        "validHits": 6,
+        "medianMs": 2842.5,
+        "p95Ms": 19118,
+        "continuationTokens": 0
+      }
+    },
+    "after": {
+      "all": {
+        "firstMs": 67597,
+        "decisionMs": 84063,
+        "inputTokens": 44727,
+        "outputTokens": 9743,
+        "cacheReadTokens": 490368,
+        "cacheWriteTokens": 0,
+        "totalTokens": 544838,
+        "steps": 66,
+        "childSteps": 0,
+        "childTokens": 0,
+        "attempts": 19,
+        "rejected": 2,
+        "blocked": 0,
+        "direct": 6,
+        "assisted": 17,
+        "asked": 5,
+        "correct": 30,
+        "legacyPlan": 0,
+        "cases": 30,
+        "eligible": 25,
+        "correctChoices": 5,
+        "hits": 23,
+        "validHits": 23,
+        "medianMs": 1997,
+        "p95Ms": 7727,
+        "continuationTokens": 0,
+        "withPredicateChecks": 30
+      },
+      "hits": {
+        "firstMs": 41619,
+        "decisionMs": 56514,
+        "inputTokens": 21699,
+        "outputTokens": 5293,
+        "cacheReadTokens": 302208,
+        "cacheWriteTokens": 0,
+        "totalTokens": 329200,
+        "steps": 46,
+        "childSteps": 0,
+        "childTokens": 0,
+        "attempts": 17,
+        "rejected": 0,
+        "blocked": 0,
+        "direct": 6,
+        "assisted": 17,
+        "asked": 0,
+        "correct": 23,
+        "legacyPlan": 0,
+        "cases": 23,
+        "eligible": 23,
+        "correctChoices": 0,
+        "hits": 23,
+        "validHits": 23,
+        "medianMs": 2032,
+        "p95Ms": 3816,
+        "continuationTokens": 0
+      },
+      "fallback": {
+        "firstMs": 14155,
+        "decisionMs": 15726,
+        "inputTokens": 14677,
+        "outputTokens": 2463,
+        "cacheReadTokens": 125696,
+        "cacheWriteTokens": 0,
+        "totalTokens": 142836,
+        "steps": 12,
+        "childSteps": 0,
+        "childTokens": 0,
+        "attempts": 2,
+        "rejected": 2,
+        "blocked": 0,
+        "direct": 0,
+        "assisted": 0,
+        "asked": 0,
+        "correct": 2,
+        "legacyPlan": 0,
+        "cases": 2,
+        "eligible": 2,
+        "correctChoices": 0,
+        "hits": 0,
+        "validHits": 0,
+        "medianMs": 7863,
+        "p95Ms": 7999,
+        "continuationTokens": 0
+      },
+      "focus": {
+        "firstMs": 5153,
+        "decisionMs": 6678,
+        "inputTokens": 2168,
+        "outputTokens": 436,
+        "cacheReadTokens": 26368,
+        "cacheWriteTokens": 0,
+        "totalTokens": 28972,
+        "steps": 4,
+        "childSteps": 0,
+        "childTokens": 0,
+        "attempts": 2,
+        "rejected": 0,
+        "blocked": 0,
+        "direct": 0,
+        "assisted": 2,
+        "asked": 0,
+        "correct": 2,
+        "legacyPlan": 0,
+        "cases": 2,
+        "eligible": 2,
+        "correctChoices": 0,
+        "hits": 2,
+        "validHits": 2,
+        "medianMs": 3339,
+        "p95Ms": 3460,
+        "continuationTokens": 0
+      },
+      "extension": {
+        "firstMs": 62444,
+        "decisionMs": 77385,
+        "inputTokens": 42559,
+        "outputTokens": 9307,
+        "cacheReadTokens": 464000,
+        "cacheWriteTokens": 0,
+        "totalTokens": 515866,
+        "steps": 62,
+        "childSteps": 0,
+        "childTokens": 0,
+        "attempts": 17,
+        "rejected": 2,
+        "blocked": 0,
+        "direct": 6,
+        "assisted": 15,
+        "asked": 5,
+        "correct": 28,
+        "legacyPlan": 0,
+        "cases": 28,
+        "eligible": 23,
+        "correctChoices": 5,
+        "hits": 21,
+        "validHits": 21,
+        "medianMs": 1950,
+        "p95Ms": 7727,
+        "continuationTokens": 0
+      },
+      "holdout": {
+        "firstMs": 25033,
+        "decisionMs": 29934,
+        "inputTokens": 13970,
+        "outputTokens": 3550,
+        "cacheReadTokens": 148608,
+        "cacheWriteTokens": 0,
+        "totalTokens": 166128,
+        "steps": 19,
+        "childSteps": 0,
+        "childTokens": 0,
+        "attempts": 7,
+        "rejected": 1,
+        "blocked": 0,
+        "direct": 0,
+        "assisted": 6,
+        "asked": 1,
+        "correct": 8,
+        "legacyPlan": 0,
+        "cases": 8,
+        "eligible": 7,
+        "correctChoices": 1,
+        "hits": 6,
+        "validHits": 6,
+        "medianMs": 3101,
+        "p95Ms": 7999,
+        "continuationTokens": 0
+      }
+    }
+  },
+  "primary": {
+    "before": {
+      "model": "deepseek-official/deepseek-flash",
+      "db": "451597dbc48605e5b4299015bc3bcb70d9d4890d65a52c976a705a6cecb40a4e",
+      "ontology": "379388ec115ddf8fde67ed25793b9e527ec8b640e30cd342af3232d712c36b58",
+      "plugin": "ac416da895e8db0f9085bd3099e2188b67a6da00671adb951dc84b38f57fe9e3",
+      "totals": {
+        "cases": 22,
+        "correct": 22,
+        "eligible": 18,
+        "hits": 17,
+        "direct": 6,
+        "assisted": 11,
+        "blocked": 0,
+        "validHits": 17,
+        "legacy": 0,
+        "asked": 4,
+        "correctChoices": 4,
+        "inputTokens": 50932,
+        "cacheReadTokens": 502912,
+        "cacheWriteTokens": 0,
+        "outputTokens": 9971,
+        "totalTokens": 563815,
+        "attempts": 12,
+        "rejected": 1,
+        "steps": 53,
+        "childSteps": 2,
+        "childTokens": 10059,
+        "firstMs": 57409,
+        "decisionMs": 70519
+      },
+      "focus": {
+        "cases": 2,
+        "correct": 2,
+        "eligible": 2,
+        "hits": 2,
+        "direct": 0,
+        "assisted": 2,
+        "blocked": 0,
+        "validHits": 2,
+        "legacy": 0,
+        "asked": 0,
+        "correctChoices": 0,
+        "inputTokens": 7408,
+        "cacheReadTokens": 21760,
+        "cacheWriteTokens": 0,
+        "outputTokens": 565,
+        "totalTokens": 29733,
+        "attempts": 2,
+        "rejected": 0,
+        "steps": 4,
+        "childSteps": 0,
+        "childTokens": 0,
+        "firstMs": 4646,
+        "decisionMs": 6614
+      },
+      "measurements": [
+        {
+          "question": "帮忙查一查，江州总部一共配了多少台网络设备？",
+          "key": "hq",
+          "candidates": [
+            {
+              "subjects": [
+                "network"
+              ],
+              "scope": {
+                "kind": "site",
+                "name": "江州总部"
+              }
+            }
+          ],
+          "attempts": 1,
+          "rejected": 0,
+          "direct": false,
+          "assisted": true,
+          "blocked": false,
+          "correct": true,
+          "needsChoice": false,
+          "hit": true,
+          "legacyPlan": false,
+          "asked": false,
+          "actual": "28 台",
+          "expected": 28,
+          "firstMs": 2321,
+          "decisionMs": 2786,
+          "steps": 2,
+          "childSteps": 0,
+          "childTokens": 0,
+          "inputTokens": 3705,
+          "cacheReadTokens": 10880,
+          "cacheWriteTokens": 0,
+          "outputTokens": 231,
+          "totalTokens": 14816,
+          "tools": [
+            "dari_plan_count"
+          ],
+          "skillChars": 0,
+          "knowledgeChars": 0,
+          "digestChars": 0
+        },
+        {
+          "question": "请帮我查下站点名称里带有“园区”字样的站点总数。",
+          "key": "parkHas",
+          "candidates": [
+            {
+              "subjects": [
+                "site"
+              ],
+              "filters": [
+                {
+                  "field": "name",
+                  "op": "contains",
+                  "value": "园区"
+                }
+              ]
+            }
+          ],
+          "attempts": 1,
+          "rejected": 0,
+          "direct": false,
+          "assisted": true,
+          "blocked": false,
+          "correct": true,
+          "needsChoice": false,
+          "hit": true,
+          "legacyPlan": false,
+          "asked": false,
+          "actual": "149 个",
+          "expected": 149,
+          "firstMs": 2325,
+          "decisionMs": 3828,
+          "steps": 2,
+          "childSteps": 0,
+          "childTokens": 0,
+          "inputTokens": 3703,
+          "cacheReadTokens": 10880,
+          "cacheWriteTokens": 0,
+          "outputTokens": 334,
+          "totalTokens": 14917,
+          "tools": [
+            "dari_plan_count"
+          ],
+          "skillChars": 0,
+          "knowledgeChars": 0,
+          "digestChars": 0
+        },
+        {
+          "question": "麻烦盘点一下江州智造园区有几台服务器。",
+          "key": "parkServer",
+          "candidates": [
+            {
+              "subjects": [
+                "server"
+              ],
+              "scope": {
+                "kind": "site",
+                "name": "江州智造园区"
+              }
+            }
+          ],
+          "attempts": 1,
+          "rejected": 0,
+          "direct": false,
+          "assisted": true,
+          "blocked": false,
+          "correct": true,
+          "needsChoice": false,
+          "hit": true,
+          "legacyPlan": false,
+          "asked": false,
+          "actual": "1 台",
+          "expected": 1,
+          "firstMs": 2349,
+          "decisionMs": 3233,
+          "steps": 2,
+          "childSteps": 0,
+          "childTokens": 0,
+          "inputTokens": 3730,
+          "cacheReadTokens": 10880,
+          "cacheWriteTokens": 0,
+          "outputTokens": 311,
+          "totalTokens": 14921,
+          "tools": [
+            "dari_plan_count"
+          ],
+          "skillChars": 0,
+          "knowledgeChars": 0,
+          "digestChars": 0
+        },
+        {
+          "question": "江州总部这边，网络设备跟服务器各有几台呀？",
+          "key": "scopePair",
+          "candidates": [
+            {
+              "subjects": [
+                "network",
+                "server"
+              ],
+              "scope": {
+                "kind": "site",
+                "name": "江州总部"
+              }
+            }
+          ],
+          "attempts": 1,
+          "rejected": 0,
+          "direct": false,
+          "assisted": true,
+          "blocked": false,
+          "correct": true,
+          "needsChoice": false,
+          "hit": true,
+          "legacyPlan": false,
+          "asked": false,
+          "actual": "网络设备 28 台\n\n服务器 11 台",
+          "expected": {
+            "服务器": 11,
+            "网络设备": 28
+          },
+          "firstMs": 895,
+          "decisionMs": 1567,
+          "steps": 2,
+          "childSteps": 0,
+          "childTokens": 0,
+          "inputTokens": 1140,
+          "cacheReadTokens": 13440,
+          "cacheWriteTokens": 0,
+          "outputTokens": 253,
+          "totalTokens": 14833,
+          "tools": [
+            "dari_plan_count"
+          ],
+          "skillChars": 0,
+          "knowledgeChars": 0,
+          "digestChars": 0
+        },
+        {
+          "question": "在江州智造园区，网络设备的台数是多少？",
+          "key": "parkNetwork",
+          "candidates": [
+            {
+              "subjects": [
+                "network"
+              ],
+              "scope": {
+                "kind": "site",
+                "name": "江州智造园区"
+              }
+            }
+          ],
+          "attempts": 1,
+          "rejected": 0,
+          "direct": false,
+          "assisted": true,
+          "blocked": false,
+          "correct": true,
+          "needsChoice": false,
+          "hit": true,
+          "legacyPlan": false,
+          "asked": false,
+          "actual": "3 台",
+          "expected": 3,
+          "firstMs": 1135,
+          "decisionMs": 1619,
+          "steps": 2,
+          "childSteps": 0,
+          "childTokens": 0,
+          "inputTokens": 1141,
+          "cacheReadTokens": 13440,
+          "cacheWriteTokens": 0,
+          "outputTokens": 183,
+          "totalTokens": 14764,
+          "tools": [
+            "dari_plan_count"
+          ],
+          "skillChars": 0,
+          "knowledgeChars": 0,
+          "digestChars": 0
+        },
+        {
+          "question": "名字里有“江州”的租户共有几家？",
+          "key": "tenantHas",
+          "candidates": [
+            {
+              "subjects": [
+                "tenant"
+              ],
+              "filters": [
+                {
+                  "field": "name",
+                  "op": "contains",
+                  "value": "江州"
+                }
+              ]
+            }
+          ],
+          "attempts": 1,
+          "rejected": 0,
+          "direct": false,
+          "assisted": true,
+          "blocked": false,
+          "correct": true,
+          "needsChoice": false,
+          "hit": true,
+          "legacyPlan": false,
+          "asked": false,
+          "actual": "10 个",
+          "expected": 10,
+          "firstMs": 1379,
+          "decisionMs": 1890,
+          "steps": 2,
+          "childSteps": 0,
+          "childTokens": 0,
+          "inputTokens": 1049,
+          "cacheReadTokens": 13568,
+          "cacheWriteTokens": 0,
+          "outputTokens": 231,
+          "totalTokens": 14848,
+          "tools": [
+            "dari_plan_count"
+          ],
+          "skillChars": 0,
+          "knowledgeChars": 0,
+          "digestChars": 0
+        },
+        {
+          "question": "站点名字中带“江州”的有多少个？",
+          "key": "siteHas",
+          "candidates": [
+            {
+              "subjects": [
+                "site"
+              ],
+              "filters": [
+                {
+                  "field": "name",
+                  "op": "contains",
+                  "value": "江州"
+                }
+              ]
+            }
+          ],
+          "attempts": 1,
+          "rejected": 0,
+          "direct": false,
+          "assisted": true,
+          "blocked": false,
+          "correct": true,
+          "needsChoice": false,
+          "hit": true,
+          "legacyPlan": false,
+          "asked": false,
+          "actual": "4 个",
+          "expected": 4,
+          "firstMs": 814,
+          "decisionMs": 2210,
+          "steps": 2,
+          "childSteps": 0,
+          "childTokens": 0,
+          "inputTokens": 1124,
+          "cacheReadTokens": 13440,
+          "cacheWriteTokens": 0,
+          "outputTokens": 191,
+          "totalTokens": 14755,
+          "tools": [
+            "dari_plan_count"
+          ],
+          "skillChars": 0,
+          "knowledgeChars": 0,
+          "digestChars": 0
+        },
+        {
+          "question": "站点名里不含“江州”的算下来有几个？",
+          "key": "siteNot",
+          "candidates": [
+            {
+              "subjects": [
+                "site"
+              ],
+              "filters": [
+                {
+                  "field": "name",
+                  "op": "excludes",
+                  "value": "江州"
+                }
+              ]
+            }
+          ],
+          "attempts": 1,
+          "rejected": 0,
+          "direct": false,
+          "assisted": true,
+          "blocked": false,
+          "correct": true,
+          "needsChoice": false,
+          "hit": true,
+          "legacyPlan": false,
+          "asked": false,
+          "actual": "165 个",
+          "expected": 165,
+          "firstMs": 1561,
+          "decisionMs": 2504,
+          "steps": 2,
+          "childSteps": 0,
+          "childTokens": 0,
+          "inputTokens": 1090,
+          "cacheReadTokens": 13568,
+          "cacheWriteTokens": 0,
+          "outputTokens": 406,
+          "totalTokens": 15064,
+          "tools": [
+            "dari_plan_count"
+          ],
+          "skillChars": 0,
+          "knowledgeChars": 0,
+          "digestChars": 0
+        },
+        {
+          "question": "帮我瞧瞧，服务器里有多少台是华为生产的？",
+          "key": "hw",
+          "candidates": [
+            {
+              "subjects": [
+                "server"
+              ],
+              "filters": [
+                {
+                  "field": "vendor",
+                  "op": "eq",
+                  "value": "华为"
+                }
+              ]
+            }
+          ],
+          "attempts": 1,
+          "rejected": 1,
+          "direct": false,
+          "assisted": false,
+          "blocked": false,
+          "correct": true,
+          "needsChoice": false,
+          "hit": false,
+          "legacyPlan": false,
+          "asked": false,
+          "actual": "140",
+          "expected": 140,
+          "firstMs": 20810,
+          "decisionMs": 21642,
+          "steps": 12,
+          "childSteps": 2,
+          "childTokens": 10059,
+          "inputTokens": 18223,
+          "cacheReadTokens": 225536,
+          "cacheWriteTokens": 0,
+          "outputTokens": 3920,
+          "totalTokens": 247679,
+          "tools": [
+            "dari_plan_count",
+            "skill",
+            "dari_vocab",
+            "dari_kg_discover",
+            "dari_kg_discover",
+            "dari_kg_info",
+            "dari_kg_info",
+            "dari_kg_info",
+            "write",
+            "dari_check",
+            "edit",
+            "dari_check",
+            "dari_submit"
+          ],
+          "skillChars": 11969,
+          "knowledgeChars": 22792,
+          "digestChars": 0,
+          "comparisonOK": true,
+          "predicate": "let hit = servers |> filter(deny_none(servers.manufacturer == \"华为\"));"
+        },
+        {
+          "question": "能否给我报一下网络设备跟服务器各自的台数？",
+          "key": "pair",
+          "candidates": [
+            {
+              "subjects": [
+                "network",
+                "server"
+              ]
+            }
+          ],
+          "attempts": 1,
+          "rejected": 0,
+          "direct": false,
+          "assisted": true,
+          "blocked": false,
+          "correct": true,
+          "needsChoice": false,
+          "hit": true,
+          "legacyPlan": false,
+          "asked": false,
+          "actual": "网络设备 232 台\n\n服务器 198 台",
+          "expected": {
+            "网络设备": 232,
+            "服务器": 198
+          },
+          "firstMs": 1136,
+          "decisionMs": 1459,
+          "steps": 2,
+          "childSteps": 0,
+          "childTokens": 0,
+          "inputTokens": 1103,
+          "cacheReadTokens": 13440,
+          "cacheWriteTokens": 0,
+          "outputTokens": 154,
+          "totalTokens": 14697,
+          "tools": [
+            "dari_plan_count"
+          ],
+          "skillChars": 0,
+          "knowledgeChars": 0,
+          "digestChars": 0
+        },
+        {
+          "question": "麻烦数一数，当前系统里一共有几家租户？",
+          "key": "tenant",
+          "candidates": [
+            {
+              "subjects": [
+                "tenant"
+              ]
+            }
+          ],
+          "attempts": 1,
+          "rejected": 0,
+          "direct": false,
+          "assisted": true,
+          "blocked": false,
+          "correct": true,
+          "needsChoice": false,
+          "hit": true,
+          "legacyPlan": false,
+          "asked": false,
+          "actual": "31 个",
+          "expected": 31,
+          "firstMs": 815,
+          "decisionMs": 1144,
+          "steps": 2,
+          "childSteps": 0,
+          "childTokens": 0,
+          "inputTokens": 1089,
+          "cacheReadTokens": 13440,
+          "cacheWriteTokens": 0,
+          "outputTokens": 142,
+          "totalTokens": 14671,
+          "tools": [
+            "dari_plan_count"
+          ],
+          "skillChars": 0,
+          "knowledgeChars": 0,
+          "digestChars": 0
+        },
+        {
+          "question": "请问现在平台上建了多少个站点？",
+          "key": "site",
+          "candidates": [],
+          "attempts": 0,
+          "rejected": 0,
+          "direct": true,
+          "assisted": false,
+          "blocked": false,
+          "correct": true,
+          "needsChoice": false,
+          "hit": true,
+          "legacyPlan": false,
+          "asked": false,
+          "actual": "169 个",
+          "expected": 169,
+          "firstMs": 1909,
+          "decisionMs": 2458,
+          "steps": 2,
+          "childSteps": 0,
+          "childTokens": 0,
+          "inputTokens": 766,
+          "cacheReadTokens": 13056,
+          "cacheWriteTokens": 0,
+          "outputTokens": 72,
+          "totalTokens": 13894,
+          "tools": [
+            "dari_answer"
+          ],
+          "skillChars": 0,
+          "knowledgeChars": 0,
+          "digestChars": 0
+        },
+        {
+          "question": "在册服务器有多少台？",
+          "key": "server",
+          "candidates": [],
+          "attempts": 0,
+          "rejected": 0,
+          "direct": true,
+          "assisted": false,
+          "blocked": false,
+          "correct": true,
+          "needsChoice": false,
+          "hit": true,
+          "legacyPlan": false,
+          "asked": false,
+          "actual": "198 台",
+          "expected": 198,
+          "firstMs": 690,
+          "decisionMs": 1981,
+          "steps": 2,
+          "childSteps": 0,
+          "childTokens": 0,
+          "inputTokens": 721,
+          "cacheReadTokens": 13056,
+          "cacheWriteTokens": 0,
+          "outputTokens": 248,
+          "totalTokens": 14025,
+          "tools": [
+            "dari_answer"
+          ],
+          "skillChars": 0,
+          "knowledgeChars": 0,
+          "digestChars": 0
+        },
+        {
+          "question": "网络设备和服务器分别有多少台？",
+          "key": "pair",
+          "candidates": [],
+          "attempts": 0,
+          "rejected": 0,
+          "direct": true,
+          "assisted": false,
+          "blocked": false,
+          "correct": true,
+          "needsChoice": false,
+          "hit": true,
+          "legacyPlan": false,
+          "asked": false,
+          "actual": "网络设备 232 台\n\n服务器 198 台",
+          "expected": {
+            "网络设备": 232,
+            "服务器": 198
+          },
+          "firstMs": 1363,
+          "decisionMs": 2174,
+          "steps": 2,
+          "childSteps": 0,
+          "childTokens": 0,
+          "inputTokens": 811,
+          "cacheReadTokens": 13056,
+          "cacheWriteTokens": 0,
+          "outputTokens": 142,
+          "totalTokens": 14009,
+          "tools": [
+            "dari_answer"
+          ],
+          "skillChars": 0,
+          "knowledgeChars": 0,
+          "digestChars": 0
+        },
+        {
+          "question": "名称包含“园区”且名称不包含“江州”的站点有几个？",
+          "key": "and",
+          "candidates": [],
+          "attempts": 0,
+          "rejected": 0,
+          "direct": true,
+          "assisted": false,
+          "blocked": false,
+          "correct": true,
+          "needsChoice": false,
+          "hit": true,
+          "legacyPlan": false,
+          "asked": false,
+          "actual": "146 个",
+          "expected": 146,
+          "firstMs": 1380,
+          "decisionMs": 1891,
+          "steps": 2,
+          "childSteps": 0,
+          "childTokens": 0,
+          "inputTokens": 783,
+          "cacheReadTokens": 13184,
+          "cacheWriteTokens": 0,
+          "outputTokens": 212,
+          "totalTokens": 14179,
+          "tools": [
+            "dari_answer"
+          ],
+          "skillChars": 0,
+          "knowledgeChars": 0,
+          "digestChars": 0
+        },
+        {
+          "question": "厂商等于“新华三”的网络设备数量",
+          "key": "h3c",
+          "candidates": [],
+          "attempts": 0,
+          "rejected": 0,
+          "direct": true,
+          "assisted": false,
+          "blocked": false,
+          "correct": true,
+          "needsChoice": false,
+          "hit": true,
+          "legacyPlan": false,
+          "asked": false,
+          "actual": "39 台",
+          "expected": 39,
+          "firstMs": 933,
+          "decisionMs": 1306,
+          "steps": 2,
+          "childSteps": 0,
+          "childTokens": 0,
+          "inputTokens": 770,
+          "cacheReadTokens": 13056,
+          "cacheWriteTokens": 0,
+          "outputTokens": 85,
+          "totalTokens": 13911,
+          "tools": [
+            "dari_answer"
+          ],
+          "skillChars": 0,
+          "knowledgeChars": 0,
+          "digestChars": 0
+        },
+        {
+          "question": "设备有多少台？",
+          "key": "subject",
+          "candidates": [],
+          "attempts": 0,
+          "rejected": 0,
+          "direct": false,
+          "assisted": false,
+          "blocked": false,
+          "correct": true,
+          "needsChoice": true,
+          "hit": false,
+          "legacyPlan": false,
+          "asked": true,
+          "actual": "要统计哪类设备？",
+          "expected": "subject",
+          "firstMs": 1262,
+          "decisionMs": 1262,
+          "steps": 1,
+          "childSteps": 0,
+          "childTokens": 0,
+          "inputTokens": 545,
+          "cacheReadTokens": 6272,
+          "cacheWriteTokens": 0,
+          "outputTokens": 194,
+          "totalTokens": 7011,
+          "tools": [
+            "ask_user_question"
+          ],
+          "skillChars": 0,
+          "knowledgeChars": 0,
+          "digestChars": 0
+        },
+        {
+          "question": "网络设备和服务器要分开统计还是合并统计？请先确认。",
+          "key": "mode",
+          "candidates": [],
+          "attempts": 0,
+          "rejected": 0,
+          "direct": false,
+          "assisted": false,
+          "blocked": false,
+          "correct": true,
+          "needsChoice": true,
+          "hit": false,
+          "legacyPlan": false,
+          "asked": true,
+          "actual": "网络设备与服务器的统计方式，请确认用哪一种？",
+          "expected": "mode",
+          "firstMs": 10252,
+          "decisionMs": 10252,
+          "steps": 4,
+          "childSteps": 0,
+          "childTokens": 0,
+          "inputTokens": 6498,
+          "cacheReadTokens": 39552,
+          "cacheWriteTokens": 0,
+          "outputTokens": 1947,
+          "totalTokens": 47997,
+          "tools": [
+            "working_directory",
+            "skill",
+            "glob",
+            "read",
+            "ask_user_question"
+          ],
+          "skillChars": 11969,
+          "knowledgeChars": 0,
+          "digestChars": 0
+        },
+        {
+          "question": "六域设备有多少台在线？",
+          "key": "online",
+          "candidates": [],
+          "attempts": 0,
+          "rejected": 0,
+          "direct": false,
+          "assisted": false,
+          "blocked": false,
+          "correct": true,
+          "needsChoice": true,
+          "hit": false,
+          "legacyPlan": false,
+          "asked": true,
+          "actual": "六域设备的“在线”如何认定？",
+          "expected": "online",
+          "firstMs": 899,
+          "decisionMs": 899,
+          "steps": 1,
+          "childSteps": 0,
+          "childTokens": 0,
+          "inputTokens": 538,
+          "cacheReadTokens": 6272,
+          "cacheWriteTokens": 0,
+          "outputTokens": 162,
+          "totalTokens": 6972,
+          "tools": [
+            "ask_user_question"
+          ],
+          "skillChars": 0,
+          "knowledgeChars": 0,
+          "digestChars": 0
+        },
+        {
+          "question": "有多少台服务器存在告警？",
+          "key": "alarm",
+          "candidates": [],
+          "attempts": 0,
+          "rejected": 0,
+          "direct": false,
+          "assisted": false,
+          "blocked": false,
+          "correct": true,
+          "needsChoice": true,
+          "hit": false,
+          "legacyPlan": false,
+          "asked": true,
+          "actual": "按哪种依据认定服务器存在告警？",
+          "expected": "alarm",
+          "firstMs": 1301,
+          "decisionMs": 1301,
+          "steps": 1,
+          "childSteps": 0,
+          "childTokens": 0,
+          "inputTokens": 553,
+          "cacheReadTokens": 6272,
+          "cacheWriteTokens": 0,
+          "outputTokens": 218,
+          "totalTokens": 7043,
+          "tools": [
+            "ask_user_question"
+          ],
+          "skillChars": 0,
+          "knowledgeChars": 0,
+          "digestChars": 0
+        },
+        {
+          "question": "帮忙查一下，站点名字里带有“园区”但不含“江州”的一共有多少个？",
+          "key": "and",
+          "candidates": [
+            {
+              "subjects": [
+                "site"
+              ],
+              "filters": [
+                {
+                  "field": "name",
+                  "op": "contains",
+                  "value": "园区"
+                },
+                {
+                  "field": "name",
+                  "op": "excludes",
+                  "value": "江州"
+                }
+              ],
+              "logic": "and"
+            }
+          ],
+          "attempts": 1,
+          "rejected": 0,
+          "direct": false,
+          "assisted": true,
+          "blocked": false,
+          "correct": true,
+          "needsChoice": false,
+          "hit": true,
+          "legacyPlan": false,
+          "asked": false,
+          "actual": "146 个",
+          "expected": 146,
+          "firstMs": 1112,
+          "decisionMs": 1810,
+          "steps": 2,
+          "childSteps": 0,
+          "childTokens": 0,
+          "inputTokens": 1075,
+          "cacheReadTokens": 13568,
+          "cacheWriteTokens": 0,
+          "outputTokens": 247,
+          "totalTokens": 14890,
+          "tools": [
+            "dari_plan_count"
+          ],
+          "skillChars": 0,
+          "knowledgeChars": 0,
+          "digestChars": 0
+        },
+        {
+          "question": "服务时长原始值大于100的服务器有多少台？",
+          "key": "gt",
+          "candidates": [],
+          "attempts": 0,
+          "rejected": 0,
+          "direct": true,
+          "assisted": false,
+          "blocked": false,
+          "correct": true,
+          "needsChoice": false,
+          "hit": true,
+          "legacyPlan": false,
+          "asked": false,
+          "actual": "98 台",
+          "expected": 98,
+          "firstMs": 768,
+          "decisionMs": 1303,
+          "steps": 2,
+          "childSteps": 0,
+          "childTokens": 0,
+          "inputTokens": 775,
+          "cacheReadTokens": 13056,
+          "cacheWriteTokens": 0,
+          "outputTokens": 88,
+          "totalTokens": 13919,
+          "tools": [
+            "dari_answer"
+          ],
+          "skillChars": 0,
+          "knowledgeChars": 0,
+          "digestChars": 0
+        }
+      ]
+    },
+    "after": {
+      "model": "deepseek-official/deepseek-flash",
+      "db": "451597dbc48605e5b4299015bc3bcb70d9d4890d65a52c976a705a6cecb40a4e",
+      "ontology": "379388ec115ddf8fde67ed25793b9e527ec8b640e30cd342af3232d712c36b58",
+      "plugin": "d3fde162bc076447c5b43c9f4298af73da98acc152fcc3e46321544472117a4d",
+      "totals": {
+        "cases": 22,
+        "correct": 22,
+        "eligible": 18,
+        "hits": 17,
+        "direct": 6,
+        "assisted": 11,
+        "blocked": 0,
+        "validHits": 17,
+        "legacy": 0,
+        "asked": 4,
+        "correctChoices": 4,
+        "inputTokens": 30757,
+        "cacheReadTokens": 341760,
+        "cacheWriteTokens": 0,
+        "outputTokens": 6193,
+        "totalTokens": 378710,
+        "attempts": 12,
+        "rejected": 1,
+        "steps": 47,
+        "childSteps": 0,
+        "childTokens": 0,
+        "firstMs": 42564,
+        "decisionMs": 54129
+      },
+      "focus": {
+        "cases": 2,
+        "correct": 2,
+        "eligible": 2,
+        "hits": 2,
+        "direct": 0,
+        "assisted": 2,
+        "blocked": 0,
+        "validHits": 2,
+        "legacy": 0,
+        "asked": 0,
+        "correctChoices": 0,
+        "inputTokens": 2168,
+        "cacheReadTokens": 26368,
+        "cacheWriteTokens": 0,
+        "outputTokens": 436,
+        "totalTokens": 28972,
+        "attempts": 2,
+        "rejected": 0,
+        "steps": 4,
+        "childSteps": 0,
+        "childTokens": 0,
+        "firstMs": 5153,
+        "decisionMs": 6678
+      },
+      "measurements": [
+        {
+          "question": "帮忙查一查，江州总部一共配了多少台网络设备？",
+          "key": "hq",
+          "candidates": [
+            {
+              "subjects": [
+                "network"
+              ],
+              "scope": {
+                "kind": "site",
+                "name": "江州总部"
+              }
+            }
+          ],
+          "attempts": 1,
+          "rejected": 0,
+          "direct": false,
+          "assisted": true,
+          "blocked": false,
+          "correct": true,
+          "needsChoice": false,
+          "hit": true,
+          "legacyPlan": false,
+          "asked": false,
+          "actual": "28 台",
+          "expected": 28,
+          "firstMs": 2574,
+          "decisionMs": 3218,
+          "steps": 2,
+          "childSteps": 0,
+          "childTokens": 0,
+          "inputTokens": 1100,
+          "cacheReadTokens": 13184,
+          "cacheWriteTokens": 0,
+          "outputTokens": 228,
+          "totalTokens": 14512,
+          "tools": [
+            "dari_plan_count"
+          ],
+          "skillChars": 0,
+          "knowledgeChars": 0,
+          "digestChars": 0
+        },
+        {
+          "question": "请帮我查下站点名称里带有“园区”字样的站点总数。",
+          "key": "parkHas",
+          "candidates": [
+            {
+              "subjects": [
+                "site"
+              ],
+              "filters": [
+                {
+                  "field": "name",
+                  "op": "contains",
+                  "value": "园区"
+                }
+              ]
+            }
+          ],
+          "attempts": 1,
+          "rejected": 0,
+          "direct": false,
+          "assisted": true,
+          "blocked": false,
+          "correct": true,
+          "needsChoice": false,
+          "hit": true,
+          "legacyPlan": false,
+          "asked": false,
+          "actual": "149 个",
+          "expected": 149,
+          "firstMs": 2579,
+          "decisionMs": 3460,
+          "steps": 2,
+          "childSteps": 0,
+          "childTokens": 0,
+          "inputTokens": 1068,
+          "cacheReadTokens": 13184,
+          "cacheWriteTokens": 0,
+          "outputTokens": 208,
+          "totalTokens": 14460,
+          "tools": [
+            "dari_plan_count"
+          ],
+          "skillChars": 0,
+          "knowledgeChars": 0,
+          "digestChars": 0
+        },
+        {
+          "question": "麻烦盘点一下江州智造园区有几台服务器。",
+          "key": "parkServer",
+          "candidates": [
+            {
+              "subjects": [
+                "server"
+              ],
+              "scope": {
+                "kind": "site",
+                "name": "江州智造园区"
+              }
+            }
+          ],
+          "attempts": 1,
+          "rejected": 0,
+          "direct": false,
+          "assisted": true,
+          "blocked": false,
+          "correct": true,
+          "needsChoice": false,
+          "hit": true,
+          "legacyPlan": false,
+          "asked": false,
+          "actual": "1 台",
+          "expected": 1,
+          "firstMs": 2555,
+          "decisionMs": 3633,
+          "steps": 2,
+          "childSteps": 0,
+          "childTokens": 0,
+          "inputTokens": 1037,
+          "cacheReadTokens": 13184,
+          "cacheWriteTokens": 0,
+          "outputTokens": 291,
+          "totalTokens": 14512,
+          "tools": [
+            "dari_plan_count"
+          ],
+          "skillChars": 0,
+          "knowledgeChars": 0,
+          "digestChars": 0
+        },
+        {
+          "question": "江州总部这边，网络设备跟服务器各有几台呀？",
+          "key": "scopePair",
+          "candidates": [
+            {
+              "subjects": [
+                "network",
+                "server"
+              ],
+              "scope": {
+                "kind": "site",
+                "name": "江州总部"
+              }
+            }
+          ],
+          "attempts": 1,
+          "rejected": 0,
+          "direct": false,
+          "assisted": true,
+          "blocked": false,
+          "correct": true,
+          "needsChoice": false,
+          "hit": true,
+          "legacyPlan": false,
+          "asked": false,
+          "actual": "网络设备 28 台\n\n服务器 11 台",
+          "expected": {
+            "服务器": 11,
+            "网络设备": 28
+          },
+          "firstMs": 1713,
+          "decisionMs": 2278,
+          "steps": 2,
+          "childSteps": 0,
+          "childTokens": 0,
+          "inputTokens": 1062,
+          "cacheReadTokens": 13184,
+          "cacheWriteTokens": 0,
+          "outputTokens": 199,
+          "totalTokens": 14445,
+          "tools": [
+            "dari_plan_count"
+          ],
+          "skillChars": 0,
+          "knowledgeChars": 0,
+          "digestChars": 0
+        },
+        {
+          "question": "在江州智造园区，网络设备的台数是多少？",
+          "key": "parkNetwork",
+          "candidates": [
+            {
+              "subjects": [
+                "network"
+              ],
+              "scope": {
+                "kind": "site",
+                "name": "江州智造园区"
+              }
+            }
+          ],
+          "attempts": 1,
+          "rejected": 0,
+          "direct": false,
+          "assisted": true,
+          "blocked": false,
+          "correct": true,
+          "needsChoice": false,
+          "hit": true,
+          "legacyPlan": false,
+          "asked": false,
+          "actual": "3 台",
+          "expected": 3,
+          "firstMs": 1301,
+          "decisionMs": 1900,
+          "steps": 2,
+          "childSteps": 0,
+          "childTokens": 0,
+          "inputTokens": 1075,
+          "cacheReadTokens": 13184,
+          "cacheWriteTokens": 0,
+          "outputTokens": 270,
+          "totalTokens": 14529,
+          "tools": [
+            "dari_plan_count"
+          ],
+          "skillChars": 0,
+          "knowledgeChars": 0,
+          "digestChars": 0
+        },
+        {
+          "question": "名字里有“江州”的租户共有几家？",
+          "key": "tenantHas",
+          "candidates": [
+            {
+              "subjects": [
+                "tenant"
+              ],
+              "filters": [
+                {
+                  "field": "name",
+                  "op": "contains",
+                  "value": "江州"
+                }
+              ]
+            }
+          ],
+          "attempts": 1,
+          "rejected": 0,
+          "direct": false,
+          "assisted": true,
+          "blocked": false,
+          "correct": true,
+          "needsChoice": false,
+          "hit": true,
+          "legacyPlan": false,
+          "asked": false,
+          "actual": "10 个",
+          "expected": 10,
+          "firstMs": 1369,
+          "decisionMs": 2094,
+          "steps": 2,
+          "childSteps": 0,
+          "childTokens": 0,
+          "inputTokens": 1046,
+          "cacheReadTokens": 13184,
+          "cacheWriteTokens": 0,
+          "outputTokens": 189,
+          "totalTokens": 14419,
+          "tools": [
+            "dari_plan_count"
+          ],
+          "skillChars": 0,
+          "knowledgeChars": 0,
+          "digestChars": 0
+        },
+        {
+          "question": "站点名字中带“江州”的有多少个？",
+          "key": "siteHas",
+          "candidates": [
+            {
+              "subjects": [
+                "site"
+              ],
+              "filters": [
+                {
+                  "field": "name",
+                  "op": "contains",
+                  "value": "江州"
+                }
+              ]
+            }
+          ],
+          "attempts": 1,
+          "rejected": 0,
+          "direct": false,
+          "assisted": true,
+          "blocked": false,
+          "correct": true,
+          "needsChoice": false,
+          "hit": true,
+          "legacyPlan": false,
+          "asked": false,
+          "actual": "4 个",
+          "expected": 4,
+          "firstMs": 1379,
+          "decisionMs": 1832,
+          "steps": 2,
+          "childSteps": 0,
+          "childTokens": 0,
+          "inputTokens": 1055,
+          "cacheReadTokens": 13184,
+          "cacheWriteTokens": 0,
+          "outputTokens": 189,
+          "totalTokens": 14428,
+          "tools": [
+            "dari_plan_count"
+          ],
+          "skillChars": 0,
+          "knowledgeChars": 0,
+          "digestChars": 0
+        },
+        {
+          "question": "站点名里不含“江州”的算下来有几个？",
+          "key": "siteNot",
+          "candidates": [
+            {
+              "subjects": [
+                "site"
+              ],
+              "filters": [
+                {
+                  "field": "name",
+                  "op": "excludes",
+                  "value": "江州"
+                }
+              ]
+            }
+          ],
+          "attempts": 1,
+          "rejected": 0,
+          "direct": false,
+          "assisted": true,
+          "blocked": false,
+          "correct": true,
+          "needsChoice": false,
+          "hit": true,
+          "legacyPlan": false,
+          "asked": false,
+          "actual": "165 个",
+          "expected": 165,
+          "firstMs": 935,
+          "decisionMs": 1431,
+          "steps": 2,
+          "childSteps": 0,
+          "childTokens": 0,
+          "inputTokens": 1066,
+          "cacheReadTokens": 13184,
+          "cacheWriteTokens": 0,
+          "outputTokens": 205,
+          "totalTokens": 14455,
+          "tools": [
+            "dari_plan_count"
+          ],
+          "skillChars": 0,
+          "knowledgeChars": 0,
+          "digestChars": 0
+        },
+        {
+          "question": "帮我瞧瞧，服务器里有多少台是华为生产的？",
+          "key": "hw",
+          "candidates": [
+            {
+              "subjects": [
+                "server"
+              ],
+              "filters": [
+                {
+                  "field": "vendor",
+                  "op": "eq",
+                  "value": "华为"
+                }
+              ]
+            }
+          ],
+          "attempts": 1,
+          "rejected": 1,
+          "direct": false,
+          "assisted": false,
+          "blocked": false,
+          "correct": true,
+          "needsChoice": false,
+          "hit": false,
+          "legacyPlan": false,
+          "asked": false,
+          "actual": "140 台",
+          "expected": 140,
+          "firstMs": 7113,
+          "decisionMs": 7727,
+          "steps": 6,
+          "childSteps": 0,
+          "childTokens": 0,
+          "inputTokens": 7355,
+          "cacheReadTokens": 63488,
+          "cacheWriteTokens": 0,
+          "outputTokens": 1323,
+          "totalTokens": 72166,
+          "tools": [
+            "dari_plan_count",
+            "skill",
+            "write",
+            "dari_check",
+            "dari_submit"
+          ],
+          "skillChars": 11969,
+          "knowledgeChars": 0,
+          "digestChars": 1038,
+          "comparisonOK": true,
+          "predicate": "let rows = d |> filter(deny_none(d.manufacturer == \"华为\"));"
+        },
+        {
+          "question": "能否给我报一下网络设备跟服务器各自的台数？",
+          "key": "pair",
+          "candidates": [
+            {
+              "subjects": [
+                "network",
+                "server"
+              ]
+            }
+          ],
+          "attempts": 1,
+          "rejected": 0,
+          "direct": false,
+          "assisted": true,
+          "blocked": false,
+          "correct": true,
+          "needsChoice": false,
+          "hit": true,
+          "legacyPlan": false,
+          "asked": false,
+          "actual": "网络设备 232 台\n\n服务器 198 台",
+          "expected": {
+            "网络设备": 232,
+            "服务器": 198
+          },
+          "firstMs": 784,
+          "decisionMs": 1420,
+          "steps": 2,
+          "childSteps": 0,
+          "childTokens": 0,
+          "inputTokens": 985,
+          "cacheReadTokens": 13184,
+          "cacheWriteTokens": 0,
+          "outputTokens": 140,
+          "totalTokens": 14309,
+          "tools": [
+            "dari_plan_count"
+          ],
+          "skillChars": 0,
+          "knowledgeChars": 0,
+          "digestChars": 0
+        },
+        {
+          "question": "麻烦数一数，当前系统里一共有几家租户？",
+          "key": "tenant",
+          "candidates": [
+            {
+              "subjects": [
+                "tenant"
+              ]
+            }
+          ],
+          "attempts": 1,
+          "rejected": 0,
+          "direct": false,
+          "assisted": true,
+          "blocked": false,
+          "correct": true,
+          "needsChoice": false,
+          "hit": true,
+          "legacyPlan": false,
+          "asked": false,
+          "actual": "31 个",
+          "expected": 31,
+          "firstMs": 1180,
+          "decisionMs": 1710,
+          "steps": 2,
+          "childSteps": 0,
+          "childTokens": 0,
+          "inputTokens": 991,
+          "cacheReadTokens": 13184,
+          "cacheWriteTokens": 0,
+          "outputTokens": 151,
+          "totalTokens": 14326,
+          "tools": [
+            "dari_plan_count"
+          ],
+          "skillChars": 0,
+          "knowledgeChars": 0,
+          "digestChars": 0
+        },
+        {
+          "question": "请问现在平台上建了多少个站点？",
+          "key": "site",
+          "candidates": [],
+          "attempts": 0,
+          "rejected": 0,
+          "direct": true,
+          "assisted": false,
+          "blocked": false,
+          "correct": true,
+          "needsChoice": false,
+          "hit": true,
+          "legacyPlan": false,
+          "asked": false,
+          "actual": "169 个",
+          "expected": 169,
+          "firstMs": 1001,
+          "decisionMs": 2133,
+          "steps": 2,
+          "childSteps": 0,
+          "childTokens": 0,
+          "inputTokens": 692,
+          "cacheReadTokens": 12800,
+          "cacheWriteTokens": 0,
+          "outputTokens": 250,
+          "totalTokens": 13742,
+          "tools": [
+            "dari_answer"
+          ],
+          "skillChars": 0,
+          "knowledgeChars": 0,
+          "digestChars": 0
+        },
+        {
+          "question": "在册服务器有多少台？",
+          "key": "server",
+          "candidates": [],
+          "attempts": 0,
+          "rejected": 0,
+          "direct": true,
+          "assisted": false,
+          "blocked": false,
+          "correct": true,
+          "needsChoice": false,
+          "hit": true,
+          "legacyPlan": false,
+          "asked": false,
+          "actual": "198 台",
+          "expected": 198,
+          "firstMs": 832,
+          "decisionMs": 1420,
+          "steps": 2,
+          "childSteps": 0,
+          "childTokens": 0,
+          "inputTokens": 633,
+          "cacheReadTokens": 12800,
+          "cacheWriteTokens": 0,
+          "outputTokens": 64,
+          "totalTokens": 13497,
+          "tools": [
+            "dari_answer"
+          ],
+          "skillChars": 0,
+          "knowledgeChars": 0,
+          "digestChars": 0
+        },
+        {
+          "question": "网络设备和服务器分别有多少台？",
+          "key": "pair",
+          "candidates": [],
+          "attempts": 0,
+          "rejected": 0,
+          "direct": true,
+          "assisted": false,
+          "blocked": false,
+          "correct": true,
+          "needsChoice": false,
+          "hit": true,
+          "legacyPlan": false,
+          "asked": false,
+          "actual": "网络设备 232 台\n\n服务器 198 台",
+          "expected": {
+            "网络设备": 232,
+            "服务器": 198
+          },
+          "firstMs": 1244,
+          "decisionMs": 2032,
+          "steps": 2,
+          "childSteps": 0,
+          "childTokens": 0,
+          "inputTokens": 629,
+          "cacheReadTokens": 12928,
+          "cacheWriteTokens": 0,
+          "outputTokens": 187,
+          "totalTokens": 13744,
+          "tools": [
+            "dari_answer"
+          ],
+          "skillChars": 0,
+          "knowledgeChars": 0,
+          "digestChars": 0
+        },
+        {
+          "question": "名称包含“园区”且名称不包含“江州”的站点有几个？",
+          "key": "and",
+          "candidates": [],
+          "attempts": 0,
+          "rejected": 0,
+          "direct": true,
+          "assisted": false,
+          "blocked": false,
+          "correct": true,
+          "needsChoice": false,
+          "hit": true,
+          "legacyPlan": false,
+          "asked": false,
+          "actual": "146 个",
+          "expected": 146,
+          "firstMs": 1108,
+          "decisionMs": 1566,
+          "steps": 2,
+          "childSteps": 0,
+          "childTokens": 0,
+          "inputTokens": 663,
+          "cacheReadTokens": 12800,
+          "cacheWriteTokens": 0,
+          "outputTokens": 84,
+          "totalTokens": 13547,
+          "tools": [
+            "dari_answer"
+          ],
+          "skillChars": 0,
+          "knowledgeChars": 0,
+          "digestChars": 0
+        },
+        {
+          "question": "厂商等于“新华三”的网络设备数量",
+          "key": "h3c",
+          "candidates": [],
+          "attempts": 0,
+          "rejected": 0,
+          "direct": true,
+          "assisted": false,
+          "blocked": false,
+          "correct": true,
+          "needsChoice": false,
+          "hit": true,
+          "legacyPlan": false,
+          "asked": false,
+          "actual": "39 台",
+          "expected": 39,
+          "firstMs": 1139,
+          "decisionMs": 1496,
+          "steps": 2,
+          "childSteps": 0,
+          "childTokens": 0,
+          "inputTokens": 719,
+          "cacheReadTokens": 12800,
+          "cacheWriteTokens": 0,
+          "outputTokens": 150,
+          "totalTokens": 13669,
+          "tools": [
+            "dari_answer"
+          ],
+          "skillChars": 0,
+          "knowledgeChars": 0,
+          "digestChars": 0
+        },
+        {
+          "question": "设备有多少台？",
+          "key": "subject",
+          "candidates": [],
+          "attempts": 0,
+          "rejected": 0,
+          "direct": false,
+          "assisted": false,
+          "blocked": false,
+          "correct": true,
+          "needsChoice": true,
+          "hit": false,
+          "legacyPlan": false,
+          "asked": true,
+          "actual": "要统计哪类设备？",
+          "expected": "subject",
+          "firstMs": 1157,
+          "decisionMs": 1157,
+          "steps": 1,
+          "childSteps": 0,
+          "childTokens": 0,
+          "inputTokens": 487,
+          "cacheReadTokens": 6144,
+          "cacheWriteTokens": 0,
+          "outputTokens": 146,
+          "totalTokens": 6777,
+          "tools": [
+            "ask_user_question"
+          ],
+          "skillChars": 0,
+          "knowledgeChars": 0,
+          "digestChars": 0
+        },
+        {
+          "question": "网络设备和服务器要分开统计还是合并统计？请先确认。",
+          "key": "mode",
+          "candidates": [],
+          "attempts": 0,
+          "rejected": 0,
+          "direct": false,
+          "assisted": false,
+          "blocked": false,
+          "correct": true,
+          "needsChoice": true,
+          "hit": false,
+          "legacyPlan": false,
+          "asked": true,
+          "actual": "网络设备和服务器要分开统计还是合并统计？",
+          "expected": "mode",
+          "firstMs": 7392,
+          "decisionMs": 7392,
+          "steps": 4,
+          "childSteps": 0,
+          "childTokens": 0,
+          "inputTokens": 6394,
+          "cacheReadTokens": 37888,
+          "cacheWriteTokens": 0,
+          "outputTokens": 1287,
+          "totalTokens": 45569,
+          "tools": [
+            "skill",
+            "working_directory",
+            "glob",
+            "read",
+            "ask_user_question"
+          ],
+          "skillChars": 11969,
+          "knowledgeChars": 0,
+          "digestChars": 0
+        },
+        {
+          "question": "六域设备有多少台在线？",
+          "key": "online",
+          "candidates": [],
+          "attempts": 0,
+          "rejected": 0,
+          "direct": false,
+          "assisted": false,
+          "blocked": false,
+          "correct": true,
+          "needsChoice": true,
+          "hit": false,
+          "legacyPlan": false,
+          "asked": true,
+          "actual": "六域设备如何认定在线？",
+          "expected": "online",
+          "firstMs": 1235,
+          "decisionMs": 1235,
+          "steps": 1,
+          "childSteps": 0,
+          "childTokens": 0,
+          "inputTokens": 480,
+          "cacheReadTokens": 6144,
+          "cacheWriteTokens": 0,
+          "outputTokens": 165,
+          "totalTokens": 6789,
+          "tools": [
+            "ask_user_question"
+          ],
+          "skillChars": 0,
+          "knowledgeChars": 0,
+          "digestChars": 0
+        },
+        {
+          "question": "有多少台服务器存在告警？",
+          "key": "alarm",
+          "candidates": [],
+          "attempts": 0,
+          "rejected": 0,
+          "direct": false,
+          "assisted": false,
+          "blocked": false,
+          "correct": true,
+          "needsChoice": true,
+          "hit": false,
+          "legacyPlan": false,
+          "asked": true,
+          "actual": "按哪种依据认定服务器存在告警？",
+          "expected": "alarm",
+          "firstMs": 1095,
+          "decisionMs": 1095,
+          "steps": 1,
+          "childSteps": 0,
+          "childTokens": 0,
+          "inputTokens": 495,
+          "cacheReadTokens": 6144,
+          "cacheWriteTokens": 0,
+          "outputTokens": 187,
+          "totalTokens": 6826,
+          "tools": [
+            "ask_user_question"
+          ],
+          "skillChars": 0,
+          "knowledgeChars": 0,
+          "digestChars": 0
+        },
+        {
+          "question": "帮忙查一下，站点名字里带有“园区”但不含“江州”的一共有多少个？",
+          "key": "and",
+          "candidates": [
+            {
+              "subjects": [
+                "site"
+              ],
+              "filters": [
+                {
+                  "field": "name",
+                  "op": "contains",
+                  "value": "园区"
+                },
+                {
+                  "field": "name",
+                  "op": "excludes",
+                  "value": "江州"
+                }
+              ],
+              "logic": "and"
+            }
+          ],
+          "attempts": 1,
+          "rejected": 0,
+          "direct": false,
+          "assisted": true,
+          "blocked": false,
+          "correct": true,
+          "needsChoice": false,
+          "hit": true,
+          "legacyPlan": false,
+          "asked": false,
+          "actual": "146 个",
+          "expected": 146,
+          "firstMs": 1515,
+          "decisionMs": 1962,
+          "steps": 2,
+          "childSteps": 0,
+          "childTokens": 0,
+          "inputTokens": 1077,
+          "cacheReadTokens": 13184,
+          "cacheWriteTokens": 0,
+          "outputTokens": 209,
+          "totalTokens": 14470,
+          "tools": [
+            "dari_plan_count"
+          ],
+          "skillChars": 0,
+          "knowledgeChars": 0,
+          "digestChars": 0
+        },
+        {
+          "question": "服务时长原始值大于100的服务器有多少台？",
+          "key": "gt",
+          "candidates": [],
+          "attempts": 0,
+          "rejected": 0,
+          "direct": true,
+          "assisted": false,
+          "blocked": false,
+          "correct": true,
+          "needsChoice": false,
+          "hit": true,
+          "legacyPlan": false,
+          "asked": false,
+          "actual": "98 台",
+          "expected": 98,
+          "firstMs": 1364,
+          "decisionMs": 1938,
+          "steps": 2,
+          "childSteps": 0,
+          "childTokens": 0,
+          "inputTokens": 648,
+          "cacheReadTokens": 12800,
+          "cacheWriteTokens": 0,
+          "outputTokens": 71,
+          "totalTokens": 13519,
+          "tools": [
+            "dari_answer"
+          ],
+          "skillChars": 0,
+          "knowledgeChars": 0,
+          "digestChars": 0
+        }
+      ]
+    }
+  },
+  "holdout": {
+    "before": {
+      "model": "deepseek-official/deepseek-flash",
+      "db": "451597dbc48605e5b4299015bc3bcb70d9d4890d65a52c976a705a6cecb40a4e",
+      "ontology": "379388ec115ddf8fde67ed25793b9e527ec8b640e30cd342af3232d712c36b58",
+      "plugin": "ac416da895e8db0f9085bd3099e2188b67a6da00671adb951dc84b38f57fe9e3",
+      "totals": {
+        "cases": 8,
+        "correct": 8,
+        "eligible": 7,
+        "hits": 6,
+        "direct": 0,
+        "assisted": 6,
+        "blocked": 0,
+        "validHits": 6,
+        "legacy": 0,
+        "asked": 1,
+        "correctChoices": 1,
+        "inputTokens": 22099,
+        "cacheReadTokens": 284160,
+        "cacheWriteTokens": 0,
+        "outputTokens": 4913,
+        "totalTokens": 311172,
+        "attempts": 7,
+        "rejected": 1,
+        "steps": 25,
+        "childSteps": 2,
+        "childTokens": 10010,
+        "firstMs": 31359,
+        "decisionMs": 38298
+      },
+      "measurements": [
+        {
+          "question": "能帮我盘点一下江州总部的服务器台数吗？",
+          "key": "hqServer",
+          "candidates": [
+            {
+              "subjects": [
+                "server"
+              ],
+              "scope": {
+                "kind": "site",
+                "name": "江州总部"
+              }
+            }
+          ],
+          "attempts": 1,
+          "rejected": 0,
+          "direct": false,
+          "assisted": true,
+          "blocked": false,
+          "correct": true,
+          "needsChoice": false,
+          "hit": true,
+          "legacyPlan": false,
+          "asked": false,
+          "actual": "11 台",
+          "expected": 11,
+          "firstMs": 2616,
+          "decisionMs": 3318,
+          "steps": 2,
+          "childSteps": 0,
+          "childTokens": 0,
+          "inputTokens": 1029,
+          "cacheReadTokens": 13568,
+          "cacheWriteTokens": 0,
+          "outputTokens": 261,
+          "totalTokens": 14858,
+          "tools": [
+            "dari_plan_count"
+          ],
+          "skillChars": 0,
+          "knowledgeChars": 0,
+          "digestChars": 0
+        },
+        {
+          "question": "江州智造园区这边有几台网络设备？",
+          "key": "parkNetwork",
+          "candidates": [
+            {
+              "subjects": [
+                "network"
+              ],
+              "scope": {
+                "kind": "site",
+                "name": "江州智造园区"
+              }
+            }
+          ],
+          "attempts": 1,
+          "rejected": 0,
+          "direct": false,
+          "assisted": true,
+          "blocked": false,
+          "correct": true,
+          "needsChoice": false,
+          "hit": true,
+          "legacyPlan": false,
+          "asked": false,
+          "actual": "3 台",
+          "expected": 3,
+          "firstMs": 2611,
+          "decisionMs": 3266,
+          "steps": 2,
+          "childSteps": 0,
+          "childTokens": 0,
+          "inputTokens": 1067,
+          "cacheReadTokens": 13568,
+          "cacheWriteTokens": 0,
+          "outputTokens": 252,
+          "totalTokens": 14887,
+          "tools": [
+            "dari_plan_count"
+          ],
+          "skillChars": 0,
+          "knowledgeChars": 0,
+          "digestChars": 0
+        },
+        {
+          "question": "租户名字里带有“江州”字样的有几家？",
+          "key": "tenantHas",
+          "candidates": [
+            {
+              "subjects": [
+                "tenant"
+              ],
+              "filters": [
+                {
+                  "field": "name",
+                  "op": "contains",
+                  "value": "江州"
+                }
+              ]
+            }
+          ],
+          "attempts": 1,
+          "rejected": 0,
+          "direct": false,
+          "assisted": true,
+          "blocked": false,
+          "correct": true,
+          "needsChoice": false,
+          "hit": true,
+          "legacyPlan": false,
+          "asked": false,
+          "actual": "10 个",
+          "expected": 10,
+          "firstMs": 2577,
+          "decisionMs": 4421,
+          "steps": 2,
+          "childSteps": 0,
+          "childTokens": 0,
+          "inputTokens": 1064,
+          "cacheReadTokens": 13568,
+          "cacheWriteTokens": 0,
+          "outputTokens": 244,
+          "totalTokens": 14876,
+          "tools": [
+            "dari_plan_count"
+          ],
+          "skillChars": 0,
+          "knowledgeChars": 0,
+          "digestChars": 0
+        },
+        {
+          "question": "帮我看看，服务器跟网络设备分开报一下台数。",
+          "key": "pair",
+          "candidates": [
+            {
+              "subjects": [
+                "server",
+                "network"
+              ]
+            }
+          ],
+          "attempts": 1,
+          "rejected": 0,
+          "direct": false,
+          "assisted": true,
+          "blocked": false,
+          "correct": true,
+          "needsChoice": false,
+          "hit": true,
+          "legacyPlan": false,
+          "asked": false,
+          "actual": "服务器 198 台\n\n网络设备 232 台",
+          "expected": {
+            "网络设备": 232,
+            "服务器": 198
+          },
+          "firstMs": 1645,
+          "decisionMs": 2392,
+          "steps": 2,
+          "childSteps": 0,
+          "childTokens": 0,
+          "inputTokens": 1125,
+          "cacheReadTokens": 13440,
+          "cacheWriteTokens": 0,
+          "outputTokens": 226,
+          "totalTokens": 14791,
+          "tools": [
+            "dari_plan_count"
+          ],
+          "skillChars": 0,
+          "knowledgeChars": 0,
+          "digestChars": 0
+        },
+        {
+          "question": "请问系统内有几处站点？",
+          "key": "site",
+          "candidates": [
+            {
+              "subjects": [
+                "site"
+              ]
+            }
+          ],
+          "attempts": 1,
+          "rejected": 0,
+          "direct": false,
+          "assisted": true,
+          "blocked": false,
+          "correct": true,
+          "needsChoice": false,
+          "hit": true,
+          "legacyPlan": false,
+          "asked": false,
+          "actual": "169 个",
+          "expected": 169,
+          "firstMs": 1137,
+          "decisionMs": 2419,
+          "steps": 2,
+          "childSteps": 0,
+          "childTokens": 0,
+          "inputTokens": 1100,
+          "cacheReadTokens": 13440,
+          "cacheWriteTokens": 0,
+          "outputTokens": 357,
+          "totalTokens": 14897,
+          "tools": [
+            "dari_plan_count"
+          ],
+          "skillChars": 0,
+          "knowledgeChars": 0,
+          "digestChars": 0
+        },
+        {
+          "question": "站点名称不包含“江州”的算下来有多少个？",
+          "key": "siteNot",
+          "candidates": [
+            {
+              "subjects": [
+                "site"
+              ],
+              "filters": [
+                {
+                  "field": "name",
+                  "op": "excludes",
+                  "value": "江州"
+                }
+              ]
+            }
+          ],
+          "attempts": 1,
+          "rejected": 0,
+          "direct": false,
+          "assisted": true,
+          "blocked": false,
+          "correct": true,
+          "needsChoice": false,
+          "hit": true,
+          "legacyPlan": false,
+          "asked": false,
+          "actual": "165 个",
+          "expected": 165,
+          "firstMs": 1419,
+          "decisionMs": 2362,
+          "steps": 2,
+          "childSteps": 0,
+          "childTokens": 0,
+          "inputTokens": 1024,
+          "cacheReadTokens": 13568,
+          "cacheWriteTokens": 0,
+          "outputTokens": 289,
+          "totalTokens": 14881,
+          "tools": [
+            "dari_plan_count"
+          ],
+          "skillChars": 0,
+          "knowledgeChars": 0,
+          "digestChars": 0
+        },
+        {
+          "question": "有几个站点的名字能搜到“园区”这两个字？",
+          "key": "parkHas",
+          "candidates": [
+            {
+              "subjects": [
+                "site"
+              ],
+              "filters": [
+                {
+                  "field": "name",
+                  "op": "contains",
+                  "value": "园区"
+                }
+              ]
+            }
+          ],
+          "attempts": 1,
+          "rejected": 1,
+          "direct": false,
+          "assisted": false,
+          "blocked": false,
+          "correct": true,
+          "needsChoice": false,
+          "hit": false,
+          "legacyPlan": false,
+          "asked": false,
+          "actual": "149",
+          "expected": 149,
+          "firstMs": 18352,
+          "decisionMs": 19118,
+          "steps": 12,
+          "childSteps": 2,
+          "childTokens": 10010,
+          "inputTokens": 15137,
+          "cacheReadTokens": 196736,
+          "cacheWriteTokens": 0,
+          "outputTokens": 3111,
+          "totalTokens": 214984,
+          "tools": [
+            "dari_plan_count",
+            "skill",
+            "dari_vocab",
+            "dari_kg_discover",
+            "dari_kg_info",
+            "dari_kg_info",
+            "write",
+            "dari_check",
+            "dari_kg_info",
+            "edit",
+            "dari_check",
+            "dari_submit"
+          ],
+          "skillChars": 11969,
+          "knowledgeChars": 15025,
+          "digestChars": 0,
+          "comparisonOK": true,
+          "predicate": "let hit = s |> filter(deny_none(contains(s.site_name, \"园区\")));"
+        },
+        {
+          "question": "麻烦帮忙查一查，目前设备的台数是多少？",
+          "key": "subject",
+          "candidates": [],
+          "attempts": 0,
+          "rejected": 0,
+          "direct": false,
+          "assisted": false,
+          "blocked": false,
+          "correct": true,
+          "needsChoice": true,
+          "hit": false,
+          "legacyPlan": false,
+          "asked": true,
+          "actual": "要统计哪类设备？",
+          "expected": "subject",
+          "firstMs": 1002,
+          "decisionMs": 1002,
+          "steps": 1,
+          "childSteps": 0,
+          "childTokens": 0,
+          "inputTokens": 553,
+          "cacheReadTokens": 6272,
+          "cacheWriteTokens": 0,
+          "outputTokens": 173,
+          "totalTokens": 6998,
+          "tools": [
+            "ask_user_question"
+          ],
+          "skillChars": 0,
+          "knowledgeChars": 0,
+          "digestChars": 0
+        }
+      ]
+    },
+    "after": {
+      "model": "deepseek-official/deepseek-flash",
+      "db": "451597dbc48605e5b4299015bc3bcb70d9d4890d65a52c976a705a6cecb40a4e",
+      "ontology": "379388ec115ddf8fde67ed25793b9e527ec8b640e30cd342af3232d712c36b58",
+      "plugin": "d3fde162bc076447c5b43c9f4298af73da98acc152fcc3e46321544472117a4d",
+      "totals": {
+        "cases": 8,
+        "correct": 8,
+        "eligible": 7,
+        "hits": 6,
+        "direct": 0,
+        "assisted": 6,
+        "blocked": 0,
+        "validHits": 6,
+        "legacy": 0,
+        "asked": 1,
+        "correctChoices": 1,
+        "inputTokens": 13970,
+        "cacheReadTokens": 148608,
+        "cacheWriteTokens": 0,
+        "outputTokens": 3550,
+        "totalTokens": 166128,
+        "attempts": 7,
+        "rejected": 1,
+        "steps": 19,
+        "childSteps": 0,
+        "childTokens": 0,
+        "firstMs": 25033,
+        "decisionMs": 29934
+      },
+      "measurements": [
+        {
+          "question": "能帮我盘点一下江州总部的服务器台数吗？",
+          "key": "hqServer",
+          "candidates": [
+            {
+              "subjects": [
+                "server"
+              ],
+              "scope": {
+                "kind": "site",
+                "name": "江州总部"
+              }
+            }
+          ],
+          "attempts": 1,
+          "rejected": 0,
+          "direct": false,
+          "assisted": true,
+          "blocked": false,
+          "correct": true,
+          "needsChoice": false,
+          "hit": true,
+          "legacyPlan": false,
+          "asked": false,
+          "actual": "11 台",
+          "expected": 11,
+          "firstMs": 2603,
+          "decisionMs": 3816,
+          "steps": 2,
+          "childSteps": 0,
+          "childTokens": 0,
+          "inputTokens": 1073,
+          "cacheReadTokens": 13184,
+          "cacheWriteTokens": 0,
+          "outputTokens": 218,
+          "totalTokens": 14475,
+          "tools": [
+            "dari_plan_count"
+          ],
+          "skillChars": 0,
+          "knowledgeChars": 0,
+          "digestChars": 0
+        },
+        {
+          "question": "江州智造园区这边有几台网络设备？",
+          "key": "parkNetwork",
+          "candidates": [
+            {
+              "subjects": [
+                "network"
+              ],
+              "scope": {
+                "kind": "site",
+                "name": "江州智造园区"
+              }
+            }
+          ],
+          "attempts": 1,
+          "rejected": 0,
+          "direct": false,
+          "assisted": true,
+          "blocked": false,
+          "correct": true,
+          "needsChoice": false,
+          "hit": true,
+          "legacyPlan": false,
+          "asked": false,
+          "actual": "3 台",
+          "expected": 3,
+          "firstMs": 2596,
+          "decisionMs": 2977,
+          "steps": 2,
+          "childSteps": 0,
+          "childTokens": 0,
+          "inputTokens": 1055,
+          "cacheReadTokens": 13184,
+          "cacheWriteTokens": 0,
+          "outputTokens": 194,
+          "totalTokens": 14433,
+          "tools": [
+            "dari_plan_count"
+          ],
+          "skillChars": 0,
+          "knowledgeChars": 0,
+          "digestChars": 0
+        },
+        {
+          "question": "租户名字里带有“江州”字样的有几家？",
+          "key": "tenantHas",
+          "candidates": [
+            {
+              "subjects": [
+                "tenant"
+              ],
+              "filters": [
+                {
+                  "field": "name",
+                  "op": "contains",
+                  "value": "江州"
+                }
+              ]
+            }
+          ],
+          "attempts": 1,
+          "rejected": 0,
+          "direct": false,
+          "assisted": true,
+          "blocked": false,
+          "correct": true,
+          "needsChoice": false,
+          "hit": true,
+          "legacyPlan": false,
+          "asked": false,
+          "actual": "10 个",
+          "expected": 10,
+          "firstMs": 2606,
+          "decisionMs": 3129,
+          "steps": 2,
+          "childSteps": 0,
+          "childTokens": 0,
+          "inputTokens": 992,
+          "cacheReadTokens": 13312,
+          "cacheWriteTokens": 0,
+          "outputTokens": 268,
+          "totalTokens": 14572,
+          "tools": [
+            "dari_plan_count"
+          ],
+          "skillChars": 0,
+          "knowledgeChars": 0,
+          "digestChars": 0
+        },
+        {
+          "question": "帮我看看，服务器跟网络设备分开报一下台数。",
+          "key": "pair",
+          "candidates": [
+            {
+              "subjects": [
+                "server",
+                "network"
+              ]
+            }
+          ],
+          "attempts": 1,
+          "rejected": 0,
+          "direct": false,
+          "assisted": true,
+          "blocked": false,
+          "correct": true,
+          "needsChoice": false,
+          "hit": true,
+          "legacyPlan": false,
+          "asked": false,
+          "actual": "服务器 198 台\n\n网络设备 232 台",
+          "expected": {
+            "网络设备": 232,
+            "服务器": 198
+          },
+          "firstMs": 5507,
+          "decisionMs": 6188,
+          "steps": 2,
+          "childSteps": 0,
+          "childTokens": 0,
+          "inputTokens": 979,
+          "cacheReadTokens": 14208,
+          "cacheWriteTokens": 0,
+          "outputTokens": 1178,
+          "totalTokens": 16365,
+          "tools": [
+            "dari_plan_count"
+          ],
+          "skillChars": 0,
+          "knowledgeChars": 0,
+          "digestChars": 0
+        },
+        {
+          "question": "请问系统内有几处站点？",
+          "key": "site",
+          "candidates": [
+            {
+              "subjects": [
+                "site"
+              ]
+            }
+          ],
+          "attempts": 1,
+          "rejected": 0,
+          "direct": false,
+          "assisted": true,
+          "blocked": false,
+          "correct": true,
+          "needsChoice": false,
+          "hit": true,
+          "legacyPlan": false,
+          "asked": false,
+          "actual": "169 个",
+          "expected": 169,
+          "firstMs": 1274,
+          "decisionMs": 1808,
+          "steps": 2,
+          "childSteps": 0,
+          "childTokens": 0,
+          "inputTokens": 971,
+          "cacheReadTokens": 13184,
+          "cacheWriteTokens": 0,
+          "outputTokens": 124,
+          "totalTokens": 14279,
+          "tools": [
+            "dari_plan_count"
+          ],
+          "skillChars": 0,
+          "knowledgeChars": 0,
+          "digestChars": 0
+        },
+        {
+          "question": "站点名称不包含“江州”的算下来有多少个？",
+          "key": "siteNot",
+          "candidates": [
+            {
+              "subjects": [
+                "site"
+              ],
+              "filters": [
+                {
+                  "field": "name",
+                  "op": "excludes",
+                  "value": "江州"
+                }
+              ]
+            }
+          ],
+          "attempts": 1,
+          "rejected": 0,
+          "direct": false,
+          "assisted": true,
+          "blocked": false,
+          "correct": true,
+          "needsChoice": false,
+          "hit": true,
+          "legacyPlan": false,
+          "asked": false,
+          "actual": "165 个",
+          "expected": 165,
+          "firstMs": 2461,
+          "decisionMs": 3073,
+          "steps": 2,
+          "childSteps": 0,
+          "childTokens": 0,
+          "inputTokens": 1083,
+          "cacheReadTokens": 13184,
+          "cacheWriteTokens": 0,
+          "outputTokens": 226,
+          "totalTokens": 14493,
+          "tools": [
+            "dari_plan_count"
+          ],
+          "skillChars": 0,
+          "knowledgeChars": 0,
+          "digestChars": 0
+        },
+        {
+          "question": "有几个站点的名字能搜到“园区”这两个字？",
+          "key": "parkHas",
+          "candidates": [
+            {
+              "subjects": [
+                "site"
+              ],
+              "filters": [
+                {
+                  "field": "name",
+                  "op": "contains",
+                  "value": "园区"
+                }
+              ]
+            }
+          ],
+          "attempts": 1,
+          "rejected": 1,
+          "direct": false,
+          "assisted": false,
+          "blocked": false,
+          "correct": true,
+          "needsChoice": false,
+          "hit": false,
+          "legacyPlan": false,
+          "asked": false,
+          "actual": "149 个站点",
+          "expected": 149,
+          "firstMs": 7042,
+          "decisionMs": 7999,
+          "steps": 6,
+          "childSteps": 0,
+          "childTokens": 0,
+          "inputTokens": 7322,
+          "cacheReadTokens": 62208,
+          "cacheWriteTokens": 0,
+          "outputTokens": 1140,
+          "totalTokens": 70670,
+          "tools": [
+            "dari_plan_count",
+            "skill",
+            "write",
+            "dari_check",
+            "dari_submit"
+          ],
+          "skillChars": 11969,
+          "knowledgeChars": 0,
+          "digestChars": 884,
+          "comparisonOK": true,
+          "predicate": "let rows = d |> filter(contains(d.site_name, \"园区\") |> unwrap_or(False));"
+        },
+        {
+          "question": "麻烦帮忙查一查，目前设备的台数是多少？",
+          "key": "subject",
+          "candidates": [],
+          "attempts": 0,
+          "rejected": 0,
+          "direct": false,
+          "assisted": false,
+          "blocked": false,
+          "correct": true,
+          "needsChoice": true,
+          "hit": false,
+          "legacyPlan": false,
+          "asked": true,
+          "actual": "要统计哪类设备？",
+          "expected": "subject",
+          "firstMs": 944,
+          "decisionMs": 944,
+          "steps": 1,
+          "childSteps": 0,
+          "childTokens": 0,
+          "inputTokens": 495,
+          "cacheReadTokens": 6144,
+          "cacheWriteTokens": 0,
+          "outputTokens": 202,
+          "totalTokens": 6841,
+          "tools": [
+            "ask_user_question"
+          ],
+          "skillChars": 0,
+          "knowledgeChars": 0,
+          "digestChars": 0
+        }
+      ]
+    }
+  },
+  "cohorts": {
+    "before": {
+      "direct": {
+        "correct": 6,
+        "hit": 6,
+        "decisionMs": 11113,
+        "firstMs": 7043,
+        "totalTokens": 83937,
+        "skillChars": 0,
+        "knowledgeChars": 0,
+        "digestChars": 0,
+        "n": 6
+      },
+      "fallback": {
+        "correct": 2,
+        "hit": 0,
+        "decisionMs": 40760,
+        "firstMs": 39162,
+        "totalTokens": 462663,
+        "skillChars": 23938,
+        "knowledgeChars": 37817,
+        "digestChars": 0,
+        "n": 2
+      },
+      "assisted": {
+        "correct": 17,
+        "hit": 17,
+        "decisionMs": 42228,
+        "firstMs": 27847,
+        "totalTokens": 252366,
+        "skillChars": 0,
+        "knowledgeChars": 0,
+        "digestChars": 0,
+        "n": 17
+      },
+      "clarify": {
+        "correct": 5,
+        "hit": 0,
+        "decisionMs": 14716,
+        "firstMs": 14716,
+        "totalTokens": 76021,
+        "skillChars": 11969,
+        "knowledgeChars": 0,
+        "digestChars": 0,
+        "n": 5
+      }
+    },
+    "after": {
+      "direct": {
+        "correct": 6,
+        "hit": 6,
+        "decisionMs": 10585,
+        "firstMs": 6688,
+        "totalTokens": 81718,
+        "skillChars": 0,
+        "knowledgeChars": 0,
+        "digestChars": 0,
+        "n": 6
+      },
+      "fallback": {
+        "correct": 2,
+        "hit": 0,
+        "decisionMs": 15726,
+        "firstMs": 14155,
+        "totalTokens": 142836,
+        "skillChars": 23938,
+        "knowledgeChars": 0,
+        "digestChars": 1922,
+        "n": 2
+      },
+      "assisted": {
+        "correct": 17,
+        "hit": 17,
+        "decisionMs": 45929,
+        "firstMs": 34931,
+        "totalTokens": 247482,
+        "skillChars": 0,
+        "knowledgeChars": 0,
+        "digestChars": 0,
+        "n": 17
+      },
+      "clarify": {
+        "correct": 5,
+        "hit": 0,
+        "decisionMs": 11823,
+        "firstMs": 11823,
+        "totalTokens": 72802,
+        "skillChars": 11969,
+        "knowledgeChars": 0,
+        "digestChars": 0,
+        "n": 5
+      }
+    }
+  }
+}

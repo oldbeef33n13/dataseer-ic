@@ -1,0 +1,62 @@
+[
+  {
+    "session": 0,
+    "turn": 1,
+    "model": "deepseek-flash",
+    "calls": 2,
+    "tokens": 15128,
+    "firstMs": 2553,
+    "endMs": 3843,
+    "hit": true,
+    "rows": 27,
+    "status": "correct"
+  },
+  {
+    "session": 0,
+    "turn": 2,
+    "model": "deepseek-flash",
+    "calls": 2,
+    "tokens": 17611,
+    "firstMs": 817,
+    "endMs": 1733,
+    "hit": true,
+    "rows": 27,
+    "status": "correct"
+  },
+  {
+    "session": 0,
+    "turn": 3,
+    "model": "deepseek-flash",
+    "calls": 2,
+    "tokens": 19412,
+    "firstMs": 715,
+    "endMs": 1724,
+    "hit": true,
+    "rows": 1,
+    "status": "correct"
+  },
+  {
+    "session": 0,
+    "turn": 4,
+    "model": "deepseek-flash",
+    "calls": 2,
+    "tokens": 21049,
+    "firstMs": 1599,
+    "endMs": 2507,
+    "hit": true,
+    "rows": 1,
+    "status": "correct"
+  },
+  {
+    "session": 0,
+    "turn": 5,
+    "model": "deepseek-flash",
+    "calls": 1,
+    "tokens": 11059,
+    "firstMs": 1515,
+    "endMs": null,
+    "hit": false,
+    "rows": 0,
+    "status": "confirmed"
+  }
+]

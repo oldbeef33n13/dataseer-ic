@@ -1,0 +1,791 @@
+{
+  "targeted": {
+    "before": {
+      "model": "deepseek-official/deepseek-flash",
+      "db": "451597dbc48605e5b4299015bc3bcb70d9d4890d65a52c976a705a6cecb40a4e",
+      "ontology": "379388ec115ddf8fde67ed25793b9e527ec8b640e30cd342af3232d712c36b58",
+      "plugin": "6000e105a65d54a17dd6afc80c5bb85abfba38844c9ad0b0f08d837dfd77b3c7",
+      "passed": 5,
+      "totals": {
+        "inputTokens": 115375,
+        "cacheReadTokens": 1750784,
+        "cacheWriteTokens": 0,
+        "outputTokens": 30327,
+        "totalTokens": 1896486,
+        "steps": 94,
+        "childSteps": 12,
+        "childTokens": 60416,
+        "firstMs": 158129,
+        "decisionMs": 162061
+      },
+      "measurements": [
+        {
+          "question": "帮我直接查一下 IC 台账的站点总数，只返回数字和单位，不需要分析。",
+          "correct": true,
+          "actual": "*169* 个",
+          "firstMs": 45828,
+          "decisionMs": 46303,
+          "steps": 23,
+          "childSteps": 2,
+          "childTokens": 10125,
+          "inputTokens": 27912,
+          "cacheReadTokens": 623104,
+          "cacheWriteTokens": 0,
+          "outputTokens": 6740,
+          "totalTokens": 657756,
+          "tools": [
+            "skill",
+            "dari_capability",
+            "dari_capability",
+            "dari_vocab",
+            "dari_kg_discover",
+            "dari_kg_info",
+            "dari_kg_info",
+            "dari_kg_info",
+            "dari_kg_info",
+            "grep",
+            "working_directory",
+            "glob",
+            "read",
+            "write",
+            "dari_check",
+            "dari_kg_info",
+            "dari_kg_info",
+            "edit",
+            "dari_check",
+            "edit",
+            "dari_check",
+            "edit",
+            "dari_check",
+            "dari_submit"
+          ]
+        },
+        {
+          "question": "查询租户数量",
+          "correct": true,
+          "actual": "*31* 个",
+          "firstMs": 7956,
+          "decisionMs": 8739,
+          "steps": 8,
+          "childSteps": 2,
+          "childTokens": 10017,
+          "inputTokens": 7951,
+          "cacheReadTokens": 97536,
+          "cacheWriteTokens": 0,
+          "outputTokens": 1270,
+          "totalTokens": 106757,
+          "tools": [
+            "skill",
+            "working_directory",
+            "dari_vocab",
+            "glob",
+            "dari_kg_discover",
+            "read",
+            "dari_kg_info",
+            "write",
+            "dari_check",
+            "dari_submit"
+          ]
+        },
+        {
+          "question": "网络设备有多少台？",
+          "correct": false,
+          "actual": "clarify",
+          "firstMs": 7334,
+          "decisionMs": 7334,
+          "steps": 7,
+          "childSteps": 0,
+          "childTokens": 0,
+          "inputTokens": 7522,
+          "cacheReadTokens": 75392,
+          "cacheWriteTokens": 0,
+          "outputTokens": 1270,
+          "totalTokens": 84184,
+          "tools": [
+            "skill",
+            "dari_capability",
+            "dari_capability",
+            "dari_capability",
+            "glob",
+            "read",
+            "read",
+            "ask_user_question"
+          ]
+        },
+        {
+          "question": "统计六域设备总数（含无源分光器）",
+          "correct": false,
+          "actual": "clarify",
+          "firstMs": 16563,
+          "decisionMs": 16563,
+          "steps": 9,
+          "childSteps": 2,
+          "childTokens": 10024,
+          "inputTokens": 16294,
+          "cacheReadTokens": 134528,
+          "cacheWriteTokens": 0,
+          "outputTokens": 3382,
+          "totalTokens": 154204,
+          "tools": [
+            "skill",
+            "dari_capability",
+            "dari_capability",
+            "dari_capability",
+            "dari_vocab",
+            "dari_kg_discover",
+            "dari_kg_info",
+            "dari_capability",
+            "ask_user_question"
+          ]
+        },
+        {
+          "question": "江州市澄川精密制造有限公司名下的六域设备一共有多少台（含无源分光器）？",
+          "correct": true,
+          "actual": "*155* 台",
+          "firstMs": 29530,
+          "decisionMs": 30346,
+          "steps": 15,
+          "childSteps": 2,
+          "childTokens": 10105,
+          "inputTokens": 19489,
+          "cacheReadTokens": 289152,
+          "cacheWriteTokens": 0,
+          "outputTokens": 6989,
+          "totalTokens": 315630,
+          "tools": [
+            "skill",
+            "dari_resolve_tenant",
+            "dari_capability",
+            "dari_capability",
+            "dari_capability",
+            "dari_capability",
+            "dari_vocab",
+            "dari_kg_discover",
+            "dari_kg_info",
+            "dari_kg_info",
+            "dari_kg_info",
+            "glob",
+            "read",
+            "read",
+            "write",
+            "dari_check",
+            "dari_submit"
+          ]
+        },
+        {
+          "question": "六域设备中有多少台在线？",
+          "correct": false,
+          "actual": "*987* 台",
+          "firstMs": 29588,
+          "decisionMs": 30374,
+          "steps": 17,
+          "childSteps": 2,
+          "childTokens": 10103,
+          "inputTokens": 18534,
+          "cacheReadTokens": 350464,
+          "cacheWriteTokens": 0,
+          "outputTokens": 6390,
+          "totalTokens": 375388,
+          "tools": [
+            "skill",
+            "working_directory",
+            "dari_capability",
+            "dari_resolve_tenant",
+            "dari_capability",
+            "glob",
+            "read",
+            "read",
+            "dari_capability",
+            "read",
+            "read",
+            "dari_vocab",
+            "dari_kg_discover",
+            "dari_kg_info",
+            "dari_kg_info",
+            "write",
+            "dari_check",
+            "dari_kg_info",
+            "dari_kg_info",
+            "edit",
+            "dari_check",
+            "dari_submit"
+          ]
+        },
+        {
+          "question": "有多少台服务器存在告警？",
+          "correct": true,
+          "actual": "clarify",
+          "firstMs": 15737,
+          "decisionMs": 15737,
+          "steps": 8,
+          "childSteps": 2,
+          "childTokens": 10042,
+          "inputTokens": 9651,
+          "cacheReadTokens": 103296,
+          "cacheWriteTokens": 0,
+          "outputTokens": 3066,
+          "totalTokens": 116013,
+          "tools": [
+            "skill",
+            "dari_capability",
+            "dari_capability",
+            "dari_vocab",
+            "dari_capability",
+            "dari_kg_discover",
+            "dari_kg_info",
+            "dari_kg_routes",
+            "dari_kg_info",
+            "ask_user_question"
+          ]
+        },
+        {
+          "question": "按站点统计江州市澄川精密制造有限公司的网络设备数量，列出站点名称和数量。",
+          "correct": true,
+          "actual": {
+            "rows": 22,
+            "total": 58
+          },
+          "firstMs": 5593,
+          "decisionMs": 6665,
+          "steps": 7,
+          "childSteps": 0,
+          "childTokens": 0,
+          "inputTokens": 8022,
+          "cacheReadTokens": 77312,
+          "cacheWriteTokens": 0,
+          "outputTokens": 1220,
+          "totalTokens": 86554,
+          "tools": [
+            "skill",
+            "dari_capability",
+            "dari_resolve_tenant",
+            "dari_capability",
+            "dari_capability",
+            "dari_check",
+            "dari_submit"
+          ]
+        }
+      ]
+    },
+    "after": {
+      "model": "deepseek-official/deepseek-flash",
+      "db": "451597dbc48605e5b4299015bc3bcb70d9d4890d65a52c976a705a6cecb40a4e",
+      "ontology": "379388ec115ddf8fde67ed25793b9e527ec8b640e30cd342af3232d712c36b58",
+      "plugin": "1d93018461da24acd864ecbba071fb0c6e96d004eff874e2244772ead9c2953c",
+      "passed": 8,
+      "totals": {
+        "inputTokens": 5690,
+        "cacheReadTokens": 85504,
+        "cacheWriteTokens": 0,
+        "outputTokens": 1240,
+        "totalTokens": 92434,
+        "steps": 14,
+        "childSteps": 0,
+        "childTokens": 0,
+        "firstMs": 8793,
+        "decisionMs": 13401
+      },
+      "measurements": [
+        {
+          "question": "帮我直接查一下 IC 台账的站点总数，只返回数字和单位，不需要分析。",
+          "correct": true,
+          "actual": "*169* 个",
+          "firstMs": 2006,
+          "decisionMs": 2516,
+          "steps": 2,
+          "childSteps": 0,
+          "childTokens": 0,
+          "inputTokens": 755,
+          "cacheReadTokens": 12288,
+          "cacheWriteTokens": 0,
+          "outputTokens": 143,
+          "totalTokens": 13186,
+          "tools": [
+            "dari_answer"
+          ]
+        },
+        {
+          "question": "查询租户数量",
+          "correct": true,
+          "actual": "*31* 个",
+          "firstMs": 710,
+          "decisionMs": 1320,
+          "steps": 2,
+          "childSteps": 0,
+          "childTokens": 0,
+          "inputTokens": 672,
+          "cacheReadTokens": 12288,
+          "cacheWriteTokens": 0,
+          "outputTokens": 101,
+          "totalTokens": 13061,
+          "tools": [
+            "dari_answer"
+          ]
+        },
+        {
+          "question": "网络设备有多少台？",
+          "correct": true,
+          "actual": "*232* 台",
+          "firstMs": 620,
+          "decisionMs": 1223,
+          "steps": 2,
+          "childSteps": 0,
+          "childTokens": 0,
+          "inputTokens": 654,
+          "cacheReadTokens": 12288,
+          "cacheWriteTokens": 0,
+          "outputTokens": 74,
+          "totalTokens": 13016,
+          "tools": [
+            "dari_answer"
+          ]
+        },
+        {
+          "question": "统计六域设备总数（含无源分光器）",
+          "correct": true,
+          "actual": "*1088* 台",
+          "firstMs": 1132,
+          "decisionMs": 2107,
+          "steps": 2,
+          "childSteps": 0,
+          "childTokens": 0,
+          "inputTokens": 677,
+          "cacheReadTokens": 12288,
+          "cacheWriteTokens": 0,
+          "outputTokens": 91,
+          "totalTokens": 13056,
+          "tools": [
+            "dari_answer"
+          ]
+        },
+        {
+          "question": "江州市澄川精密制造有限公司名下的六域设备一共有多少台（含无源分光器）？",
+          "correct": true,
+          "actual": "*155* 台",
+          "firstMs": 1070,
+          "decisionMs": 1574,
+          "steps": 2,
+          "childSteps": 0,
+          "childTokens": 0,
+          "inputTokens": 702,
+          "cacheReadTokens": 12288,
+          "cacheWriteTokens": 0,
+          "outputTokens": 101,
+          "totalTokens": 13091,
+          "tools": [
+            "dari_answer"
+          ]
+        },
+        {
+          "question": "六域设备中有多少台在线？",
+          "correct": true,
+          "actual": "clarify",
+          "firstMs": 1318,
+          "decisionMs": 1318,
+          "steps": 1,
+          "childSteps": 0,
+          "childTokens": 0,
+          "inputTokens": 486,
+          "cacheReadTokens": 5888,
+          "cacheWriteTokens": 0,
+          "outputTokens": 193,
+          "totalTokens": 6567,
+          "tools": [
+            "ask_user_question"
+          ],
+          "followup": {
+            "value": "*987* 台",
+            "deliveryMs": 705,
+            "inputTokens": 468,
+            "cacheReadTokens": 12928,
+            "cacheWriteTokens": 0,
+            "outputTokens": 105,
+            "totalTokens": 13501
+          }
+        },
+        {
+          "question": "有多少台服务器存在告警？",
+          "correct": true,
+          "actual": "clarify",
+          "firstMs": 894,
+          "decisionMs": 894,
+          "steps": 1,
+          "childSteps": 0,
+          "childTokens": 0,
+          "inputTokens": 500,
+          "cacheReadTokens": 5888,
+          "cacheWriteTokens": 0,
+          "outputTokens": 186,
+          "totalTokens": 6574,
+          "tools": [
+            "ask_user_question"
+          ]
+        },
+        {
+          "question": "按站点统计江州市澄川精密制造有限公司的网络设备数量，列出站点名称和数量。",
+          "correct": true,
+          "actual": {
+            "rows": 22,
+            "total": 58
+          },
+          "firstMs": 1043,
+          "decisionMs": 2449,
+          "steps": 2,
+          "childSteps": 0,
+          "childTokens": 0,
+          "inputTokens": 1244,
+          "cacheReadTokens": 12288,
+          "cacheWriteTokens": 0,
+          "outputTokens": 351,
+          "totalTokens": 13883,
+          "tools": [
+            "dari_answer"
+          ]
+        }
+      ]
+    }
+  },
+  "control": {
+    "before": {
+      "model": "deepseek-official/deepseek-flash",
+      "db": "451597dbc48605e5b4299015bc3bcb70d9d4890d65a52c976a705a6cecb40a4e",
+      "ontology": "379388ec115ddf8fde67ed25793b9e527ec8b640e30cd342af3232d712c36b58",
+      "plugin": "6000e105a65d54a17dd6afc80c5bb85abfba38844c9ad0b0f08d837dfd77b3c7",
+      "passed": 1,
+      "totals": {
+        "inputTokens": 21140,
+        "cacheReadTokens": 259584,
+        "cacheWriteTokens": 0,
+        "outputTokens": 4091,
+        "totalTokens": 284815,
+        "steps": 18,
+        "childSteps": 2,
+        "childTokens": 9997,
+        "firstMs": 36213,
+        "decisionMs": 37138
+      },
+      "measurements": [
+        {
+          "question": "现在系统里总共登记了几个站点？",
+          "correct": true,
+          "actual": "*169* 个站点",
+          "firstMs": 31165,
+          "decisionMs": 32090,
+          "steps": 14,
+          "childSteps": 2,
+          "childTokens": 9997,
+          "inputTokens": 14694,
+          "cacheReadTokens": 223232,
+          "cacheWriteTokens": 0,
+          "outputTokens": 3212,
+          "totalTokens": 241138,
+          "tools": [
+            "skill",
+            "dari_capability",
+            "dari_vocab",
+            "dari_capability",
+            "dari_kg_discover",
+            "dari_kg_info",
+            "dari_kg_info",
+            "dari_kg_info",
+            "dari_kg_info",
+            "write",
+            "dari_check",
+            "edit",
+            "dari_check",
+            "dari_submit"
+          ]
+        },
+        {
+          "question": "江州总部这个站点有多少台网络设备？按当前台账，只算这一个站点。",
+          "correct": false,
+          "actual": "clarify",
+          "firstMs": 5048,
+          "decisionMs": 5048,
+          "steps": 4,
+          "childSteps": 0,
+          "childTokens": 0,
+          "inputTokens": 6446,
+          "cacheReadTokens": 36352,
+          "cacheWriteTokens": 0,
+          "outputTokens": 879,
+          "totalTokens": 43677,
+          "tools": [
+            "skill",
+            "dari_capability",
+            "dari_capability",
+            "ask_user_question"
+          ]
+        }
+      ]
+    },
+    "after": {
+      "model": "deepseek-official/deepseek-flash",
+      "db": "451597dbc48605e5b4299015bc3bcb70d9d4890d65a52c976a705a6cecb40a4e",
+      "ontology": "379388ec115ddf8fde67ed25793b9e527ec8b640e30cd342af3232d712c36b58",
+      "plugin": "1d93018461da24acd864ecbba071fb0c6e96d004eff874e2244772ead9c2953c",
+      "passed": 2,
+      "totals": {
+        "inputTokens": 38221,
+        "cacheReadTokens": 560256,
+        "cacheWriteTokens": 0,
+        "outputTokens": 9798,
+        "totalTokens": 608275,
+        "steps": 28,
+        "childSteps": 4,
+        "childTokens": 20047,
+        "firstMs": 64881,
+        "decisionMs": 66449
+      },
+      "measurements": [
+        {
+          "question": "现在系统里总共登记了几个站点？",
+          "correct": true,
+          "actual": "*169*",
+          "firstMs": 32530,
+          "decisionMs": 33267,
+          "steps": 12,
+          "childSteps": 2,
+          "childTokens": 10019,
+          "inputTokens": 19466,
+          "cacheReadTokens": 223488,
+          "cacheWriteTokens": 0,
+          "outputTokens": 2945,
+          "totalTokens": 245899,
+          "tools": [
+            "skill",
+            "dari_capability",
+            "dari_vocab",
+            "dari_kg_discover",
+            "dari_kg_info",
+            "dari_kg_info",
+            "dari_kg_info",
+            "write",
+            "dari_check",
+            "edit",
+            "dari_check",
+            "dari_submit"
+          ]
+        },
+        {
+          "question": "江州总部这个站点有多少台网络设备？按当前台账，只算这一个站点。",
+          "correct": true,
+          "actual": "*28* 台",
+          "firstMs": 32351,
+          "decisionMs": 33182,
+          "steps": 16,
+          "childSteps": 2,
+          "childTokens": 10028,
+          "inputTokens": 18755,
+          "cacheReadTokens": 336768,
+          "cacheWriteTokens": 0,
+          "outputTokens": 6853,
+          "totalTokens": 362376,
+          "tools": [
+            "skill",
+            "working_directory",
+            "dari_vocab",
+            "glob",
+            "dari_kg_discover",
+            "read",
+            "read",
+            "dari_kg_info",
+            "dari_kg_routes",
+            "dari_kg_info",
+            "dari_kg_info",
+            "write",
+            "dari_check",
+            "dari_kg_info",
+            "edit",
+            "dari_check",
+            "edit",
+            "dari_check",
+            "dari_submit"
+          ]
+        }
+      ]
+    }
+  },
+  "intermediate": {
+    "model": "deepseek-official/deepseek-flash",
+    "db": "451597dbc48605e5b4299015bc3bcb70d9d4890d65a52c976a705a6cecb40a4e",
+    "ontology": "379388ec115ddf8fde67ed25793b9e527ec8b640e30cd342af3232d712c36b58",
+    "plugin": "c40e8fb1c2214f8c289e8729cec0d76e0b689b2561d94d2d96d0f27e2d255bf7",
+    "passed": 8,
+    "totals": {
+      "inputTokens": 11980,
+      "cacheReadTokens": 124672,
+      "cacheWriteTokens": 0,
+      "outputTokens": 1761,
+      "totalTokens": 138413,
+      "steps": 17,
+      "childSteps": 0,
+      "childTokens": 0,
+      "firstMs": 24390,
+      "decisionMs": 28054
+    },
+    "measurements": [
+      {
+        "question": "帮我直接查一下 IC 台账的站点总数，只返回数字和单位，不需要分析。",
+        "correct": true,
+        "actual": "*169* 个",
+        "firstMs": 1772,
+        "decisionMs": 2170,
+        "steps": 2,
+        "childSteps": 0,
+        "childTokens": 0,
+        "inputTokens": 702,
+        "cacheReadTokens": 12288,
+        "cacheWriteTokens": 0,
+        "outputTokens": 84,
+        "totalTokens": 13074,
+        "tools": [
+          "dari_answer"
+        ]
+      },
+      {
+        "question": "查询租户数量",
+        "correct": true,
+        "actual": "*31* 个",
+        "firstMs": 787,
+        "decisionMs": 1459,
+        "steps": 2,
+        "childSteps": 0,
+        "childTokens": 0,
+        "inputTokens": 638,
+        "cacheReadTokens": 12288,
+        "cacheWriteTokens": 0,
+        "outputTokens": 68,
+        "totalTokens": 12994,
+        "tools": [
+          "dari_answer"
+        ]
+      },
+      {
+        "question": "网络设备有多少台？",
+        "correct": true,
+        "actual": "*232* 台",
+        "firstMs": 655,
+        "decisionMs": 1062,
+        "steps": 2,
+        "childSteps": 0,
+        "childTokens": 0,
+        "inputTokens": 640,
+        "cacheReadTokens": 12288,
+        "cacheWriteTokens": 0,
+        "outputTokens": 61,
+        "totalTokens": 12989,
+        "tools": [
+          "dari_answer"
+        ]
+      },
+      {
+        "question": "统计六域设备总数（含无源分光器）",
+        "correct": true,
+        "actual": "*1088* 台",
+        "firstMs": 1636,
+        "decisionMs": 2170,
+        "steps": 2,
+        "childSteps": 0,
+        "childTokens": 0,
+        "inputTokens": 689,
+        "cacheReadTokens": 12288,
+        "cacheWriteTokens": 0,
+        "outputTokens": 108,
+        "totalTokens": 13085,
+        "tools": [
+          "dari_answer"
+        ]
+      },
+      {
+        "question": "江州市澄川精密制造有限公司名下的六域设备一共有多少台（含无源分光器）？",
+        "correct": true,
+        "actual": "*155* 台",
+        "firstMs": 1249,
+        "decisionMs": 2040,
+        "steps": 2,
+        "childSteps": 0,
+        "childTokens": 0,
+        "inputTokens": 695,
+        "cacheReadTokens": 12288,
+        "cacheWriteTokens": 0,
+        "outputTokens": 177,
+        "totalTokens": 13160,
+        "tools": [
+          "dari_answer"
+        ]
+      },
+      {
+        "question": "六域设备中有多少台在线？",
+        "correct": true,
+        "actual": "clarify",
+        "firstMs": 1314,
+        "decisionMs": 1314,
+        "steps": 1,
+        "childSteps": 0,
+        "childTokens": 0,
+        "inputTokens": 486,
+        "cacheReadTokens": 5888,
+        "cacheWriteTokens": 0,
+        "outputTokens": 190,
+        "totalTokens": 6564,
+        "tools": [
+          "ask_user_question"
+        ],
+        "followup": {
+          "value": "*987* 台",
+          "deliveryMs": 665,
+          "inputTokens": 454,
+          "cacheReadTokens": 12928,
+          "cacheWriteTokens": 0,
+          "outputTokens": 75,
+          "totalTokens": 13457
+        }
+      },
+      {
+        "question": "有多少台服务器存在告警？",
+        "correct": true,
+        "actual": "clarify",
+        "firstMs": 1021,
+        "decisionMs": 1021,
+        "steps": 1,
+        "childSteps": 0,
+        "childTokens": 0,
+        "inputTokens": 500,
+        "cacheReadTokens": 5888,
+        "cacheWriteTokens": 0,
+        "outputTokens": 203,
+        "totalTokens": 6591,
+        "tools": [
+          "ask_user_question"
+        ]
+      },
+      {
+        "question": "按站点统计江州市澄川精密制造有限公司的网络设备数量，列出站点名称和数量。",
+        "correct": true,
+        "actual": {
+          "rows": 22,
+          "total": 58
+        },
+        "firstMs": 15956,
+        "decisionMs": 16818,
+        "steps": 5,
+        "childSteps": 0,
+        "childTokens": 0,
+        "inputTokens": 7630,
+        "cacheReadTokens": 51456,
+        "cacheWriteTokens": 0,
+        "outputTokens": 870,
+        "totalTokens": 59956,
+        "tools": [
+          "skill",
+          "dari_capability",
+          "dari_capability",
+          "dari_check",
+          "dari_submit"
+        ]
+      }
+    ]
+  },
+  "debugTokens": 300928
+}

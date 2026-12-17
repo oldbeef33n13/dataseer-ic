@@ -1,0 +1,2 @@
+# Patch context begins with a space before upstream indentation. Preserve lockfile hashes.
+*.patch text eol=lf whitespace=-space-before-tab

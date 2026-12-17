@@ -1,0 +1,16 @@
+diff --git a/lib/index.js b/lib/index.js
+--- a/lib/index.js
++++ b/lib/index.js
+@@ -848,6 +848,12 @@
+ 		if (this.phase.kind !== "running") throw new Error(`agent "${this.id}": step outside running phase`);
+ 		const { turn, step, abort: { signal } } = this.phase;
+ 		signal.throwIfAborted();
++		// A trusted host may finish a verified delivery only with a single queued card.
++		const card = decision.messages.length === 1 ? decision.messages[0] : undefined;
++		if (card?.id && card.source?.kind === "push-to-user" && card.id === decision[Symbol.for("dataseer.delivered.v1")]) {
++			this.session.append("user/message", card, { surfaceOp: "append" });
++			return { kind: "completed" };
++		}
+ 		const { assembly } = decision;
+ 		const renderedPrompt = renderPrompt(assembly);
+ 		let firstAttempt = true;

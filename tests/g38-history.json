@@ -1,0 +1,11 @@
+[[
+ ["江州市澄川精密制造有限公司，按站点统计网络设备总数和离线数","a","total,offline"],
+ ["上表补充离线率","a","total,offline,offline_rate"],
+ ["只保留离线数大于0的站点","a","total,offline,offline_rate",null,"offline"],
+ ["撤销","a","total,offline,offline_rate"],
+ ["撤销","a","total,offline"],
+ ["重做","a","total,offline,offline_rate"],
+ ["重做","a","total,offline,offline_rate",null,"offline"],
+ ["换成江南云栖数字科技有限公司","b","total,offline,offline_rate",null,"offline"],
+ ["撤销","ask","范围"]
+]]

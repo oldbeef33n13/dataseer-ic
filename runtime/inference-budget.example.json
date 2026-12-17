@@ -1,0 +1,12 @@
+{
+  "batchId": "ic-evaluation",
+  "turn": 100000,
+  "session": 500000,
+  "batch": 300000,
+  "requests": 8,
+  "output": 8192,
+  "timeoutMs": 45000,
+  "turnMs": 120000,
+  "repeats": 3,
+  "failures": 3
+}

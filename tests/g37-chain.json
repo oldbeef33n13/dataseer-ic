@@ -1,0 +1,9 @@
+[
+ [
+  ["江南云栖数字科技有限公司，按站点统计网络设备总数和离线数","b","total,offline"],
+  ["上表补上离线率","b","total,offline,offline_rate"],
+  ["仅保留离线数至少1的站点","b","total,offline,offline_rate",null,"offline"],
+  ["换到江州市澄川精密制造有限公司，其余不变","a","total,offline,offline_rate",null,"offline"],
+  ["再加一列设备健康率","ask","健康"]
+ ]
+]
