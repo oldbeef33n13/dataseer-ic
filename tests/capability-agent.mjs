@@ -211,7 +211,8 @@ try {
     assert.doesNotMatch(JSON.stringify(delivered),/query_remote|ic::TenantById|unified_status/);
     const devices=await click(delivered,cell(delivered,4,0));
     assert.equal(devices.fields.length,7);
-    assert.equal(new Set(devices.fields.filter(f=>f.value.startsWith('1 ·')).map(f=>f.label)).size,5);
+    assert.equal(new Set(devices.fields.filter(f=>f.value.startsWith('1 ·')).map(f=>f.label)).size,4);
+    assert.ok(devices.fields.some(f=>f.value.startsWith('fc-1 ·')&&f.label.includes('存储')));
     assert.deepEqual((await click(delivered,cell(delivered,3,0))).fields,devices.fields);
     const online=(await click(delivered,cell(delivered,2,0))).fields;
     assert.equal(online.length,6);
