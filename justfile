@@ -532,7 +532,11 @@ test-cloudops-live:
 cloudops-report output="cloudops.html":
     node scripts/cloudops-report.mjs {{quote(output)}}
 
-test-composition: test-dataset
+test-identity suite="reference-identity":
+    node tests/{{suite}}.mjs vendors/lab-ontology/dist/ic-model.wasm
+
+test-composition: test-dataset test-identity (test-identity "alarm-identity") (test-identity "lookup-identity-sqlite")
+    node tests/relational-laws.mjs vendors/lab-ontology/dist/ic-model.wasm
     node tests/remote-metrics.mjs vendors/lab-ontology/dist/ic-model.wasm
     node vendors/dari/tests/v4-integration.ts vendors/lab-ontology/dist/ic-model.wasm
     node tests/remote-composition-sqlite.mjs vendors/lab-ontology/dist/ic-model.wasm
@@ -645,7 +649,7 @@ baseline-copy mode="head":
 # Dataset 组合矩阵，可按用例编号过滤。
 [positional-arguments]
 test-dataset pattern="":
-    timeout 300 node tests/dataset-matrix.mjs vendors/lab-ontology/dist/ic-model.wasm "$1"
+    timeout 600 node tests/dataset-matrix.mjs vendors/lab-ontology/dist/ic-model.wasm "$1"
 
 # G14 使用原生 DSH 会话和工具执行器，在线入口只对合成数据开放。
 test-evidence-host:

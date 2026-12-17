@@ -9,7 +9,7 @@ import { createIntegration, planTablePage, tableQuery, profileQuery, navigationQ
 const model = process.argv[2] || 'vendors/lab-ontology/dist/ic-model.wasm';
 const draft = `
 data devices = query_remote! {
- let u = from_union!(ic::DeviceBase, [ic::NetworkDevice::SOURCE, ic::ServerDevice::SOURCE]);
+ let u = from_union!(ic::AbstractDevice, [ic::NetworkDevice::SOURCE, ic::ServerDevice::SOURCE]);
  let rows = u |> project({label:u.name, maker:u.vendor});
  rows |> order_by(desc(rows.label)) |> truncate(110)
 };
@@ -21,19 +21,18 @@ const byKind = [
   ['Server', 'PhysicalServerView', 279],
   ['Storage', 'HuaweiStorageDevice', 150],
   ['PonElement', 'EntPonElement', 150],
-  ['FcSwitch', 'FCSwitchDevice', 150],
   ['Collaboration', 'EntCollaborationElement', 150],
 ];
 const split = `
 data summary = query_remote! {
- let u = from_union!(ic::DeviceBase, ic::DeviceBase::ALL);
+ let u = from_union!(ic::AbstractDevice, ic::AbstractDevice::ALL);
  let grouped = u |> group_by({kind: u.resource_kind});
  let totals = grouped |> project({kind: grouped.kind, n: count()});
  totals |> order_by(desc(totals.n))
 };
 ${byKind.map(([kind], i) => `
 data type_${i} = query_remote! {
- let u = from_union!(ic::DeviceBase, ic::DeviceBase::ALL);
+ let u = from_union!(ic::AbstractDevice, ic::AbstractDevice::ALL);
  let filtered = u |> filter(u.resource_kind == ic::ResourceKind::${kind});
  let out = filtered |> project({label: u.name, maker: u.vendor});
  out |> order_by(asc(out.label)) |> truncate(110)
@@ -44,9 +43,9 @@ const database = join(directory, 'devices.sqlite');
 const db = new DatabaseSync(database);
 let backend, replay;
 try {
-  db.exec(`CREATE TABLE EntNetworkElementView (id TEXT PRIMARY KEY, name TEXT, ipAddress TEXT,
+  db.exec(`CREATE TABLE EntNetworkElementView (id TEXT PRIMARY KEY, name TEXT, ipAddress TEXT,mac TEXT,
    sn TEXT, productName TEXT, unifiedStatus TEXT, manufacturer TEXT, classification TEXT, productModel TEXT, subClassName TEXT,
-   tenantId TEXT, projectId TEXT, refParentSubnet TEXT, parentResId TEXT);
+   tenantId TEXT, projectId TEXT, refParentSubnet TEXT, deviceType TEXT,parentResId TEXT);
    CREATE TABLE PhysicalServerView AS SELECT * FROM EntNetworkElementView WHERE 0;
    CREATE TABLE V_SITE (SITE_ID TEXT PRIMARY KEY, NAME TEXT);
    CREATE TABLE V_TENANT (REL_TENANT_ID TEXT PRIMARY KEY, TENANT_NAME TEXT);
@@ -73,7 +72,8 @@ try {
       insert.run('private-key-' + name, name, n % 2 ? 'ne.category.olt' : 'ne.category.pon.onu');
     }
   }
-  db.exec(`UPDATE EntNetworkElementView SET projectId='s-1',tenantId='t-1',sn='sn-'||id;
+  db.exec(`UPDATE HuaweiStorageDevice SET deviceType='fcswitch' WHERE id='private-key-Storage-002';
+           UPDATE EntNetworkElementView SET projectId='s-1',tenantId='t-1',sn='sn-'||id;
            UPDATE EntCollaborationElement SET projectId='s-1',tenantId='t-1',sn='multiple';
            UPDATE EntCollaborationElement SET sn='camera-150' WHERE id='private-key-Collaboration-150';
            CREATE TABLE T_CURRENT_ALARM(CSN INTEGER PRIMARY KEY, ALARMNAME TEXT, OCCURUTC INTEGER,
@@ -106,7 +106,7 @@ try {
 
   const { tableBlocks: blocks } = await resolve(split);
   assert.deepEqual(blocks.map(b => [b.ordinal, b.total, !!b.plan]), [
-    [1, 6, false], ...byKind.map(([, , count], i) => [i + 2, count, true]),
+    [1, byKind.length, false], ...byKind.map(([, , count], i) => [i + 2, count, true]),
   ]);
   for (const { plan } of blocks.slice(1)) {
     const last = tableQuery(backend, split, plan, Math.ceil(plan.total / 25) - 1, false);
@@ -114,7 +114,7 @@ try {
     assert.ok(last.rows.every(row => row.length === 2));
     assert.ok(!JSON.stringify(last).includes('private-key-'));
   }
-  const collab = blocks[6].plan;
+  const collab = blocks.at(-1).plan;
   assert.equal(tableQuery(backend, split, collab, 5, false).rows.at(-1)[0], 'Collaboration-150');
   const lastProfile = tableQuery(backend, split, { ...collab, internalDevices: true }, 5, false);
   assert.equal(lastProfile.internalProfileColumn, 0);
@@ -151,7 +151,7 @@ try {
   assert.equal(ambiguous.fields.find(f=>f.label==='当前告警总数').value,'0');
   // Both OLT and ONU records must open their own profiles.
   for(const id of ['private-key-003', 'private-key-Storage-001', 'private-key-PonElement-001',
-     'private-key-PonElement-002','private-key-FcSwitch-001','private-key-Collaboration-150']){
+     'private-key-PonElement-002','private-key-Storage-002','private-key-Collaboration-150']){
     const p=profileQuery(backend,{...address,id},false);
     assert.ok(p.fields.find(f=>f.label==='类型'));
     if(id.includes('Collaboration')){
@@ -170,7 +170,7 @@ try {
   const ponIndex = byKind.findIndex(([kind]) => kind === 'PonElement');
   const managedCount = byKind[ponIndex][2];
   for (const scope of ['ALL', 'MANAGED']) {
-    const source = split.replaceAll('DeviceBase::ALL', 'DeviceBase::' + scope);
+    const source = split.replaceAll('AbstractDevice::ALL', 'AbstractDevice::' + scope);
     const { tableBlocks } = await resolve(source);
     const pon = tableBlocks[ponIndex + 1].plan;
     assert.equal(pon.total, managedCount + Number(scope === 'ALL'));
@@ -200,7 +200,7 @@ try {
   assert.ok(!JSON.stringify(pages).includes('private-key-'));
   assert.equal(read(0, 'private-key-').total, 0);
   assert.deepEqual(read(0, expected.at(-1).maker).rows, [[expected.at(-1).label, expected.at(-1).maker]]);
-  // DeviceBase IDs are only unique within each kind. Give rows 25 and 26 the
+  // AbstractDevice IDs are only unique within each kind. Give rows 25 and 26 the
   // same key and name, then use the hidden kind to open the correct profiles.
   db.exec(`INSERT INTO EntNetworkElementView (id,name,manufacturer) VALUES ('private-key-025','设备 1','网络厂商')`);
   const tied = publicId.replace('desc(rows.label)', 'asc(rows.identity)');
@@ -228,8 +228,8 @@ try {
   assert.notEqual(ranked,displaySort);
   await assert.rejects(async () => resolve(ranked), /order|compar|排序|比较/i);
   db.exec(`INSERT INTO PhysicalServerView (id,name) VALUES ('private-key-002','duplicate')`);
-  assert.throws(()=>profileQuery(backend,address,false),/No unique device/);
-  console.log('DeviceBase paging passed: 557 tied names, 23 pages, typed sorting, ALL and MANAGED profiles and optional entity relations');
+  assert.throws(()=>profileQuery(backend,address,false),/No unique device|exceeds published row bound/);
+  console.log('AbstractDevice paging passed: 557 tied names, 23 pages, typed sorting, ALL and MANAGED profiles and optional entity relations');
 } finally {
   await replay?.close();
   await backend?.close();

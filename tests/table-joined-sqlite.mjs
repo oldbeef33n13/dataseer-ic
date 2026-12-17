@@ -32,16 +32,14 @@ data details=query_remote! {
  let net=from(ic::NetworkDevice::SOURCE);
  let srv=from(ic::ServerDevice::SOURCE);
  let sto=from(ic::StorageDevice::SOURCE);
- let fcs=from(ic::FcSwitch::SOURCE);
  let pon=from(ic::PonDevice::SOURCE);
  let joined=a |> filter(a.alarm_csn > minimum)
   |> connect(allow_none(ic::ALARM_MAIN_NETWORK_DEVICE),a,net)
   |> connect(allow_none(ic::ALARM_MAIN_SERVER_DEVICE),a,srv)
   |> connect(allow_none(ic::ALARM_MAIN_STORAGE_DEVICE),a,sto)
-  |> connect(allow_none(ic::ALARM_MAIN_FC_SWITCH),a,fcs)
   |> connect(allow_none(ic::ALARM_MAIN_PON_DEVICE),a,pon);
  let rows=joined |> project({number:a.identifier,alarm:a.alarm_name,severity:a.alarm_severity,
-  device:net.device_name |> or(srv.name) |> or(sto.name) |> or(fcs.name) |> or(pon.pon_name),
+  device:net.device_name |> or(srv.name) |> or(sto.name) |> or(pon.pon_name),
   occurred:a.occur_time,csn:a.alarm_csn});
  rows |> order_by(desc(rows.occurred),desc(rows.csn)) |> truncate(110)
 };
@@ -67,7 +65,7 @@ try{
  INSERT INTO EntNetworkElementView VALUES('N','主设备甲','SN-N','T1');
  INSERT INTO PhysicalServerView VALUES('S','服务器乙','SN-S','T1');
  INSERT INTO HuaweiStorageDevice VALUES('D','阵列丙','SN-D','T1');
- INSERT INTO FCSwitchDevice VALUES('F','交换机丁','SN-F','T1');
+ INSERT INTO HuaweiStorageDevice VALUES('F','交换机丁','SN-F','T1');
  INSERT INTO EntPonElement VALUES('P','网元戊','SN-P','T1');
  INSERT INTO EntCollaborationElement VALUES('C','协作甲','SN-C','T1'),('C2','协作乙','SN-C','T1');`);
  const insert=db.prepare('INSERT INTO T_CURRENT_ALARM VALUES (?,?,?,?,?,?,?,?)');

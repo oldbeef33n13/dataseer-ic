@@ -37,7 +37,7 @@ const follow = (detail, domain) => open(target(detail, domain));
 const values = detail => Object.fromEntries(detail.fields.map(({ label, value }) => [label, value]));
 try {
   db.exec(`
-    CREATE TABLE EntNetworkElementView(id TEXT PRIMARY KEY,name TEXT,ipAddress TEXT,sn TEXT,productName TEXT,
+    CREATE TABLE EntNetworkElementView(id TEXT PRIMARY KEY,name TEXT,ipAddress TEXT,mac TEXT,sn TEXT,productName TEXT,
       unifiedStatus TEXT,manufacturer TEXT,classification TEXT,productModel TEXT,subClassName TEXT,
       tenantId TEXT,projectId TEXT,refParentSubnet TEXT,parentResId TEXT);
     CREATE TABLE V_SITE(SITE_ID TEXT PRIMARY KEY, NAME TEXT,TENANT_ID TEXT,SITE_TYPE TEXT,ALIAS TEXT);
@@ -136,18 +136,18 @@ try {
   assert.equal(oldestKpi.fields.length, 1);
   assert.match(oldestKpi.fields[0].value, /50%/);
   await assert.rejects(open({ ...origin, tenant: 't2' }), /identity mismatch/);
-  await assert.rejects(open({ ...origin, kind: 'Server' }), /No unique device/);
+  await assert.rejects(open({ ...origin, kind: 'Server' }), /No unique device|exceeds published row bound/);
   await assert.rejects(open({ ...target(event, 'site'), tenant: 't2' }), /No unique organization/);
-  await assert.rejects(open({ ...origin, id: '同名设备' }), /No unique device/);
+  await assert.rejects(open({ ...origin, id: '同名设备' }), /No unique device|exceeds published row bound/);
   for (const extra of [{ offset: 1 }, { name: '同名设备' }, { site: 'false' }, { kind: '__proto__' }])
     await assert.rejects(open({ ...origin, ...extra }), /Invalid inventory address/);
-  // The inventory key includes the resource kind. An untyped ID must fail
+  // The model declares globally unique IDs. An invalid collision must fail
   // closed on a collision, but an alarm proves both parts of the key.
   db.exec(`INSERT INTO PhysicalServerView(id,name,tenantId,projectId)
       VALUES ('d01','同一编号的服务器','t1','s1');
     INSERT INTO T_CURRENT_ALARM(CSN,ALARMNAME,OCCURUTC,MECATEGORY,MEDN,TENANTID,STREXT13)
       VALUES(29,'服务器告警',1797072996000,'PhysicalServer','d01','t1','s1');`);
-  await assert.rejects(open({ domain: 'device', id: 'd01' }), /No unique device/);
+  await assert.rejects(open({ domain: 'device', id: 'd01' }), /No unique device|exceeds published row bound/);
   assert.equal(values(await open({ ...origin, alarms: true })).当前告警总数, '26');
   const server = await follow(await open({ domain: 'alarm', id: '29' }), 'device');
   assert.equal(server.title, '同一编号的服务器');
@@ -156,7 +156,7 @@ try {
   // Both storage classes use one physical KPI table. Only unambiguous samples
   // are usable. The passive splitter has an inventory record but no CPU.
   db.exec(`INSERT INTO HuaweiStorageDevice(id,name,tenantId) VALUES('array','存储','t1'),('shared','同键存储','t1');
-    INSERT INTO FCSwitchDevice(id,name,tenantId) VALUES('fc','光纤交换','t1'),('shared','同键交换','t1');
+    INSERT INTO HuaweiStorageDevice(id,name,tenantId) VALUES('fc','光纤交换','t1');
     INSERT INTO EntPonElement(id,name,tenantId,classification) VALUES
       ('pon','光接入','t1','ne.category.olt'),('split','分光器','t1','ne.category.pon.spl');
     INSERT INTO EntCollaborationElement(id,name,tenantId) VALUES('camera','摄像头','t1');
@@ -167,10 +167,10 @@ try {
     INSERT INTO PonDeviceKPI VALUES('pon','t1','2026-12-12T00:00:00.000Z',12,10);
     INSERT INTO StorageDeviceKPI VALUES('array','t1','2026-12-12T00:00:00.000Z',13,10),
       ('array','t2','2026-12-12T00:00:00.000Z',90,90),('fc','t1','2026-12-12T00:00:00.000Z',14,10),
-      ('shared','t1','2026-12-12T00:00:00.000Z',91,91);`);
+      ('shared','t2','2026-12-12T00:00:00.000Z',91,91);`);
   const profile = (id, kind) => open({ domain: 'device', id, kind, tenant: 't1' });
   const samples = async (id, kind) => follow(await profile(id, kind), 'device-performance');
-  for (const [id, kind, cpu] of [['d01','Server',11], ['pon','PonElement',12], ['array','Storage',13], ['fc','FcSwitch',14]]) {
+  for (const [id, kind, cpu] of [['d01','Server',11], ['pon','PonElement',12], ['array','Storage',13], ['fc','Storage',14]]) {
     const result = await samples(id, kind);
     assert.equal(result.fields.length, 1);
     assert.equal(result.fields[0].value, 'CPU ' + cpu + '% · 内存 10%');

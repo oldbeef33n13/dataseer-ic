@@ -1,16 +1,15 @@
 data kind_labels = [
     {value: ic::ResourceKind::Collaboration, label: "协作设备"},
-    {value: ic::ResourceKind::FcSwitch, label: "FC 交换机"},
     {value: ic::ResourceKind::NetworkDevice, label: "网络设备"},
     {value: ic::ResourceKind::PonElement, label: "PON 网元"},
     {value: ic::ResourceKind::Server, label: "服务器"},
     {value: ic::ResourceKind::Storage, label: "存储设备"},
-    {value: ic::ResourceKind::SystemService, label: "系统服务"},
+    {value: ic::ResourceKind::System, label: "系统"},
     {value: ic::ResourceKind::Unknown, label: "未知"}
 ];
 
 data devices = query_remote! {
-    let u = from_union!(ic::DeviceBase, ic::DeviceBase::ALL);
+    let u = from_union!(ic::AbstractDevice, ic::AbstractDevice::ALL);
     let out = u |> project({
         name: u.name,
         kind: u.resource_kind,

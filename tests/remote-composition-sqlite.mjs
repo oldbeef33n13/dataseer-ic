@@ -18,7 +18,7 @@ try {
     db.exec(`
         CREATE TABLE V_TENANT(REL_TENANT_ID TEXT, TENANT_NAME TEXT);
         INSERT INTO V_TENANT VALUES ('tenant','甲'), ('empty','乙'), ('other','丙');
-        CREATE TABLE EntNetworkElementView(id TEXT, sn TEXT, name TEXT, tenantId TEXT, classification TEXT, ipAddress TEXT, unifiedStatus INTEGER, productName TEXT, manufacturer TEXT, model TEXT);
+        CREATE TABLE EntNetworkElementView(id TEXT, sn TEXT, name TEXT, tenantId TEXT, classification TEXT, ipAddress TEXT, mac TEXT, unifiedStatus INTEGER, productName TEXT, manufacturer TEXT, model TEXT);
         INSERT INTO EntNetworkElementView(id,sn,name,tenantId,classification) VALUES
           ('sw-a', 'sn-a', '同名交换机', 'tenant', 'LSW'),
           ('sw-b', 'sn-b', '同名交换机', 'tenant', 'LSW');
@@ -29,7 +29,7 @@ try {
           (3, 'sw-b', 'NetworkElement', 'tenant', 1),
           (4, 'server-1', 'PhysicalServer', 'tenant', 0),
           (5, 'missing', 'PhysicalServer', 'tenant', 0);
-        CREATE TABLE PhysicalServerView(id TEXT, oriResId TEXT, name TEXT, tenantId TEXT, sn TEXT, ipAddress TEXT, unifiedStatus INTEGER, productName TEXT, manufacturer TEXT, model TEXT, classification TEXT);
+        CREATE TABLE PhysicalServerView(id TEXT, oriResId TEXT, name TEXT, tenantId TEXT, sn TEXT, ipAddress TEXT, mac TEXT, unifiedStatus INTEGER, productName TEXT, manufacturer TEXT, model TEXT, classification TEXT);
         CREATE TABLE ServerDeviceKPI(resId TEXT, tenantId TEXT, ts TEXT, memUsage REAL);
         CREATE TABLE PhysicalServerFan(id TEXT, parentResId TEXT, name TEXT);
         WITH RECURSIVE devices(n) AS (VALUES(1) UNION ALL SELECT n+1 FROM devices WHERE n < 502)
@@ -94,12 +94,12 @@ data alarm_names = query_remote! {
         assert.deepEqual(retained.map(row=>row.n).sort(),[0,0,0,0,5]);
         const filteredUnion=`let net=from(ic::NetworkDevice::SOURCE).as!(n) |> filter(n.device_name == "同名交换机");
             let servers=from(ic::ServerDevice::SOURCE).as!(s) |> filter(s.name == "server-2");
-            let devices=union_all!(ic::DeviceBase,[net,servers]);
+            let devices=union_all!(ic::AbstractDevice,[net,servers]);
             let joined=devices |> connect(deny_none(ic::DEVICE_HAS_MAIN_ALARM)).as!(a);
             let events=joined |> project({id:a.alarm_csn});
             events |> order_by(asc(events.id)) |> truncate(10)`;
         assert.deepEqual(run(filteredUnion).values.r.map(row=>row.id),[1,2,3]);
-        const population=`let d=from_union!(ic::DeviceBase,[ic::NetworkDevice::SOURCE,ic::ServerDevice::SOURCE]);
+        const population=`let d=from_union!(ic::AbstractDevice,[ic::NetworkDevice::SOURCE,ic::ServerDevice::SOURCE]);
             let selected=d |> filter(deny_none(d.resource_class == ic::ResourceClass::NetworkSwitch));
             let facts=selected |> connect(deny_none(ic::DEVICE_HAS_MAIN_ALARM)).as!(a);
             facts |> group_by({}) |> project({n:count()})`;
@@ -113,7 +113,7 @@ data alarm_names = query_remote! {
         db.exec("UPDATE EntNetworkElementView SET sn='sw-b' WHERE id='sw-a'");
         assert.deepEqual(run(preferred).values.r,[{n:1}]);
         db.exec("UPDATE EntNetworkElementView SET sn='sn-a' WHERE id='sw-a'");
-        const devices = 'let d=from_union!(ic::DeviceBase,[ic::NetworkDevice::SOURCE,ic::ServerDevice::SOURCE]);';
+        const devices = 'let d=from_union!(ic::AbstractDevice,[ic::NetworkDevice::SOURCE,ic::ServerDevice::SOURCE]);';
         const filtered = devices + 'd |> filter(d.resource_kind != excluded) |> group_by({}) |> project({n:count()})';
         for (const variant of ['Server','NetworkDevice']) {
             const value = 'ic::ResourceKind::' + variant;

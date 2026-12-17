@@ -58,7 +58,7 @@ try {
     INSERT INTO PhysicalServerPort(id,name,parentResId) VALUES ('sp-1','eth0','origin-1');
     INSERT INTO PhysicalServerOpticalModule(id,ifName,neResId) VALUES ('so-1','eth0','origin-1');
     INSERT INTO HuaweiStorageDevice VALUES ('array-1','存储一');
-    INSERT INTO FCSwitchDevice VALUES ('fc-1','光纤交换机');
+    INSERT INTO HuaweiStorageDevice VALUES ('fc-1','光纤交换机');
     INSERT INTO SYS_StoragePort(id,name,parentResId) VALUES ('dp-1','端口01','array-1'),('dp-2','端口01','fc-1');
   `);
   const insert=db.prepare('INSERT INTO EnterpriseNetworkLTP(id,refParentNE,name) VALUES (?,?,?)');
@@ -123,7 +123,7 @@ try {
   assert.deepEqual(targets(slot,'device'),['switch-1']);
   for(const [owner,kind,table,domain,id] of [
     ['srv-1','Server','serverPorts','serverPort','sp-1'],['srv-1','Server','serverOptics','serverOptical','so-1'],
-    ['array-1','Storage','storagePorts','storagePort','dp-1'],['fc-1','FcSwitch','fcPorts','storagePort','dp-2'],
+    ['array-1','Storage','storagePorts','storagePort','dp-1'],['fc-1','Storage','storagePorts','storagePort','dp-2'],
     ['switch-1','NetworkDevice','networkTerminals','terminal','pc-network'],['pon-1','PonElement','ponTerminals','terminal','pc-pon'],
     ...parts.map(({domain,parent})=>[parent==='Server'?'srv-1':'array-1',parent,domain+'List',domain,domain+'-1'])
   ]){

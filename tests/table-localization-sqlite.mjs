@@ -43,7 +43,7 @@ try {
   tableQuery(backend, source, plan, 0, true);
   const proofs = structuredClone(backend.bridge.proofs());
   const labels = proofs.displayLabels;
-  assert.ok(labels?.some(item => item.member === 'resource_kind' && item.values?.length === 8));
+  assert.ok(labels?.some(item => item.member === 'resource_kind' && item.values?.length === 7));
   await assert.rejects(createIntegration({ database, proofs: { ...proofs, displayLabels: [...labels, labels[0]] } }),
     /duplicate display label member/);
   await assert.rejects(createIntegration({ database, proofs: { ...proofs, displayLabels: [

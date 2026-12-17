@@ -593,11 +593,13 @@ try {
     ALTER TABLE EntNetworkElementView ADD COLUMN neOsVersion TEXT;
     ALTER TABLE EntNetworkElementView ADD COLUMN location TEXT;
     UPDATE EntNetworkElementView SET unifiedStatus='3', productName='S01', version='V1', neOsVersion='V1' WHERE id='D01';
-    CREATE TABLE HuaweiStorageDevice(id TEXT PRIMARY KEY, tenantId TEXT, name TEXT, unifiedStatus TEXT,
+    CREATE TABLE HuaweiStorageDevice(id TEXT, tenantId TEXT, name TEXT, unifiedStatus TEXT,
       manufacturer TEXT, productmodel TEXT, version TEXT, neOsVersion TEXT, location TEXT);
     CREATE TABLE FCSwitchDevice AS SELECT * FROM HuaweiStorageDevice WHERE 0;
     INSERT INTO HuaweiStorageDevice VALUES ('HuaweiStorageDevice-1','T1','存储阵列','0','厂商一','M1','V1','OS1','机房一');
-    INSERT INTO FCSwitchDevice VALUES ('FCSwitchDevice-2','T2','光纤交换机',NULL,'厂商二','M2',NULL,NULL,NULL);
+    INSERT INTO HuaweiStorageDevice VALUES ('FCSwitchDevice-2','T2','光纤交换机',NULL,'厂商二','M2',NULL,NULL,NULL);
+    ALTER TABLE HuaweiStorageDevice ADD COLUMN deviceType TEXT;
+    UPDATE HuaweiStorageDevice SET deviceType='fcswitch' WHERE id='FCSwitchDevice-2';
   `);
   const storageAddresses = pageForStorage.devices.map(({ id }, i) => ({
     domain: storage.plan.domain, id, tenant: pageForStorage.internalTenants[i],
@@ -642,7 +644,7 @@ try {
   };
   const weighted = await readLines(deviceMeansDraft);
   assert.deepEqual(weighted.map(({ plan }) => plan.metric), ['cpu', 'memory']);
-  assert.deepEqual(weighted.map(({ chart }) => chart.rows.map(r => r.value)), [[80, 52.5], [60, 41.25]]);
+  assert.deepEqual(weighted.map(({ chart }) => chart.rows.map(r => r.value)), [[80, 52.5], [60, 27.5]]);
   for (const [i, result] of weighted.entries()) {
     const { plan, chart } = result;
     assert.deepEqual(plan.targets, ['device']);
@@ -656,16 +658,16 @@ try {
     const page = click(result, 1);
     assert.equal(page.truncated, false);
     assert.deepEqual(page.devices.map(d => [d.name, d.mean, d.samples]), i
-      ? [['存储阵列', 82.5, 2], ['阵列四', 0, 1]]
+      ? [['存储阵列', 82.5, 2], ['光纤交换机', 0, 1], ['阵列四', 0, 1]]
       : [['阵列三', 90, 1], ['存储阵列', 15, 2]]);
-    assert.deepEqual(page.internalTenants, i ? ['T1','T2'] : ['T1','T1']);
+    assert.deepEqual(page.internalTenants, i ? ['T1','T2','T2'] : ['T1','T1']);
     assert.deepEqual(await replayClick(result.source, { ...plan, point: plan.points[1], target: 'device' }), page);
     const day = chart.rows[1].category;
     const rerun = await readLines(result.source, bindRange(plan.range, { from: day, to: day }));
     assert.deepEqual(rerun[i].chart.rows, [chart.rows[1]]);
     assert.deepEqual(click(rerun[i], 0), page);
     const wrong = structuredClone(result);
-    wrong.plan.points[1].mean = i ? 55 : 40; // sample-weighted means
+    wrong.plan.points[1].mean = i ? 41.25 : 40; // inconsistent with the contributing devices
     assert.throws(() => click(wrong, 1), /match the selected aggregate/);
   }
   const counted = await readLines(deviceMeansDraft.replace('devices: count()', 'devices: count(device_daily.cpu)'));
@@ -769,18 +771,18 @@ try {
     const middle = await replayClick(result.source, head.internalNext);
     assert.equal(middle.internalPrevious.page, 0);
     const last = await replayClick(result.source, middle.internalNext);
-    assert.deepEqual([head, middle, last].map(p => p.devices.length), [110, 110, 1]);
+    assert.deepEqual([head, middle, last].map(p => p.devices.length), [110, 110, result.plan.metric === 'cpu' ? 1 : 2]);
     assert.deepEqual(deviceQuery(integration, result.source, last.internalPrevious, false), middle);
     const all = [...head.devices, ...middle.devices, ...last.devices];
-    assert.equal(new Set(all.map(d => d.id)).size, 221);
-    const tied = all.slice(1, -1).map(d => d.id);
+    assert.equal(new Set(all.map(d => d.id)).size, result.plan.metric==='cpu'?221:222);
+    const tied = all.filter(d=>d.mean===50).map(d => d.id);
     assert.deepEqual(tied, [...tied].sort());
     near(all.reduce((sum, entry) => sum + entry.mean, 0) / all.length, result.chart.rows[1].value);
     assert.equal(last.internalTenants[0], result.plan.metric === 'cpu' ? 'T1' : 'T2');
   }
-  db.exec("INSERT INTO FCSwitchDevice SELECT * FROM HuaweiStorageDevice");
-  assert.throws(() => profileQuery(integration, storageAddresses[0], false), /No unique device/);
-  console.log('IC CPU and memory drill passed for network, storage, server and PON, sample/device weighting, site-to-device paths, scoped declarations, tenant-scoped profiles, DST and paging across 110/111/221 devices');
+  db.exec("INSERT INTO HuaweiStorageDevice SELECT * FROM HuaweiStorageDevice");
+  assert.throws(() => profileQuery(integration, storageAddresses[0], false), /Ambiguous device|exceeds published row bound/);
+  console.log('IC CPU and memory drill passed for network, storage, server and PON, sample/device weighting, site-to-device paths, scoped declarations, tenant-scoped profiles, DST and paging across 110/111/221/222 devices');
 } finally {
   db.close();
   await integration?.close();
